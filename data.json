@@ -7,7 +7,8 @@
     "type": "port",
     "categories": [
       "game",
-      "launcher"
+      "launcher",
+      "other"
     ],
     "description": "Title ID: 01007EF00011E000\nRelease Date: March 03, 2017\nGenre: Action, Adventure\nPublisher: Nintendo\nDeveloper: Nintendo\nRegion: [Europe, USA, Asia, Japan]\nLanguages: German, English, Spanish, French, Italian, Japanese, Korean, Dutch, Russian, Chinese\nPlatform: Nintendo Switch\nRequired Firmware: Base – v8.0.0 | Update – v21.1.0\nRom Type: .NSP/XCI",
     "links": {
@@ -31,11 +32,20 @@
           "url": "https://shrinki.cc/botwrecompofficial"
         }
       ],
-      "other": []
+      "other": [
+        {
+          "label": "2DLCPack",
+          "url": "https://shrinki.cc/zelda2DLCPack"
+        },
+        {
+          "label": "Update v1.9.0",
+          "url": "https://shrinki.cc/ZeldaUpdate190"
+        }
+      ]
     },
     "images": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5kjIdb2Ikfrygrx7J1PE6T-1O-h6_FcBqZ0ReYuyjFaYqRVsoAwGkSlE&s=10"
     ],
-    "updatedAt": "2026-12-21T13:27:50.883Z"
+    "updatedAt": "2026-12-21T13:34:11.787Z"
   }
 ]
