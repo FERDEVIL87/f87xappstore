@@ -15,37 +15,37 @@
       "base": [
         {
           "label": "XCI+Update v1.5.0 – Part1",
-          "url": "https://shrinki.cc/zelda1"
+          "url": "https://srnky.com/zelda1"
         },
         {
           "label": "XCI+Update v1.5.0 – Part2",
-          "url": "https://shrinki.cc/zelda2"
+          "url": "https://srnky.com/zelda2"
         },
         {
           "label": "XCI+Update v1.5.0 – Part3",
-          "url": "https://shrinki.cc/zelda3"
+          "url": "https://srnky.com/zelda3"
         }
       ],
       "launcher": [
         {
           "label": "BOTWRecompAndroid",
-          "url": "https://shrinki.cc/botwrecompofficial"
+          "url": "https://srnky.com/botwrecompofficial"
         }
       ],
       "other": [
         {
           "label": "2DLCPack",
-          "url": "https://shrinki.cc/zelda2DLCPack"
+          "url": "https://srnky.com/zelda2DLCPack"
         },
         {
           "label": "Update v1.9.0",
-          "url": "https://shrinki.cc/ZeldaUpdate190"
+          "url": "https://srnky.com/ZeldaUpdate190"
         }
       ]
     },
     "images": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5kjIdb2Ikfrygrx7J1PE6T-1O-h6_FcBqZ0ReYuyjFaYqRVsoAwGkSlE&s=10"
     ],
-    "updatedAt": "2026-12-21T13:34:11.787Z"
+    "updatedAt": "2026-12-21T14:24:13.603Z"
   }
 ]
