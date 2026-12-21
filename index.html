@@ -310,6 +310,11 @@
           </div>
         </div>
 
+        <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer select-none pt-0.5">
+          <input id="login-remember-device" type="checkbox" class="rounded bg-neutral-900 border-neutral-600 text-red-500 focus:ring-red-500/30" />
+          <span>Ingat login di perangkat ini (auto-login)</span>
+        </label>
+
         <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white shadow-lg shadow-red-500/20 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>Masuk ke Backend</span>
@@ -321,9 +326,7 @@
           <span>Percobaan gagal:</span>
           <span id="login-attempts-info" class="text-neutral-300">0 / 3</span>
         </div>
-        <p class="leading-relaxed text-neutral-500">
-          Login demo awal: <code class="text-red-300">admin</code> / <code class="text-red-300">Nexus@2026!</code> — segera ganti di tab Keamanan setelah masuk.
-        </p>
+
       </div>
     </div>
   </main>
@@ -1142,32 +1145,54 @@
         lucide.createIcons();
       }
 
+      function getActiveSession() {
+        const localSess = lsGet(KEYS.session, null);
+        if (localSess && localSess.token && localSess.persistent) return localSess;
+        const sess = ssGet(KEYS.session, null);
+        if (sess && sess.token && sess.expiresAt && Date.now() <= sess.expiresAt) return sess;
+        return null;
+      }
+
+      function clearAllSessions() {
+        ssDel(KEYS.session);
+        try { localStorage.removeItem(KEYS.session); } catch {}
+      }
+
       function isSessionValid() {
-        const s = ssGet(KEYS.session, null);
-        if (!s || !s.token || !s.expiresAt) return false;
-        if (Date.now() > s.expiresAt) {
+        const s = getActiveSession();
+        if (!s) {
           ssDel(KEYS.session);
           return false;
         }
         return true;
       }
 
-      function createSession() {
+      function createSession(rememberDevice = false) {
         const arr = new Uint8Array(16);
         if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
         const token = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
-        ssSet(KEYS.session, { token, expiresAt: Date.now() + SESSION_TIMEOUT_MS });
+        clearAllSessions();
+        if (rememberDevice) {
+          lsSet(KEYS.session, { token, persistent: true, createdAt: Date.now() });
+        } else {
+          ssSet(KEYS.session, { token, persistent: false, expiresAt: Date.now() + SESSION_TIMEOUT_MS });
+        }
       }
 
       function startSessionTimer() {
         clearInterval(state.sessionInterval);
         const tick = () => {
-          const s = ssGet(KEYS.session, null);
-          if (!s || Date.now() > s.expiresAt) {
+          const s = getActiveSession();
+          if (!s) {
             clearInterval(state.sessionInterval);
-            ssDel(KEYS.session);
+            clearAllSessions();
             toast('Sesi admin habis. Silakan login kembali.', 'warn');
             showView('login');
+            return;
+          }
+          if (s.persistent) {
+            document.getElementById('admin-session-timer').textContent = 'Perangkat Diingat • Auto-login';
+            clearInterval(state.sessionInterval);
             return;
           }
           const left = Math.max(0, Math.floor((s.expiresAt - Date.now()) / 1000));
@@ -1176,7 +1201,10 @@
           document.getElementById('admin-session-timer').textContent = `Sesi aktif: ${m}:${sec}`;
         };
         tick();
-        state.sessionInterval = setInterval(tick, 1000);
+        const cur = getActiveSession();
+        if (cur && !cur.persistent) {
+          state.sessionInterval = setInterval(tick, 1000);
+        }
       }
 
       // ================== CAPTCHA (ANTI-BOT) ==================
@@ -2065,7 +2093,8 @@
 
         if (user === cred.username && inputHash === cred.hash) {
           lsSet(KEYS.lock, { attempts: 0, lockedUntil: 0, strikes: 0 });
-          createSession();
+          const rememberDevice = document.getElementById('login-remember-device').checked;
+          createSession(rememberDevice);
           addSecurityLog('success', `Login admin berhasil oleh "${user}".`);
           document.getElementById('login-password').value = '';
           document.getElementById('login-captcha').value = '';
@@ -2096,7 +2125,7 @@
       // Admin Logout
       document.getElementById('admin-logout-btn').addEventListener('click', () => {
         clearInterval(state.sessionInterval);
-        ssDel(KEYS.session);
+        clearAllSessions();
         addSecurityLog('info', 'Admin logout dari sesi backend.');
         toast('Berhasil keluar dari backend.', 'info');
         window.location.hash = '';
