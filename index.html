@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERDEVIL87X — Portal Download Aplikasi &amp; Game</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            cyber: {
+              bg: '#050505',
+              surface: '#0b0b0b',
+              card: '#111111',
+              border: '#262626',
+              cyan: '#dc2626',
+              violet: '#991b1b',
+              emerald: '#ffffff',
+              amber: '#a3a3a3',
+              rose: '#ef4444'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #050505;
+      color: #f5f5f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(220, 38, 38, 0.14), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.05), transparent 32%),
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+    }
+    .glass {
+      background: rgba(12, 12, 12, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .glass-strong {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 26px rgba(220, 38, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .row-hover {
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .row-hover:hover {
+      background: rgba(220, 38, 38, 0.09);
+      border-color: rgba(220, 38, 38, 0.55);
+    }
+    .honeypot-field {
+      position: absolute !important;
+      left: -9999px !important;
+      top: -9999px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 1px !important;
+      height: 1px !important;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #050505; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #333333; border-radius: 999px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 220ms ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-red-500/30 selection:text-red-200 overflow-x-hidden">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 glass border-b border-red-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="brand-home-btn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg shadow-red-500/20 group-hover:scale-105 transition">
+            <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold tracking-wider text-base sm:text-lg bg-gradient-to-r from-white via-neutral-200 to-red-500 bg-clip-text text-transparent">FERDEVIL87X</span>
+            <span class="hidden sm:block text-[10px] font-mono tracking-[0.22em] text-neutral-400 uppercase">App &amp; Game Index</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div id="db-mode-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-neutral-900/90 border border-neutral-700/70 text-neutral-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+          <span>Local DB</span>
+        </div>
+        <button id="admin-exit-btn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-200 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Kembali ke Katalog</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC FRONTEND VIEW ==================== -->
+  <main id="public-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Hero + Stats -->
+    <section class="mb-6 sm:mb-8">
+      <div class="glass rounded-2xl p-5 sm:p-7 relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-red-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-24 w-64 h-64 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono tracking-wider uppercase bg-red-500/10 border border-red-500/25 text-red-300 mb-3">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Arsip Terverifikasi • Official &amp; Port</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Direktori Download Cepat &amp; Ringkas
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-neutral-300 leading-relaxed">
+              Telusuri katalog aplikasi, game, dan launcher dalam format list detail. Klik baris mana saja untuk melihat deskripsi, galeri gambar, dan tautan unduhan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+            <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Total File</div>
+              <div id="stat-total" class="text-xl font-bold font-mono text-white mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-red-400">Game</div>
+              <div id="stat-game" class="text-xl font-bold font-mono text-red-300 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-red-400">Launcher</div>
+              <div id="stat-launcher" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-white">Official</div>
+              <div id="stat-official" class="text-xl font-bold font-mono text-white mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="glass rounded-2xl p-4 mb-5">
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari judul, tahun, ukuran, atau deskripsi..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-neutral-950/80 border border-neutral-700/80 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-500/20 transition"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-white rounded-md" title="Hapus pencarian">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Type Filter -->
+        <select id="type-filter" class="px-3.5 py-2.5 rounded-xl bg-neutral-950/80 border border-neutral-700/80 text-sm text-neutral-200 focus:outline-none focus:border-red-400">
+          <option value="all">Semua Tipe</option>
+          <option value="official">Official</option>
+          <option value="port">Port</option>
+        </select>
+
+        <!-- Sort -->
+        <select id="sort-select" class="px-3.5 py-2.5 rounded-xl bg-neutral-950/80 border border-neutral-700/80 text-sm text-neutral-200 focus:outline-none focus:border-red-400">
+          <option value="year-desc">Tahun Terbaru</option>
+          <option value="year-asc">Tahun Terlama</option>
+          <option value="title-asc">Judul A–Z</option>
+          <option value="title-desc">Judul Z–A</option>
+          <option value="size-desc">Ukuran Terbesar</option>
+          <option value="size-asc">Ukuran Terkecil</option>
+        </select>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-3 border-t border-neutral-800/80">
+        <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+          <button data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-red-600 text-white shadow shadow-red-600/35">
+            Semua
+          </button>
+          <button data-cat="game" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50">
+            Game
+          </button>
+          <button data-cat="launcher" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/50">
+            Launcher
+          </button>
+          <button data-cat="other" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/40">
+            Other
+          </button>
+        </div>
+
+        <div id="result-count" class="text-xs font-mono text-neutral-400">
+          Menampilkan 0 item
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed List View -->
+    <section class="glass rounded-2xl overflow-hidden glow-cyan">
+      <!-- Column Headers (Desktop) -->
+      <div class="hidden md:grid grid-cols-12 gap-4 px-5 py-3 bg-neutral-950/75 border-b border-neutral-800 text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+        <div class="col-span-6">Judul &amp; Kategori</div>
+        <div class="col-span-2 text-center">Tahun</div>
+        <div class="col-span-2 text-center">Ukuran</div>
+        <div class="col-span-2 text-center">Tipe</div>
+      </div>
+
+      <!-- List Container -->
+      <div id="items-list" class="divide-y divide-neutral-800/70"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-14 px-6 text-center">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center text-neutral-500">
+          <i data-lucide="inbox" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-semibold text-neutral-200">Tidak ada item ditemukan</h3>
+        <p class="text-xs text-neutral-400 mt-1">Coba ubah kata kunci pencarian atau reset filter kategori.</p>
+        <button id="reset-filters-btn" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-200 transition">
+          Reset Filter
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== HIDDEN ADMIN LOGIN VIEW ==================== -->
+  <main id="admin-login-view" class="hidden flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md glass-strong rounded-2xl p-6 sm:p-8 glow-cyan animate-fade">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-600/25 to-neutral-900 border border-rose-500/30 flex items-center justify-center text-rose-300">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white tracking-tight">Restricted Console</h2>
+          <p class="text-xs font-mono text-neutral-400">Anti-Bruteforce • Bot Shield • SHA-256</p>
+        </div>
+      </div>
+
+      <!-- Lockout Banner -->
+      <div id="lockout-banner" class="hidden mb-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-200">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="shield-alert" class="w-4 h-4 shrink-0 mt-0.5 text-rose-400"></i>
+          <div>
+            <div class="font-semibold">Akses dikunci sementara</div>
+            <div id="lockout-timer-text" class="font-mono mt-0.5 text-rose-300">Coba lagi dalam 30 detik.</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4" autocomplete="off">
+        <!-- Honeypot anti-bot field (hidden from real users) -->
+        <input type="text" id="hp-website" name="website_url" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div>
+          <label class="block text-xs font-medium text-neutral-300 mb-1.5">Username</label>
+          <input id="login-username" type="text" required placeholder="Masukkan username admin"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-500/20" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-neutral-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" required placeholder="••••••••••"
+              class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400 focus:ring-2 focus:ring-red-500/20" />
+            <button type="button" id="toggle-pw-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-neutral-400 hover:text-white">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Anti-Bot Canvas Challenge -->
+        <div>
+          <label class="block text-xs font-medium text-neutral-300 mb-1.5">Verifikasi Keamanan (Anti-Bot)</label>
+          <div class="flex items-center gap-2.5">
+            <canvas id="captcha-canvas" width="150" height="42" class="rounded-xl border border-neutral-700 bg-neutral-950 shrink-0"></canvas>
+            <button type="button" id="refresh-captcha-btn" class="p-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition" title="Muat ulang captcha">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+            <input id="login-captcha" type="text" required placeholder="Kode" maxlength="6"
+              class="w-full px-3 py-2.5 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm font-mono uppercase tracking-widest text-white placeholder:text-neutral-500 placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-red-400" />
+          </div>
+        </div>
+
+        <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white shadow-lg shadow-red-500/20 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Masuk ke Backend</span>
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-neutral-800/80 text-[11px] text-neutral-400 space-y-1.5">
+        <div class="flex items-center justify-between font-mono">
+          <span>Percobaan gagal:</span>
+          <span id="login-attempts-info" class="text-neutral-300">0 / 3</span>
+        </div>
+        <p class="leading-relaxed text-neutral-500">
+          Login demo awal: <code class="text-red-300">admin</code> / <code class="text-red-300">Nexus@2026!</code> — segera ganti di tab Keamanan setelah masuk.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <main id="admin-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Admin Header -->
+    <div class="glass rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-white/10 border border-white/30 text-white">Authenticated</span>
+          <span id="admin-session-timer" class="text-xs font-mono text-neutral-400">Sesi aktif: 15:00</span>
+        </div>
+        <h2 class="text-xl font-bold text-white mt-1">Panel Backend FERDEVIL87X</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="admin-add-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Tambah Item</span>
+        </button>
+        <button id="admin-logout-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-200 transition flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="flex flex-wrap gap-2 mb-5">
+      <button data-tab="manage" class="admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition bg-red-600 text-white flex items-center gap-1.5">
+        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+        <span>Kelola Konten</span>
+      </button>
+      <button data-tab="database" class="admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition glass text-neutral-300 hover:text-white flex items-center gap-1.5">
+        <i data-lucide="database" class="w-3.5 h-3.5"></i>
+        <span>Database &amp; GitHub</span>
+      </button>
+      <button data-tab="security" class="admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition glass text-neutral-300 hover:text-white flex items-center gap-1.5">
+        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+        <span>Keamanan &amp; Log</span>
+      </button>
+    </div>
+
+    <!-- TAB: MANAGE CONTENT -->
+    <section id="tab-manage" class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="glass rounded-xl p-3.5">
+          <div class="text-[10px] font-mono uppercase text-neutral-400">Total Entri</div>
+          <div id="adm-stat-total" class="text-xl font-bold font-mono text-white mt-0.5">0</div>
+        </div>
+        <div class="glass rounded-xl p-3.5">
+          <div class="text-[10px] font-mono uppercase text-red-400">Game</div>
+          <div id="adm-stat-game" class="text-xl font-bold font-mono text-red-300 mt-0.5">0</div>
+        </div>
+        <div class="glass rounded-xl p-3.5">
+          <div class="text-[10px] font-mono uppercase text-red-400">Launcher</div>
+          <div id="adm-stat-launcher" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+        </div>
+        <div class="glass rounded-xl p-3.5">
+          <div class="text-[10px] font-mono uppercase text-neutral-300">Other</div>
+          <div id="adm-stat-other" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-4 border-b border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="admin-search-input" type="text" placeholder="Filter item di backend..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl bg-neutral-950/80 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+          </div>
+          <div id="admin-sync-hint" class="text-[11px] font-mono text-neutral-400">Penyimpanan: LocalStorage</div>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-neutral-950/70 text-[10px] font-mono uppercase tracking-wider text-neutral-400 border-b border-neutral-800">
+              <tr>
+                <th class="px-4 py-3">Judul</th>
+                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3">Tahun</th>
+                <th class="px-4 py-3">Size</th>
+                <th class="px-4 py-3">Tipe</th>
+                <th class="px-4 py-3">Gambar</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-neutral-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: DATABASE & GITHUB SYNC -->
+    <section id="tab-database" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- GitHub Repo DB Card -->
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="github" class="w-4 h-4 text-red-400"></i>
+              <span>GitHub Repo JSON DB Sync</span>
+            </h3>
+            <p class="text-xs text-neutral-400 mt-1">
+              Simpan <code class="text-red-300">data.json</code> satu repo bersama file HTML ini, lalu CRUD langsung via GitHub API. Token hanya disimpan sementara di <code class="text-neutral-300">sessionStorage</code> browser Anda (tidak pernah ditulis ke HTML).
+            </p>
+          </div>
+          <span id="gh-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-neutral-800 text-neutral-400 shrink-0">Disconnected</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Owner / Repo</label>
+            <input id="gh-repo" type="text" placeholder="username/nama-repo"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Branch</label>
+            <input id="gh-branch" type="text" value="main" placeholder="main"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Path File DB</label>
+            <input id="gh-path" type="text" value="data.json" placeholder="data.json"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">GitHub Token (PAT)</label>
+            <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button id="gh-pull-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-200 transition flex items-center gap-1.5">
+            <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
+            <span>Pull dari GitHub</span>
+          </button>
+          <button id="gh-push-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/35 text-white transition flex items-center gap-1.5">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+            <span>Push / Commit ke GitHub</span>
+          </button>
+          <button id="gh-disconnect-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition">
+            Reset Config
+          </button>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer pt-1">
+          <input id="gh-autosync" type="checkbox" class="rounded bg-neutral-900 border-neutral-600 text-red-500 focus:ring-red-500/30" />
+          <span>Auto-commit ke GitHub setiap kali tambah/edit/hapus item (jika token aktif)</span>
+        </label>
+      </div>
+
+      <!-- Export / Import / MySQL Card -->
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="hard-drive" class="w-4 h-4 text-red-400"></i>
+            <span>Export JSON &amp; Migrasi MySQL</span>
+          </h3>
+          <p class="text-xs text-neutral-400 mt-1 leading-relaxed">
+            GitHub Pages hanya melayani file statis sehingga <strong class="text-neutral-200">MySQL tidak bisa dijalankan langsung di dalam repo GitHub</strong>. Gunakan <code class="text-red-300">data.json</code> untuk GitHub, atau export file <code class="text-neutral-200">.sql</code> kapan saja saat Anda pindah ke hosting PHP/Node.js + MySQL.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="export-json-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-100 transition flex items-center justify-center gap-2">
+            <i data-lucide="file-json" class="w-4 h-4 text-red-400"></i>
+            <span>Download data.json</span>
+          </button>
+          <button id="export-sql-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-100 transition flex items-center justify-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-red-400"></i>
+            <span>Export MySQL (.sql)</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-neutral-800/80 space-y-2.5">
+          <label class="block text-xs font-medium text-neutral-300">Import file data.json</label>
+          <input id="import-json-input" type="file" accept=".json,application/json"
+            class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-500/20 file:text-red-200 hover:file:bg-red-500/30 cursor-pointer" />
+        </div>
+
+        <div class="pt-2 border-t border-neutral-800/80 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-neutral-400">Butuh contoh awal lagi?</span>
+          <button id="reset-demo-btn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-100 transition">
+            Muat Ulang Data Demo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SECURITY & LOGS -->
+    <section id="tab-security" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Credentials Update -->
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4 text-red-400"></i>
+            <span>Ubah Kredensial Admin</span>
+          </h3>
+          <p class="text-xs text-neutral-400 mt-1">
+            Password akan di-hash menggunakan <code class="text-red-300">SHA-256 + salt</code> dan disimpan lokal. Untuk keamanan maksimal di produksi publik, gunakan autentikasi server-side atau token GitHub.
+          </p>
+        </div>
+        <form id="change-cred-form" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Username Baru</label>
+            <input id="new-admin-user" type="text" required minlength="3"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-neutral-300 mb-1">Password Baru (min. 8 karakter)</label>
+            <input id="new-admin-pass" type="password" required minlength="8" placeholder="Minimal 8 karakter"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition">
+            Simpan Kredensial Baru
+          </button>
+        </form>
+      </div>
+
+      <!-- Security Audit Log -->
+      <div class="glass rounded-2xl p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-white"></i>
+            <span>Log Keamanan &amp; Aktivitas</span>
+          </h3>
+          <button id="clear-logs-btn" class="text-[11px] text-rose-300 hover:text-rose-200 underline underline-offset-2">
+            Bersihkan Log
+          </button>
+        </div>
+        <div id="security-logs-list" class="flex-1 max-h-72 overflow-y-auto scrollbar-thin space-y-2 pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DETAIL MODAL (PUBLIC) ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin glow-cyan animate-fade">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 bg-neutral-950/90 border-b border-neutral-800">
+        <h3 id="detail-title" class="text-lg font-bold text-white truncate">Detail Item</h3>
+        <button id="close-detail-btn" class="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Badges & Metadata -->
+        <div class="flex flex-wrap items-center gap-2" id="detail-badges"></div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3 text-center">
+            <div class="text-[10px] font-mono uppercase text-neutral-400">Tahun</div>
+            <div id="detail-year" class="text-sm font-bold font-mono text-white mt-0.5">-</div>
+          </div>
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3 text-center">
+            <div class="text-[10px] font-mono uppercase text-neutral-400">Ukuran</div>
+            <div id="detail-size" class="text-sm font-bold font-mono text-white mt-0.5">-</div>
+          </div>
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3 text-center">
+            <div class="text-[10px] font-mono uppercase text-neutral-400">Tipe</div>
+            <div id="detail-type" class="text-sm font-bold font-mono text-white mt-0.5">-</div>
+          </div>
+        </div>
+
+        <!-- Optional Image Gallery -->
+        <div id="detail-gallery-wrap" class="hidden space-y-2.5">
+          <div class="rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 aspect-video flex items-center justify-center">
+            <img id="detail-main-img" src="" alt="Preview" class="w-full h-full object-cover cursor-zoom-in" />
+          </div>
+          <div id="detail-thumbs" class="flex gap-2 overflow-x-auto scrollbar-thin pb-1"></div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1.5">Deskripsi</h4>
+          <p id="detail-desc" class="text-sm text-neutral-200 leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <!-- Download Buttons -->
+        <div id="detail-downloads" class="pt-3 border-t border-neutral-800 space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN CREATE/EDIT ITEM MODAL ==================== -->
+  <div id="editor-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin glow-cyan animate-fade">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 bg-neutral-950/90 border-b border-neutral-800">
+        <h3 id="editor-modal-title" class="text-base font-bold text-white">Tambah Aplikasi / Game</h3>
+        <button id="close-editor-btn" class="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="editor-form" class="p-5 space-y-4">
+        <input type="hidden" id="edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Judul *</label>
+            <input id="edit-title" type="text" required placeholder="Contoh: CyberDrift 2077"
+              class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Tahun *</label>
+            <input id="edit-year" type="number" required min="1980" max="2035" placeholder="2026"
+              class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Ukuran (Size) *</label>
+            <input id="edit-size" type="text" required placeholder="Contoh: 1.4 GB atau 450 MB"
+              class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Tipe *</label>
+            <select id="edit-type" class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white focus:outline-none focus:border-red-400">
+              <option value="official">Official</option>
+              <option value="port">Port</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Kategori (pilih 1 atau lebih) *</label>
+            <div class="flex flex-wrap gap-2 pt-1.5">
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-red-500/50">
+                <input type="checkbox" class="edit-cat-cb rounded" value="game" /> Game
+              </label>
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-white/50">
+                <input type="checkbox" class="edit-cat-cb rounded" value="launcher" /> Launcher
+              </label>
+              <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-white/40">
+                <input type="checkbox" class="edit-cat-cb rounded" value="other" /> Other
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-neutral-300 mb-1">Deskripsi *</label>
+          <textarea id="edit-desc" rows="3" required placeholder="Tuliskan fitur, versi, catatan instalasi, atau requirement..."
+            class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white focus:outline-none focus:border-red-400"></textarea>
+        </div>
+
+        <!-- Structured Download Links by Type (Multi-link per category) -->
+        <div class="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white">Link Download</span>
+            <span id="edit-links-mode-label" class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-white text-black">Official</span>
+          </div>
+          <div id="edit-links-container" class="space-y-3"></div>
+        </div>
+
+        <!-- Optional Multiple Images Manager -->
+        <div class="p-3.5 rounded-xl bg-neutral-950/60 border border-neutral-800 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-medium text-neutral-200">Gambar / Screenshot (Opsional — boleh kosong)</label>
+            <span id="edit-img-count" class="text-[11px] font-mono text-neutral-400">0 gambar</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="edit-img-url-input" type="url" placeholder="Tempel URL gambar https://..."
+              class="flex-1 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400" />
+            <button type="button" id="add-img-url-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/20 hover:bg-red-500/30 border border-red-500/35 text-red-200 transition">
+              + URL
+            </button>
+          </div>
+          <div>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 cursor-pointer transition">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5 text-red-400"></i>
+              <span>Upload Gambar dari Perangkat</span>
+              <input id="edit-img-file-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+          <div id="edit-images-preview" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-800">
+          <button type="button" id="cancel-editor-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white transition">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRM MODAL ==================== -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl max-w-sm w-full p-5 space-y-4 animate-fade">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-500/35 flex items-center justify-center text-rose-400 shrink-0">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white">Hapus Item Ini?</h4>
+          <p id="delete-modal-text" class="text-xs text-neutral-300 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="cancel-delete-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200">Batal</button>
+        <button id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/90 cursor-zoom-out">
+    <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[90vh] rounded-xl border border-neutral-700 shadow-2xl" />
+  </div>
+
+  <!-- FOOTER (No visible admin link — keeps backend hidden) -->
+  <footer class="mt-auto border-t border-neutral-800/70 bg-neutral-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
+      <div class="font-mono">© 2026 FERDEVIL87X • Static Single-File Edition</div>
+      <div class="font-mono">Ctrl+Shift+A / #/admin</div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // ================== STORAGE KEYS ==================
+      const KEYS = {
+        items: 'nexavault_items_v1',
+        cred: 'nexavault_cred_v1',
+        lock: 'nexavault_lock_v1',
+        logs: 'nexavault_logs_v1',
+        session: 'nexavault_session_v1',
+        ghConfig: 'nexavault_gh_config_v1',
+        ghToken: 'nexavault_gh_token_v1'
+      };
+
+      const SALT = 'NXV_2026_SHIELD_#9a7c';
+      // Default demo credentials: admin / Nexus@2026!
+      const DEFAULT_USER = 'admin';
+      const DEFAULT_PASS_PLAIN_FOR_INIT = 'Nexus@2026!';
+      const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
+
+      // ================== SVG PREVIEW ARTWORKS ==================
+      function makeSvgPreview(title, subtitle, c1, c2) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#050505"/>
+              <stop offset="55%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#bg)"/>
+          <g opacity="0.18" stroke="#ef4444" stroke-width="1">
+            <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+            <path d="M160 0V450M320 0V450M480 0V450M640 0V450"/>
+          </g>
+          <circle cx="660" cy="110" r="140" fill="${c2}" opacity="0.25"/>
+          <rect x="48" y="295" width="704" height="108" rx="18" fill="#080808" fill-opacity="0.72" stroke="#ef4444" stroke-opacity="0.35"/>
+          <text x="80" y="342" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">${escapeXML(title)}</text>
+          <text x="80" y="376" fill="#f87171" font-family="monospace" font-size="18">${escapeXML(subtitle)}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+      function escapeXML(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      const SEED_ITEMS = [
+        {
+          id: 'nx-101',
+          title: 'Aetheris Chronicles: Remastered',
+          year: 2025,
+          size: '4.2 GB',
+          type: 'official',
+          categories: ['game'],
+          description: 'RPG aksi sci-fi dunia terbuka dengan dukungan resolusi tinggi, optimasi shader modern, dan save cloud lokal. Cocok untuk PC dan handheld.',
+          links: {
+            game: 'https://example.com/downloads/aetheris-remastered-game',
+            update: 'https://example.com/downloads/aetheris-remastered-update-v2.4'
+          },
+          images: [
+            makeSvgPreview('AETHERIS CHRONICLES', 'Build 2.4 • 60 FPS Optimized', '#1a0a0a', '#7f1d1d'),
+            makeSvgPreview('SECTOR 07 ARENA', 'Ray-Mapped Lighting Preview', '#111111', '#991b1b')
+          ],
+          updatedAt: '2026-12-10T10:00:00Z'
+        },
+        {
+          id: 'nx-102',
+          title: 'NovaDeck Multi-Game Launcher',
+          year: 2026,
+          size: '148 MB',
+          type: 'official',
+          categories: ['launcher'],
+          description: 'Launcher ringan untuk mengelola koleksi game lokal, auto-update patch, profil controller kustom, dan mode fullscreen futuristik.',
+          links: {
+            game: 'https://example.com/downloads/novadeck-launcher-v4.1',
+            update: ''
+          },
+          images: [
+            makeSvgPreview('NOVADECK LAUNCHER', 'v4.1.0 • Universal Controller Hub', '#171717', '#b91c1c')
+          ],
+          updatedAt: '2026-12-18T14:30:00Z'
+        },
+        {
+          id: 'nx-103',
+          title: 'ChronoBlade Zero (Community Port)',
+          year: 2024,
+          size: '1.8 GB',
+          type: 'port',
+          categories: ['game', 'launcher'],
+          description: 'Porting komunitas dengan dukungan layar lebar 21:9, input latensi rendah, dan launcher terintegrasi untuk memilih preset grafis.',
+          links: {
+            base: 'https://example.com/downloads/chronoblade-base-roms',
+            launcher: 'https://example.com/downloads/chronoblade-launcher',
+            other: 'https://example.com/downloads/chronoblade-dlc-fix'
+          },
+          images: [
+            makeSvgPreview('CHRONOBLADE ZERO', 'Community Port • Widescreen 21:9', '#141414', '#dc2626')
+          ],
+          updatedAt: '2026-11-22T09:15:00Z'
+        },
+        {
+          id: 'nx-104',
+          title: 'ShaderPack Vulkan Toolkit',
+          year: 2026,
+          size: '86 MB',
+          type: 'official',
+          categories: ['other'],
+          description: 'Kumpulan shader ringan dan utilitas konversi konfigurasi grafis untuk meningkatkan performa aplikasi dan game berbasis Vulkan.',
+          links: {
+            game: 'https://example.com/downloads/shaderpack-vulkan',
+            update: ''
+          },
+          images: [],
+          updatedAt: '2026-12-05T16:40:00Z'
+        },
+        {
+          id: 'nx-105',
+          title: 'RetroPulse Portable Arcade',
+          year: 2023,
+          size: '620 MB',
+          type: 'port',
+          categories: ['game', 'launcher', 'other'],
+          description: 'Paket all-in-one port arcade klasik lengkap dengan frontend launcher, save state otomatis, dan utilitas backup ROM lokal.',
+          links: {
+            base: 'https://example.com/downloads/retropulse-base-roms',
+            launcher: 'https://example.com/downloads/retropulse-launcher',
+            other: 'https://example.com/downloads/retropulse-fix-pack'
+          },
+          images: [],
+          updatedAt: '2026-10-01T08:00:00Z'
+        },
+        {
+          id: 'nx-106',
+          title: 'OrbitSync Save Manager',
+          year: 2025,
+          size: '42 MB',
+          type: 'official',
+          categories: ['other'],
+          description: 'Alat backup dan sinkronisasi save game otomatis ke folder lokal atau repositori cloud pilihan Anda tanpa iklan.',
+          links: {
+            game: 'https://example.com/downloads/orbitsync-save',
+            update: 'https://example.com/downloads/orbitsync-update'
+          },
+          images: [],
+          updatedAt: '2026-12-01T12:20:00Z'
+        }
+      ];
+
+      // ================== SAFE STORAGE HELPERS ==================
+      function lsGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+      function ssGet(key, fallback = null) {
+        try {
+          const raw = sessionStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      }
+      function ssSet(key, val) {
+        try { sessionStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+      function ssDel(key) {
+        try { sessionStorage.removeItem(key); } catch {}
+      }
+
+      // ================== SECURITY HELPERS ==================
+      function escapeHTML(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeURL(url) {
+        if (!url) return '';
+        const trimmed = String(url).trim();
+        if (/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif|svg\+xml))/i.test(trimmed)) {
+          return trimmed;
+        }
+        return '';
+      }
+
+      async function sha256Hex(text) {
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Minimal fallback hash if subtle crypto unavailable
+        let h = 0x811c9dc5;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 0x01000193);
+        }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      function addSecurityLog(level, message) {
+        const logs = lsGet(KEYS.logs, []);
+        logs.unshift({
+          ts: new Date().toISOString(),
+          level, // 'info' | 'warn' | 'danger' | 'success'
+          message: String(message)
+        });
+        if (logs.length > 80) logs.length = 80;
+        lsSet(KEYS.logs, logs);
+        if (state.view === 'admin') renderSecurityLogs();
+      }
+
+      function toast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const styles = {
+          info: 'bg-neutral-900/95 border-red-500/40 text-red-100',
+          success: 'bg-neutral-900/95 border-white/50 text-white',
+          error: 'bg-rose-950/95 border-rose-500/45 text-rose-100',
+          warn: 'bg-neutral-900/95 border-red-500/45 text-red-100'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md animate-fade ${styles[type] || styles.info}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 250ms ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      // ================== SIZE PARSER FOR SORTING ==================
+      function parseSizeMB(sizeStr) {
+        const m = String(sizeStr || '').match(/([\d.,]+)\s*(tb|gb|mb|kb|b)?/i);
+        if (!m) return 0;
+        const val = parseFloat(m[1].replace(',', '.')) || 0;
+        const unit = (m[2] || 'mb').toLowerCase();
+        const mult = { b: 0.000001, kb: 0.001, mb: 1, gb: 1024, tb: 1048576 };
+        return val * (mult[unit] || 1);
+      }
+
+      // ================== APP STATE ==================
+      const state = {
+        items: [],
+        view: 'public', // 'public' | 'login' | 'admin'
+        activeCat: 'all',
+        typeFilter: 'all',
+        sortBy: 'year-desc',
+        search: '',
+        adminSearch: '',
+        adminTab: 'manage',
+        captchaCode: '',
+        loginLoadedAt: Date.now(),
+        editorImages: [],
+        editorLinks: { game: [], update: [], base: [], launcher: [], other: [] },
+        pendingDeleteId: null,
+        lockInterval: null,
+        sessionInterval: null,
+        ghSha: null
+      };
+
+      // ================== INIT DATA ==================
+      async function initApp() {
+        const storedItems = lsGet(KEYS.items, null);
+        if (Array.isArray(storedItems)) {
+          state.items = storedItems;
+        } else {
+          state.items = SEED_ITEMS;
+          lsSet(KEYS.items, state.items);
+          addSecurityLog('info', 'JSON lokal belum ada — otomatis dibuat dengan data awal.');
+        }
+
+        let cred = lsGet(KEYS.cred, null);
+        if (!cred || !cred.username || !cred.hash) {
+          const hash = await sha256Hex(SALT + DEFAULT_PASS_PLAIN_FOR_INIT);
+          cred = { username: DEFAULT_USER, hash };
+          lsSet(KEYS.cred, cred);
+        }
+
+        // Load GitHub config into inputs
+        const ghCfg = lsGet(KEYS.ghConfig, { repo: '', branch: 'main', path: 'data.json', autoSync: false });
+        document.getElementById('gh-repo').value = ghCfg.repo || '';
+        document.getElementById('gh-branch').value = ghCfg.branch || 'main';
+        document.getElementById('gh-path').value = ghCfg.path || 'data.json';
+        document.getElementById('gh-autosync').checked = !!ghCfg.autoSync;
+        const tok = ssGet(KEYS.ghToken, '');
+        if (tok) document.getElementById('gh-token').value = tok;
+        updateDbModeBadge();
+
+        // Auto-load ./data.json when hosted (e.g. GitHub Pages) so visitors always see latest DB.
+        // If missing (404) or blocked on local file://, silently keeps auto-created local JSON store.
+        routeFromLocation();
+        renderPublic();
+        lucide.createIcons();
+
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const dbPath = (ghCfg.path || 'data.json').replace(/^\.\//, '');
+          try {
+            const res = await fetch(`./${dbPath}?t=${Date.now()}`, { cache: 'no-store' });
+            if (res.ok) {
+              const remoteData = await res.json();
+              if (Array.isArray(remoteData)) {
+                state.items = remoteData;
+                lsSet(KEYS.items, state.items);
+                if (state.view === 'admin') renderAdminTable();
+                renderPublic();
+              }
+            }
+          } catch {
+            // Silently fallback to localStorage JSON when ./data.json doesn't exist yet
+          }
+        }
+      }
+
+      // ================== ROUTING (HIDDEN /admin) ==================
+      function isAdminRoute() {
+        const path = (window.location.pathname || '').toLowerCase();
+        const hash = (window.location.hash || '').toLowerCase();
+        const qs = (window.location.search || '').toLowerCase();
+        return (
+          path.endsWith('/admin') ||
+          path.endsWith('/admin/') ||
+          hash === '#/admin' ||
+          hash === '#admin' ||
+          qs.includes('admin')
+        );
+      }
+
+      function routeFromLocation() {
+        if (isAdminRoute()) {
+          if (isSessionValid()) {
+            showView('admin');
+          } else {
+            showView('login');
+          }
+        } else {
+          showView('public');
+        }
+      }
+
+      function showView(viewName) {
+        state.view = viewName;
+        document.getElementById('public-view').classList.toggle('hidden', viewName !== 'public');
+        document.getElementById('admin-login-view').classList.toggle('hidden', viewName !== 'login');
+        document.getElementById('admin-view').classList.toggle('hidden', viewName !== 'admin');
+        document.getElementById('admin-exit-btn').classList.toggle('hidden', viewName === 'public');
+        document.getElementById('admin-exit-btn').classList.toggle('flex', viewName !== 'public');
+
+        if (viewName === 'login') {
+          state.loginLoadedAt = Date.now();
+          generateCaptcha();
+          updateLockoutUI();
+        } else if (viewName === 'admin') {
+          startSessionTimer();
+          renderAdminTable();
+          renderSecurityLogs();
+          const cred = lsGet(KEYS.cred, { username: DEFAULT_USER });
+          document.getElementById('new-admin-user').value = cred.username;
+        } else {
+          renderPublic();
+        }
+        lucide.createIcons();
+      }
+
+      function isSessionValid() {
+        const s = ssGet(KEYS.session, null);
+        if (!s || !s.token || !s.expiresAt) return false;
+        if (Date.now() > s.expiresAt) {
+          ssDel(KEYS.session);
+          return false;
+        }
+        return true;
+      }
+
+      function createSession() {
+        const arr = new Uint8Array(16);
+        if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+        const token = Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+        ssSet(KEYS.session, { token, expiresAt: Date.now() + SESSION_TIMEOUT_MS });
+      }
+
+      function startSessionTimer() {
+        clearInterval(state.sessionInterval);
+        const tick = () => {
+          const s = ssGet(KEYS.session, null);
+          if (!s || Date.now() > s.expiresAt) {
+            clearInterval(state.sessionInterval);
+            ssDel(KEYS.session);
+            toast('Sesi admin habis. Silakan login kembali.', 'warn');
+            showView('login');
+            return;
+          }
+          const left = Math.max(0, Math.floor((s.expiresAt - Date.now()) / 1000));
+          const m = String(Math.floor(left / 60)).padStart(2, '0');
+          const sec = String(left % 60).padStart(2, '0');
+          document.getElementById('admin-session-timer').textContent = `Sesi aktif: ${m}:${sec}`;
+        };
+        tick();
+        state.sessionInterval = setInterval(tick, 1000);
+      }
+
+      // ================== CAPTCHA (ANTI-BOT) ==================
+      function generateCaptcha() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        state.captchaCode = code;
+
+        const canvas = document.getElementById('captcha-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Dark background
+        ctx.fillStyle = '#050505';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Noise lines
+        for (let i = 0; i < 6; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(220,38,38,0.48)' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+          ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+          ctx.stroke();
+        }
+
+        // Noise dots
+        for (let i = 0; i < 28; i++) {
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 1.5, 1.5);
+        }
+
+        // Draw rotated characters
+        for (let i = 0; i < code.length; i++) {
+          ctx.save();
+          const x = 18 + i * 26;
+          const y = 26 + (Math.random() * 6 - 3);
+          ctx.translate(x, y);
+          ctx.rotate((Math.random() - 0.5) * 0.45);
+          ctx.font = 'bold 20px "JetBrains Mono", monospace';
+          ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#ef4444';
+          ctx.fillText(code[i], -6, 6);
+          ctx.restore();
+        }
+      }
+
+      // ================== BRUTE-FORCE LOCKOUT ==================
+      function getLockState() {
+        return lsGet(KEYS.lock, { attempts: 0, lockedUntil: 0, strikes: 0 });
+      }
+      function updateLockoutUI() {
+        clearInterval(state.lockInterval);
+        const lock = getLockState();
+        const banner = document.getElementById('lockout-banner');
+        const submitBtn = document.getElementById('login-submit-btn');
+        const attemptsEl = document.getElementById('login-attempts-info');
+        attemptsEl.textContent = `${lock.attempts} / 3`;
+
+        const tick = () => {
+          const cur = getLockState();
+          const rem = Math.ceil((cur.lockedUntil - Date.now()) / 1000);
+          if (rem > 0) {
+            banner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('lockout-timer-text').textContent = `Coba lagi dalam ${rem} detik.`;
+          } else {
+            banner.classList.add('hidden');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            clearInterval(state.lockInterval);
+          }
+        };
+        tick();
+        if (lock.lockedUntil > Date.now()) {
+          state.lockInterval = setInterval(tick, 1000);
+        }
+      }
+
+      // ================== BADGE HELPERS ==================
+      function catBadgeHTML(cat) {
+        const map = {
+          game: 'bg-red-500/15 text-red-300 border-red-500/30',
+          launcher: 'bg-white/10 text-neutral-200 border-white/25',
+          other: 'bg-neutral-800 text-neutral-200 border-neutral-600'
+        };
+        const label = { game: 'Game', launcher: 'Launcher', other: 'Other' }[cat] || cat;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border ${map[cat] || 'bg-neutral-800 text-neutral-300 border-neutral-700'}">${escapeHTML(label)}</span>`;
+      }
+
+      function typeBadgeHTML(type) {
+        if (type === 'official') {
+          return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-black border border-white">Official</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-600/20 text-red-300 border border-red-500/45">Port</span>`;
+      }
+
+      // ================== PUBLIC RENDERING ==================
+      function getFilteredItems() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.items.filter(item => {
+          const cats = Array.isArray(item.categories) ? item.categories : [];
+          if (state.activeCat !== 'all' && !cats.includes(state.activeCat)) return false;
+          if (state.typeFilter !== 'all' && item.type !== state.typeFilter) return false;
+          if (q) {
+            const hay = `${item.title} ${item.year} ${item.size} ${item.type} ${item.description} ${cats.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          switch (state.sortBy) {
+            case 'year-asc': return (Number(a.year) || 0) - (Number(b.year) || 0);
+            case 'title-asc': return String(a.title).localeCompare(String(b.title));
+            case 'title-desc': return String(b.title).localeCompare(String(a.title));
+            case 'size-desc': return parseSizeMB(b.size) - parseSizeMB(a.size);
+            case 'size-asc': return parseSizeMB(a.size) - parseSizeMB(b.size);
+            default: return (Number(b.year) || 0) - (Number(a.year) || 0);
+          }
+        });
+        return filtered;
+      }
+
+      function renderPublic() {
+        // Stats
+        document.getElementById('stat-total').textContent = state.items.length;
+        document.getElementById('stat-game').textContent = state.items.filter(i => (i.categories || []).includes('game')).length;
+        document.getElementById('stat-launcher').textContent = state.items.filter(i => (i.categories || []).includes('launcher')).length;
+        document.getElementById('stat-official').textContent = state.items.filter(i => i.type === 'official').length;
+
+        // Category pills active styling
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+          const active = btn.dataset.cat === state.activeCat;
+          btn.className = active
+            ? 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-red-600 text-white shadow shadow-red-600/35'
+            : 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50';
+        });
+
+        const list = getFilteredItems();
+        document.getElementById('result-count').textContent = `Menampilkan ${list.length} dari ${state.items.length} item`;
+
+        const container = document.getElementById('items-list');
+        const empty = document.getElementById('empty-state');
+
+        if (list.length === 0) {
+          container.innerHTML = '';
+          empty.classList.remove('hidden');
+          lucide.createIcons();
+          return;
+        }
+        empty.classList.add('hidden');
+
+        container.innerHTML = list.map(item => {
+          const cats = (item.categories || []).map(catBadgeHTML).join('');
+          const imgIcon = item.images && item.images.length > 0
+            ? `<span class="text-[10px] font-mono text-neutral-400 inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3 text-red-400"></i>${item.images.length}</span>`
+            : '';
+          return `
+            <button data-item-id="${escapeHTML(item.id)}" class="item-row w-full text-left px-4 sm:px-5 py-3.5 row-hover border-l-2 border-transparent hover:border-l-red-400 focus:outline-none">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center">
+                <div class="md:col-span-6 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-semibold text-sm text-white truncate">${escapeHTML(item.title)}</span>
+                    ${imgIcon}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5">${cats}</div>
+                </div>
+                <div class="flex md:hidden items-center justify-between text-xs font-mono text-neutral-300 pt-1 border-t border-neutral-800/60 mt-1">
+                  <span>Tahun: <strong class="text-white">${escapeHTML(item.year)}</strong></span>
+                  <span>${escapeHTML(item.size)}</span>
+                  ${typeBadgeHTML(item.type)}
+                </div>
+                <div class="hidden md:block md:col-span-2 text-center font-mono text-sm text-neutral-200">${escapeHTML(item.year)}</div>
+                <div class="hidden md:block md:col-span-2 text-center font-mono text-sm text-neutral-200">${escapeHTML(item.size)}</div>
+                <div class="hidden md:flex md:col-span-2 justify-center">${typeBadgeHTML(item.type)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      }
+
+      // ================== DETAIL MODAL ==================
+      const LINK_DEFS = {
+        official: [
+          { key: 'game', label: 'Game', requiredHint: true },
+          { key: 'update', label: 'Update (Optional)', requiredHint: false }
+        ],
+        port: [
+          { key: 'base', label: 'Base Game / ROMs', requiredHint: false },
+          { key: 'launcher', label: 'Launcher', requiredHint: false },
+          { key: 'other', label: 'Other (DLC / Update / Fix)', requiredHint: false }
+        ]
+      };
+
+      function normalizeLinkArray(val) {
+        if (!val) return [];
+        if (Array.isArray(val)) {
+          return val
+            .map(entry => {
+              if (typeof entry === 'string') return { label: '', url: entry.trim() };
+              if (entry && typeof entry === 'object') {
+                return { label: String(entry.label || '').trim(), url: String(entry.url || '').trim() };
+              }
+              return null;
+            })
+            .filter(e => e && e.url);
+        }
+        if (typeof val === 'string' && val.trim()) {
+          return [{ label: '', url: val.trim() }];
+        }
+        return [];
+      }
+
+      function getNormalizedLinks(item) {
+        const raw = item.links && typeof item.links === 'object' ? item.links : null;
+        if (raw) {
+          return {
+            game: normalizeLinkArray(raw.game),
+            update: normalizeLinkArray(raw.update),
+            base: normalizeLinkArray(raw.base),
+            launcher: normalizeLinkArray(raw.launcher),
+            other: normalizeLinkArray(raw.other)
+          };
+        }
+        if (item.type === 'port') {
+          return {
+            game: [],
+            update: [],
+            base: normalizeLinkArray(item.downloadUrl),
+            launcher: [],
+            other: normalizeLinkArray(item.mirrorUrl)
+          };
+        }
+        return {
+          game: normalizeLinkArray(item.downloadUrl),
+          update: normalizeLinkArray(item.mirrorUrl),
+          base: [],
+          launcher: [],
+          other: []
+        };
+      }
+
+      function ensureEditorLinksBucket() {
+        if (!state.editorLinks) {
+          state.editorLinks = { game: [], update: [], base: [], launcher: [], other: [] };
+        }
+      }
+
+      function renderEditorLinkFields() {
+        ensureEditorLinksBucket();
+        const typeVal = document.getElementById('edit-type').value === 'port' ? 'port' : 'official';
+        const isPort = typeVal === 'port';
+        const badge = document.getElementById('edit-links-mode-label');
+        badge.textContent = isPort ? 'Port' : 'Official';
+        badge.className = isPort
+          ? 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-red-600/20 text-red-300 border border-red-500/45'
+          : 'text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-white text-black';
+
+        const container = document.getElementById('edit-links-container');
+        const defs = LINK_DEFS[typeVal];
+        container.innerHTML = defs.map(def => {
+          const rows = state.editorLinks[def.key] || [];
+          const rowsHtml = rows.length > 0
+            ? rows.map((row, idx) => `
+              <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <input type="text" data-link-key="${def.key}" data-link-idx="${idx}" data-link-field="label"
+                  value="${escapeHTML(row.label || '')}" placeholder="Label (opsional, mis. Server 1)"
+                  class="link-input sm:w-44 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                <div class="flex gap-2 flex-1">
+                  <input type="url" data-link-key="${def.key}" data-link-idx="${idx}" data-link-field="url"
+                    value="${escapeHTML(row.url || '')}" placeholder="https://..."
+                    class="link-input flex-1 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                  <button type="button" data-rm-link-key="${def.key}" data-rm-link-idx="${idx}"
+                    class="rm-link-btn px-2.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-red-600/25 border border-neutral-700 hover:border-red-500/50 text-neutral-400 hover:text-red-300 transition shrink-0" title="Hapus link">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            `).join('')
+            : `<div class="text-[11px] text-neutral-500 italic">Belum ada link. Klik "+ Tambah" untuk menambahkan.</div>`;
+
+          return `
+            <div class="p-3 rounded-xl bg-black/40 border border-neutral-800/90 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-neutral-200">${escapeHTML(def.label)}</span>
+                <button type="button" data-add-link-key="${def.key}"
+                  class="add-link-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 text-red-200 transition">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                  <span>Tambah</span>
+                </button>
+              </div>
+              <div class="space-y-2">${rowsHtml}</div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
+      function toggleEditorLinkFields() {
+        renderEditorLinkFields();
+      }
+
+      function openDetailModal(id) {
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+
+        document.getElementById('detail-title').textContent = item.title;
+        document.getElementById('detail-year').textContent = item.year;
+        document.getElementById('detail-size').textContent = item.size;
+        document.getElementById('detail-type').textContent = item.type === 'official' ? 'Official' : 'Port';
+        document.getElementById('detail-desc').textContent = item.description || 'Tidak ada deskripsi.';
+        document.getElementById('detail-badges').innerHTML = (item.categories || []).map(catBadgeHTML).join('') + typeBadgeHTML(item.type);
+
+        // Optional Gallery
+        const imgs = Array.isArray(item.images) ? item.images.map(sanitizeURL).filter(Boolean) : [];
+        const wrap = document.getElementById('detail-gallery-wrap');
+        const mainImg = document.getElementById('detail-main-img');
+        const thumbs = document.getElementById('detail-thumbs');
+        if (imgs.length > 0) {
+          wrap.classList.remove('hidden');
+          mainImg.src = imgs[0];
+          thumbs.innerHTML = imgs.length > 1
+            ? imgs.map((src, idx) => `
+              <button type="button" data-thumb="${idx}" class="thumb-btn w-20 h-12 rounded-lg overflow-hidden border ${idx === 0 ? 'border-red-400' : 'border-neutral-700'} shrink-0 focus:outline-none">
+                <img src="${src}" alt="Thumb ${idx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join('')
+            : '';
+          thumbs.querySelectorAll('.thumb-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const i = Number(btn.dataset.thumb);
+              mainImg.src = imgs[i];
+              thumbs.querySelectorAll('.thumb-btn').forEach((b, bi) => {
+                b.className = `thumb-btn w-20 h-12 rounded-lg overflow-hidden border ${bi === i ? 'border-red-400' : 'border-neutral-700'} shrink-0 focus:outline-none`;
+              });
+            });
+          });
+        } else {
+          wrap.classList.add('hidden');
+          mainImg.src = '';
+          thumbs.innerHTML = '';
+        }
+
+        // Structured Download Sections (Port vs Official)
+        const dlWrap = document.getElementById('detail-downloads');
+        const links = getNormalizedLinks(item);
+        const defs = item.type === 'port' ? LINK_DEFS.port : LINK_DEFS.official;
+        const activeSections = defs
+          .map((def, sIdx) => ({
+            label: def.label,
+            primaryGroup: sIdx === 0,
+            items: (links[def.key] || [])
+              .map(entry => ({ label: entry.label, url: sanitizeURL(entry.url) }))
+              .filter(entry => entry.url)
+          }))
+          .filter(sec => sec.items.length > 0);
+
+        if (activeSections.length > 0) {
+          dlWrap.innerHTML = activeSections.map(sec => `
+            <div class="space-y-2">
+              <div class="flex items-center gap-3">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-neutral-300 shrink-0">${escapeHTML(sec.label)}</span>
+                <span class="flex-1 border-b border-dashed border-neutral-700"></span>
+                ${sec.items.length > 1 ? `<span class="text-[10px] font-mono text-neutral-500 shrink-0">${sec.items.length} link</span>` : ''}
+              </div>
+              <div class="space-y-1.5">
+                ${sec.items.map((entry, idx) => {
+                  const btnText = entry.label
+                    ? entry.label
+                    : (sec.items.length > 1 ? `Link ${sec.label} #${idx + 1}` : `Link ${sec.label}`);
+                  const isPrimary = sec.primaryGroup && idx === 0;
+                  return `
+                    <a href="${escapeHTML(entry.url)}" target="_blank" rel="noopener noreferrer"
+                      class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition ${isPrimary
+                        ? 'bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white shadow-lg shadow-red-600/20'
+                        : 'bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/60 text-neutral-100'}">
+                      <span class="inline-flex items-center gap-2 truncate">
+                        <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span class="truncate">${escapeHTML(btnText)}</span>
+                      </span>
+                      <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0 opacity-80"></i>
+                    </a>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('');
+        } else {
+          dlWrap.innerHTML = `<div class="text-xs text-neutral-400 font-mono">Link download belum diisi.</div>`;
+        }
+
+        document.getElementById('detail-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      // ================== ADMIN RENDERING ==================
+      function renderAdminTable() {
+        document.getElementById('adm-stat-total').textContent = state.items.length;
+        document.getElementById('adm-stat-game').textContent = state.items.filter(i => (i.categories || []).includes('game')).length;
+        document.getElementById('adm-stat-launcher').textContent = state.items.filter(i => (i.categories || []).includes('launcher')).length;
+        document.getElementById('adm-stat-other').textContent = state.items.filter(i => (i.categories || []).includes('other')).length;
+
+        const q = state.adminSearch.trim().toLowerCase();
+        const rows = state.items.filter(item => {
+          if (!q) return true;
+          return `${item.title} ${item.year} ${item.type} ${(item.categories || []).join(' ')}`.toLowerCase().includes(q);
+        });
+
+        const body = document.getElementById('admin-table-body');
+        if (rows.length === 0) {
+          body.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-neutral-400">Belum ada data.</td></tr>`;
+          return;
+        }
+        body.innerHTML = rows.map(item => `
+          <tr class="hover:bg-neutral-900/60 transition">
+            <td class="px-4 py-3 font-semibold text-white">${escapeHTML(item.title)}</td>
+            <td class="px-4 py-3"><div class="flex flex-wrap gap-1">${(item.categories || []).map(catBadgeHTML).join('')}</div></td>
+            <td class="px-4 py-3 font-mono text-neutral-300">${escapeHTML(item.year)}</td>
+            <td class="px-4 py-3 font-mono text-neutral-300">${escapeHTML(item.size)}</td>
+            <td class="px-4 py-3">${typeBadgeHTML(item.type)}</td>
+            <td class="px-4 py-3 font-mono text-neutral-400">${(item.images || []).length} img</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <button data-edit-id="${escapeHTML(item.id)}" class="adm-edit-btn p-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 mr-1" title="Edit">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button data-del-id="${escapeHTML(item.id)}" class="adm-del-btn p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300" title="Hapus">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </td>
+          </tr>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      function renderSecurityLogs() {
+        const logs = lsGet(KEYS.logs, []);
+        const el = document.getElementById('security-logs-list');
+        if (logs.length === 0) {
+          el.innerHTML = `<div class="text-xs text-neutral-500 text-center py-6">Belum ada log keamanan.</div>`;
+          return;
+        }
+        const badge = {
+          danger: 'text-rose-300 bg-rose-500/15 border-rose-500/30',
+          warn: 'text-neutral-200 bg-neutral-800 border-neutral-600',
+          success: 'text-white bg-white/10 border-white/30',
+          info: 'text-red-300 bg-red-500/15 border-red-500/30'
+        };
+        el.innerHTML = logs.map(l => {
+          const t = new Date(l.ts).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          return `
+            <div class="p-2.5 rounded-xl bg-neutral-950/75 border border-neutral-800/80 flex items-start gap-2.5">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono uppercase border shrink-0 ${badge[l.level] || badge.info}">${escapeHTML(l.level)}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs text-neutral-200 break-words">${escapeHTML(l.message)}</div>
+                <div class="text-[10px] font-mono text-neutral-500 mt-0.5">${escapeHTML(t)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ================== EDITOR MODAL ==================
+      function openEditorModal(item = null) {
+        const isEdit = !!item;
+        document.getElementById('editor-modal-title').textContent = isEdit ? 'Edit Aplikasi / Game' : 'Tambah Aplikasi / Game';
+        document.getElementById('edit-id').value = isEdit ? item.id : '';
+        document.getElementById('edit-title').value = isEdit ? item.title : '';
+        document.getElementById('edit-year').value = isEdit ? item.year : new Date().getFullYear();
+        document.getElementById('edit-size').value = isEdit ? item.size : '';
+        document.getElementById('edit-type').value = isEdit ? item.type : 'official';
+        document.getElementById('edit-desc').value = isEdit ? item.description : '';
+        const links = isEdit
+          ? getNormalizedLinks(item)
+          : { game: [{ label: '', url: '' }], update: [], base: [{ label: '', url: '' }], launcher: [], other: [] };
+        state.editorLinks = {
+          game: links.game.map(x => ({ ...x })),
+          update: links.update.map(x => ({ ...x })),
+          base: links.base.map(x => ({ ...x })),
+          launcher: links.launcher.map(x => ({ ...x })),
+          other: links.other.map(x => ({ ...x }))
+        };
+        renderEditorLinkFields();
+        document.getElementById('edit-img-url-input').value = '';
+
+        const cats = isEdit && Array.isArray(item.categories) ? item.categories : ['game'];
+        document.querySelectorAll('.edit-cat-cb').forEach(cb => {
+          cb.checked = cats.includes(cb.value);
+        });
+
+        state.editorImages = isEdit && Array.isArray(item.images) ? [...item.images] : [];
+        renderEditorImages();
+        document.getElementById('editor-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      function renderEditorImages() {
+        document.getElementById('edit-img-count').textContent = `${state.editorImages.length} gambar`;
+        const wrap = document.getElementById('edit-images-preview');
+        if (state.editorImages.length === 0) {
+          wrap.innerHTML = `<span class="text-[11px] text-neutral-500 italic">Tidak ada gambar ditambahkan (tampilan detail akan tampil bersih tanpa galeri).</span>`;
+          return;
+        }
+        wrap.innerHTML = state.editorImages.map((src, i) => `
+          <div class="relative w-24 h-16 rounded-lg overflow-hidden border border-neutral-700 group bg-neutral-900">
+            <img src="${escapeHTML(sanitizeURL(src))}" alt="Img ${i + 1}" class="w-full h-full object-cover" />
+            <button type="button" data-rm-img="${i}" class="rm-img-btn absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center opacity-90 hover:opacity-100">
+              <i data-lucide="x" class="w-3 h-3"></i>
+            </button>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      // ================== GITHUB API SYNC ==================
+      function saveGhConfig() {
+        const cfg = {
+          repo: document.getElementById('gh-repo').value.trim(),
+          branch: document.getElementById('gh-branch').value.trim() || 'main',
+          path: document.getElementById('gh-path').value.trim() || 'data.json',
+          autoSync: document.getElementById('gh-autosync').checked
+        };
+        const tok = document.getElementById('gh-token').value.trim();
+        lsSet(KEYS.ghConfig, cfg);
+        if (tok) ssSet(KEYS.ghToken, tok);
+        updateDbModeBadge();
+        return { ...cfg, token: tok };
+      }
+
+      function updateDbModeBadge() {
+        const cfg = lsGet(KEYS.ghConfig, {});
+        const tok = ssGet(KEYS.ghToken, '');
+        const badge = document.getElementById('db-mode-badge');
+        const ghBadge = document.getElementById('gh-status-badge');
+        const hint = document.getElementById('admin-sync-hint');
+
+        if (cfg.repo && tok) {
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span><span>GitHub DB</span>`;
+          ghBadge.textContent = 'Ready';
+          ghBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/15 text-white border border-white/35 shrink-0';
+          hint.textContent = `Sync: ${cfg.repo}/${cfg.path}`;
+        } else {
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>Local DB</span>`;
+          ghBadge.textContent = 'Disconnected';
+          ghBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono bg-neutral-800 text-neutral-400 shrink-0';
+          hint.textContent = 'Penyimpanan: LocalStorage';
+        }
+      }
+
+      function toBase64UTF8(str) {
+        return btoa(unescape(encodeURIComponent(str)));
+      }
+      function fromBase64UTF8(b64) {
+        return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+      }
+
+      async function pullFromGitHub() {
+        const cfg = saveGhConfig();
+        if (!cfg.repo || !cfg.repo.includes('/')) {
+          toast('Isi Owner / Repo dengan format username/repo.', 'warn');
+          return;
+        }
+        try {
+          const headers = { Accept: 'application/vnd.github+json' };
+          if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
+          const url = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}`;
+          const res = await fetch(url, { headers });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          state.ghSha = data.sha || null;
+          const parsed = JSON.parse(fromBase64UTF8(data.content));
+          if (!Array.isArray(parsed)) throw new Error('Format JSON harus berupa array.');
+          state.items = parsed;
+          lsSet(KEYS.items, state.items);
+          renderAdminTable();
+          renderPublic();
+          addSecurityLog('success', `Pull GitHub DB berhasil dari ${cfg.repo}/${cfg.path} (${parsed.length} item).`);
+          toast(`Berhasil pull ${parsed.length} item dari GitHub!`, 'success');
+        } catch (err) {
+          addSecurityLog('warn', `Gagal pull GitHub DB: ${err.message}`);
+          toast(`Gagal pull GitHub: ${err.message}`, 'error');
+        }
+      }
+
+      async function pushToGitHub(silent = false) {
+        const cfg = saveGhConfig();
+        if (!cfg.repo || !cfg.repo.includes('/') || !cfg.token) {
+          if (!silent) toast('Isi Owner/Repo dan GitHub Token (PAT) untuk push.', 'warn');
+          return;
+        }
+        try {
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${cfg.token}`,
+            'Content-Type': 'application/json'
+          };
+          const url = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+
+          // Fetch latest SHA if file already exists; if 404, auto-create new data.json in repo
+          let sha = null;
+          let isCreate = false;
+          const checkRes = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+          if (checkRes.ok) {
+            const checkData = await checkRes.json();
+            sha = checkData.sha || null;
+          } else if (checkRes.status === 404) {
+            sha = null;
+            isCreate = true;
+          }
+
+          const payload = {
+            message: isCreate
+              ? `chore(db): create ${cfg.path} via FERDEVIL87X Admin (${state.items.length} items)`
+              : `chore(db): update ${cfg.path} via FERDEVIL87X Admin (${state.items.length} items)`,
+            content: toBase64UTF8(JSON.stringify(state.items, null, 2)),
+            branch: cfg.branch
+          };
+          if (sha) payload.sha = sha;
+
+          const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(payload) });
+          if (!putRes.ok) {
+            const errBody = await putRes.text();
+            throw new Error(`HTTP ${putRes.status}: ${errBody.slice(0, 120)}`);
+          }
+          const result = await putRes.json();
+          state.ghSha = result.content?.sha || sha;
+          const actionLabel = isCreate ? 'otomatis dibuat & di-commit' : 'diperbarui & di-commit';
+          addSecurityLog('success', `File ${cfg.path} ${actionLabel} ke ${cfg.repo}.`);
+          toast(`Database ${cfg.path} berhasil ${actionLabel} ke GitHub!`, 'success');
+        } catch (err) {
+          addSecurityLog('warn', `Gagal push GitHub DB: ${err.message}`);
+          toast(`Gagal push GitHub: ${err.message}`, 'error');
+        }
+      }
+
+      function persistItems() {
+        lsSet(KEYS.items, state.items);
+        const cfg = lsGet(KEYS.ghConfig, {});
+        const tok = ssGet(KEYS.ghToken, '');
+        if (cfg.autoSync && cfg.repo && tok) {
+          pushToGitHub(true);
+        }
+      }
+
+      // ================== EXPORT HELPERS ==================
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function sqlEsc(val) {
+        return String(val ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      }
+
+      function generateMySQLDump() {
+        let sql = `-- FERDEVIL87X MySQL Schema & Seed Dump\n-- Generated: ${new Date().toISOString()}\n\n`;
+        sql += `CREATE TABLE IF NOT EXISTS apps (\n`;
+        sql += `  id VARCHAR(64) PRIMARY KEY,\n`;
+        sql += `  title VARCHAR(255) NOT NULL,\n`;
+        sql += `  release_year INT NOT NULL,\n`;
+        sql += `  file_size VARCHAR(64) NOT NULL,\n`;
+        sql += `  release_type ENUM('official','port') NOT NULL,\n`;
+        sql += `  description TEXT,\n`;
+        sql += `  dl_game_url TEXT,\n`;
+        sql += `  dl_update_url TEXT,\n`;
+        sql += `  dl_base_url TEXT,\n`;
+        sql += `  dl_launcher_url TEXT,\n`;
+        sql += `  dl_other_url TEXT,\n`;
+        sql += `  images_json LONGTEXT,\n`;
+        sql += `  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP\n`;
+        sql += `) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\n`;
+
+        sql += `CREATE TABLE IF NOT EXISTS app_categories (\n`;
+        sql += `  app_id VARCHAR(64) NOT NULL,\n`;
+        sql += `  category ENUM('game','launcher','other') NOT NULL,\n`;
+        sql += `  PRIMARY KEY (app_id, category),\n`;
+        sql += `  FOREIGN KEY (app_id) REFERENCES apps(id) ON DELETE CASCADE\n`;
+        sql += `) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\n`;
+
+        for (const item of state.items) {
+          const imgsJson = JSON.stringify(item.images || []);
+          const lk = getNormalizedLinks(item);
+          sql += `INSERT INTO apps (id, title, release_year, file_size, release_type, description, dl_game_url, dl_update_url, dl_base_url, dl_launcher_url, dl_other_url, images_json) VALUES (`;
+          sql += `'${sqlEsc(item.id)}', '${sqlEsc(item.title)}', ${Number(item.year) || 0}, '${sqlEsc(item.size)}', `;
+          sql += `'${item.type === 'port' ? 'port' : 'official'}', '${sqlEsc(item.description)}', `;
+          sql += `'${sqlEsc(JSON.stringify(lk.game || []))}', '${sqlEsc(JSON.stringify(lk.update || []))}', '${sqlEsc(JSON.stringify(lk.base || []))}', '${sqlEsc(JSON.stringify(lk.launcher || []))}', '${sqlEsc(JSON.stringify(lk.other || []))}', '${sqlEsc(imgsJson)}');\n`;
+          for (const cat of (item.categories || [])) {
+            if (['game', 'launcher', 'other'].includes(cat)) {
+              sql += `INSERT INTO app_categories (app_id, category) VALUES ('${sqlEsc(item.id)}', '${cat}');\n`;
+            }
+          }
+        }
+        return sql;
+      }
+
+      // ================== EVENT LISTENERS ==================
+      // Brand home button
+      document.getElementById('brand-home-btn').addEventListener('click', () => {
+        if (window.location.hash) window.location.hash = '';
+        showView('public');
+      });
+      document.getElementById('admin-exit-btn').addEventListener('click', () => {
+        if (window.location.hash) window.location.hash = '';
+        showView('public');
+      });
+
+      // Hidden keyboard shortcut Ctrl + Shift + A to open backend
+      window.addEventListener('keydown', e => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          window.location.hash = '#/admin';
+          routeFromLocation();
+        }
+        if (e.key === 'Escape') {
+          document.getElementById('detail-modal').classList.add('hidden');
+          document.getElementById('editor-modal').classList.add('hidden');
+          document.getElementById('delete-modal').classList.add('hidden');
+          document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+      });
+      window.addEventListener('hashchange', routeFromLocation);
+
+      // Search & Filters
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', () => {
+        state.search = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', !state.search);
+        renderPublic();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        clearSearchBtn.classList.add('hidden');
+        renderPublic();
+      });
+      document.getElementById('type-filter').addEventListener('change', e => {
+        state.typeFilter = e.target.value;
+        renderPublic();
+      });
+      document.getElementById('sort-select').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderPublic();
+      });
+      document.getElementById('category-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        state.activeCat = btn.dataset.cat;
+        renderPublic();
+      });
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        state.search = '';
+        state.activeCat = 'all';
+        state.typeFilter = 'all';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.getElementById('type-filter').value = 'all';
+        renderPublic();
+      });
+
+      // Open detail modal on list row click
+      document.getElementById('items-list').addEventListener('click', e => {
+        const row = e.target.closest('.item-row');
+        if (!row) return;
+        openDetailModal(row.dataset.itemId);
+      });
+      document.getElementById('close-detail-btn').addEventListener('click', () => {
+        document.getElementById('detail-modal').classList.add('hidden');
+      });
+      document.getElementById('detail-modal').addEventListener('click', e => {
+        if (e.target.id === 'detail-modal') document.getElementById('detail-modal').classList.add('hidden');
+      });
+      document.getElementById('detail-main-img').addEventListener('click', e => {
+        if (!e.target.src) return;
+        document.getElementById('lightbox-img').src = e.target.src;
+        document.getElementById('lightbox-modal').classList.remove('hidden');
+      });
+      document.getElementById('lightbox-modal').addEventListener('click', () => {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      });
+
+      // Admin Login
+      document.getElementById('refresh-captcha-btn').addEventListener('click', generateCaptcha);
+      document.getElementById('toggle-pw-btn').addEventListener('click', () => {
+        const pw = document.getElementById('login-password');
+        pw.type = pw.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('admin-login-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const lock = getLockState();
+        if (lock.lockedUntil > Date.now()) {
+          updateLockoutUI();
+          return;
+        }
+
+        // Anti-bot 1: Honeypot
+        const hp = document.getElementById('hp-website').value.trim();
+        if (hp) {
+          addSecurityLog('danger', 'Bot trap terpicu (honeypot terisi). Akses diblokir.');
+          toast('Permintaan mencurigakan ditolak.', 'error');
+          return;
+        }
+
+        // Anti-bot 2: Submit too fast (< 700ms)
+        if (Date.now() - state.loginLoadedAt < 700) {
+          addSecurityLog('warn', 'Percobaan submit terlalu cepat (indikasi bot).');
+          toast('Terlalu cepat, coba lagi.', 'warn');
+          return;
+        }
+
+        // Anti-bot 3: Captcha check
+        const cap = document.getElementById('login-captcha').value.trim().toUpperCase();
+        if (cap !== state.captchaCode) {
+          addSecurityLog('warn', 'Kode captcha salah saat percobaan login.');
+          toast('Kode keamanan (captcha) tidak cocok.', 'error');
+          document.getElementById('login-captcha').value = '';
+          generateCaptcha();
+          return;
+        }
+
+        const user = document.getElementById('login-username').value.trim();
+        const pass = document.getElementById('login-password').value;
+        const cred = lsGet(KEYS.cred, { username: DEFAULT_USER, hash: '' });
+        const inputHash = await sha256Hex(SALT + pass);
+
+        if (user === cred.username && inputHash === cred.hash) {
+          lsSet(KEYS.lock, { attempts: 0, lockedUntil: 0, strikes: 0 });
+          createSession();
+          addSecurityLog('success', `Login admin berhasil oleh "${user}".`);
+          document.getElementById('login-password').value = '';
+          document.getElementById('login-captcha').value = '';
+          toast('Selamat datang di panel backend!', 'success');
+          showView('admin');
+        } else {
+          const attempts = lock.attempts + 1;
+          let lockedUntil = 0;
+          let strikes = lock.strikes || 0;
+          if (attempts >= 3) {
+            strikes += 1;
+            const waitSec = 30 * Math.pow(2, Math.min(strikes - 1, 3)); // 30s, 60s, 120s, 240s
+            lockedUntil = Date.now() + waitSec * 1000;
+            lsSet(KEYS.lock, { attempts: 0, lockedUntil, strikes });
+            addSecurityLog('danger', `3x gagal login! Brute-force lockout aktif selama ${waitSec} detik.`);
+            toast(`Akses dikunci ${waitSec} detik karena terlalu banyak gagal login.`, 'error');
+          } else {
+            lsSet(KEYS.lock, { attempts, lockedUntil: 0, strikes });
+            addSecurityLog('warn', `Login gagal oleh "${user}" (${attempts}/3).`);
+            toast(`Username atau password salah (${attempts}/3).`, 'error');
+          }
+          document.getElementById('login-captcha').value = '';
+          generateCaptcha();
+          updateLockoutUI();
+        }
+      });
+
+      // Admin Logout
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        clearInterval(state.sessionInterval);
+        ssDel(KEYS.session);
+        addSecurityLog('info', 'Admin logout dari sesi backend.');
+        toast('Berhasil keluar dari backend.', 'info');
+        window.location.hash = '';
+        showView('public');
+      });
+
+      // Admin Tabs
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.adminTab = btn.dataset.tab;
+          document.querySelectorAll('.admin-tab').forEach(b => {
+            const active = b.dataset.tab === state.adminTab;
+            b.className = active
+              ? 'admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition bg-red-600 text-white flex items-center gap-1.5'
+              : 'admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition glass text-neutral-300 hover:text-white flex items-center gap-1.5';
+          });
+          document.getElementById('tab-manage').classList.toggle('hidden', state.adminTab !== 'manage');
+          document.getElementById('tab-database').classList.toggle('hidden', state.adminTab !== 'database');
+          document.getElementById('tab-security').classList.toggle('hidden', state.adminTab !== 'security');
+        });
+      });
+
+      // Admin Search & Add
+      document.getElementById('admin-search-input').addEventListener('input', e => {
+        state.adminSearch = e.target.value;
+        renderAdminTable();
+      });
+      document.getElementById('admin-add-btn').addEventListener('click', () => openEditorModal(null));
+
+      // Admin Table Actions (Edit / Delete)
+      document.getElementById('admin-table-body').addEventListener('click', e => {
+        const editBtn = e.target.closest('.adm-edit-btn');
+        if (editBtn) {
+          const item = state.items.find(x => x.id === editBtn.dataset.editId);
+          if (item) openEditorModal(item);
+          return;
+        }
+        const delBtn = e.target.closest('.adm-del-btn');
+        if (delBtn) {
+          const item = state.items.find(x => x.id === delBtn.dataset.delId);
+          if (!item) return;
+          state.pendingDeleteId = item.id;
+          document.getElementById('delete-modal-text').textContent = `Anda akan menghapus "${item.title}" dari database.`;
+          document.getElementById('delete-modal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        state.pendingDeleteId = null;
+        document.getElementById('delete-modal').classList.add('hidden');
+      });
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (!state.pendingDeleteId) return;
+        const target = state.items.find(x => x.id === state.pendingDeleteId);
+        state.items = state.items.filter(x => x.id !== state.pendingDeleteId);
+        persistItems();
+        addSecurityLog('info', `Menghapus item: "${target ? target.title : state.pendingDeleteId}".`);
+        state.pendingDeleteId = null;
+        document.getElementById('delete-modal').classList.add('hidden');
+        renderAdminTable();
+        toast('Item berhasil dihapus.', 'success');
+      });
+
+      document.getElementById('edit-type').addEventListener('change', () => renderEditorLinkFields());
+      // Dynamic multi-link controls inside Editor Modal
+      document.getElementById('edit-links-container').addEventListener('click', e => {
+        const addBtn = e.target.closest('.add-link-btn');
+        if (addBtn) {
+          const key = addBtn.dataset.addLinkKey;
+          ensureEditorLinksBucket();
+          state.editorLinks[key] = state.editorLinks[key] || [];
+          state.editorLinks[key].push({ label: '', url: '' });
+          renderEditorLinkFields();
+          return;
+        }
+        const rmBtn = e.target.closest('.rm-link-btn');
+        if (rmBtn) {
+          const key = rmBtn.dataset.rmLinkKey;
+          const idx = Number(rmBtn.dataset.rmLinkIdx);
+          if (state.editorLinks && Array.isArray(state.editorLinks[key])) {
+            state.editorLinks[key].splice(idx, 1);
+            renderEditorLinkFields();
+          }
+        }
+      });
+      document.getElementById('edit-links-container').addEventListener('input', e => {
+        const inp = e.target.closest('.link-input');
+        if (!inp) return;
+        const key = inp.dataset.linkKey;
+        const idx = Number(inp.dataset.linkIdx);
+        const field = inp.dataset.linkField;
+        if (state.editorLinks && state.editorLinks[key] && state.editorLinks[key][idx]) {
+          state.editorLinks[key][idx][field] = inp.value;
+        }
+      });
+      // Editor Modal Close
+      document.getElementById('close-editor-btn').addEventListener('click', () => document.getElementById('editor-modal').classList.add('hidden'));
+      document.getElementById('cancel-editor-btn').addEventListener('click', () => document.getElementById('editor-modal').classList.add('hidden'));
+
+      // Editor Images Add URL / Upload File / Remove
+      document.getElementById('add-img-url-btn').addEventListener('click', () => {
+        const inp = document.getElementById('edit-img-url-input');
+        const safe = sanitizeURL(inp.value);
+        if (!safe) {
+          toast('Masukkan URL gambar yang valid (https:// atau http://).', 'warn');
+          return;
+        }
+        state.editorImages.push(safe);
+        inp.value = '';
+        renderEditorImages();
+      });
+
+      document.getElementById('edit-img-file-input').addEventListener('change', e => {
+        const files = Array.from(e.target.files || []);
+        files.forEach(file => {
+          if (file.size > 2 * 1024 * 1024) {
+            toast(`Gambar "${file.name}" > 2 MB. Disarankan gunakan URL eksternal.`, 'warn');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = ev => {
+            if (typeof ev.target.result === 'string') {
+              state.editorImages.push(ev.target.result);
+              renderEditorImages();
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = '';
+      });
+
+      document.getElementById('edit-images-preview').addEventListener('click', e => {
+        const btn = e.target.closest('.rm-img-btn');
+        if (!btn) return;
+        const idx = Number(btn.dataset.rmImg);
+        state.editorImages.splice(idx, 1);
+        renderEditorImages();
+      });
+
+      // Editor Form Submit (Create / Update)
+      document.getElementById('editor-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const cats = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map(cb => cb.value);
+        if (cats.length === 0) {
+          toast('Pilih minimal 1 kategori (Game, Launcher, atau Other).', 'warn');
+          return;
+        }
+        const itemType = document.getElementById('edit-type').value === 'port' ? 'port' : 'official';
+        const cleanArr = arr => (arr || [])
+          .map(e => ({ label: String(e.label || '').trim(), url: sanitizeURL(e.url) }))
+          .filter(e => e.url);
+
+        const links = itemType === 'port'
+          ? {
+              base: cleanArr(state.editorLinks.base),
+              launcher: cleanArr(state.editorLinks.launcher),
+              other: cleanArr(state.editorLinks.other)
+            }
+          : {
+              game: cleanArr(state.editorLinks.game),
+              update: cleanArr(state.editorLinks.update)
+            };
+
+        const hasAnyLink = Object.values(links).some(arr => arr.length > 0);
+        if (!hasAnyLink) {
+          toast('Isi minimal 1 link download yang valid (http:// atau https://).', 'warn');
+          return;
+        }
+
+        const existingId = document.getElementById('edit-id').value;
+        const payload = {
+          id: existingId || ('nx-' + Date.now().toString(36)),
+          title: document.getElementById('edit-title').value.trim(),
+          year: Number(document.getElementById('edit-year').value),
+          size: document.getElementById('edit-size').value.trim(),
+          type: itemType,
+          categories: cats,
+          description: document.getElementById('edit-desc').value.trim(),
+          links,
+          images: [...state.editorImages],
+          updatedAt: new Date().toISOString()
+        };
+
+        if (existingId) {
+          const idx = state.items.findIndex(x => x.id === existingId);
+          if (idx >= 0) state.items[idx] = payload;
+          addSecurityLog('info', `Update item: "${payload.title}".`);
+          toast('Data berhasil diperbarui!', 'success');
+        } else {
+          state.items.unshift(payload);
+          addSecurityLog('success', `Tambah item baru: "${payload.title}".`);
+          toast('Item baru berhasil ditambahkan!', 'success');
+        }
+
+        persistItems();
+        document.getElementById('editor-modal').classList.add('hidden');
+        renderAdminTable();
+      });
+
+      // GitHub Sync Controls
+      document.getElementById('gh-pull-btn').addEventListener('click', pullFromGitHub);
+      document.getElementById('gh-push-btn').addEventListener('click', () => pushToGitHub(false));
+      document.getElementById('gh-autosync').addEventListener('change', saveGhConfig);
+      document.getElementById('gh-disconnect-btn').addEventListener('click', () => {
+        lsSet(KEYS.ghConfig, { repo: '', branch: 'main', path: 'data.json', autoSync: false });
+        ssDel(KEYS.ghToken);
+        document.getElementById('gh-repo').value = '';
+        document.getElementById('gh-branch').value = 'main';
+        document.getElementById('gh-path').value = 'data.json';
+        document.getElementById('gh-token').value = '';
+        document.getElementById('gh-autosync').checked = false;
+        updateDbModeBadge();
+        toast('Konfigurasi GitHub di-reset.', 'info');
+      });
+
+      // Export / Import / Reset
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        downloadFile('data.json', JSON.stringify(state.items, null, 2), 'application/json');
+        toast('File data.json berhasil diunduh.', 'success');
+      });
+      document.getElementById('export-sql-btn').addEventListener('click', () => {
+        downloadFile('ferdevil87x_mysql.sql', generateMySQLDump(), 'application/sql');
+        toast('File SQL MySQL berhasil diekspor.', 'success');
+      });
+      document.getElementById('import-json-input').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result));
+            if (!Array.isArray(parsed)) throw new Error('Format JSON harus array.');
+            state.items = parsed;
+            persistItems();
+            renderAdminTable();
+            addSecurityLog('success', `Import data.json berhasil (${parsed.length} item).`);
+            toast(`Berhasil import ${parsed.length} item!`, 'success');
+          } catch (err) {
+            toast(`Gagal import JSON: ${err.message}`, 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        state.items = SEED_ITEMS;
+        persistItems();
+        renderAdminTable();
+        addSecurityLog('info', 'Data di-reset ke contoh demo.');
+        toast('Data demo dimuat ulang.', 'info');
+      });
+
+      // Security Settings
+      document.getElementById('change-cred-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const u = document.getElementById('new-admin-user').value.trim();
+        const p = document.getElementById('new-admin-pass').value;
+        if (u.length < 3 || p.length < 8) {
+          toast('Username min. 3 karakter, password min. 8 karakter.', 'warn');
+          return;
+        }
+        const hash = await sha256Hex(SALT + p);
+        lsSet(KEYS.cred, { username: u, hash });
+        document.getElementById('new-admin-pass').value = '';
+        addSecurityLog('success', `Kredensial admin diperbarui (username: "${u}").`);
+        toast('Kredensial admin berhasil diperbarui!', 'success');
+      });
+      document.getElementById('clear-logs-btn').addEventListener('click', () => {
+        lsSet(KEYS.logs, []);
+        renderSecurityLogs();
+        toast('Log keamanan dibersihkan.', 'info');
+      });
+
+      // Boot
+      initApp();
+    })();
+  </script>
+</body>
+</html>
