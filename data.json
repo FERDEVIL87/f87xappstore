@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "id": "nx-mxxahy9n",
+    "title": "Zelda : BOTW Android Port",
+    "year": 2026,
+    "size": "14.8GB",
+    "type": "port",
+    "categories": [
+      "game",
+      "launcher"
+    ],
+    "description": "Title ID: 01007EF00011E000\nRelease Date: March 03, 2017\nGenre: Action, Adventure\nPublisher: Nintendo\nDeveloper: Nintendo\nRegion: [Europe, USA, Asia, Japan]\nLanguages: German, English, Spanish, French, Italian, Japanese, Korean, Dutch, Russian, Chinese\nPlatform: Nintendo Switch\nRequired Firmware: Base – v8.0.0 | Update – v21.1.0\nRom Type: .NSP/XCI",
+    "links": {
+      "base": [
+        {
+          "label": "XCI+Update v1.5.0 – Part1",
+          "url": "https://megaup.net/2Aqcf/TLOZ-BOTW-NSwTcH-[BASE]-XCI-[Update150]-Ziperto.part1.rar"
+        }
+      ],
+      "launcher": [
+        {
+          "label": "BOTWRecompAndroid",
+          "url": "https://github.com/mamcjr/BOTWRecompAndroid/releases"
+        }
+      ],
+      "other": []
+    },
+    "images": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5kjIdb2Ikfrygrx7J1PE6T-1O-h6_FcBqZ0ReYuyjFaYqRVsoAwGkSlE&s=10"
+    ],
+    "updatedAt": "2026-12-21T13:07:24.731Z"
+  }
+]
