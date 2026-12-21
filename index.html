@@ -753,7 +753,8 @@
         logs: 'nexavault_logs_v1',
         session: 'nexavault_session_v1',
         ghConfig: 'nexavault_gh_config_v1',
-        ghToken: 'nexavault_gh_token_v1'
+        ghToken: 'nexavault_gh_token_v1',
+        lastEditAt: 'nexavault_last_edit_at_v1'
       };
 
       const SALT = 'NXV_2026_SHIELD_#9a7c';
@@ -1028,7 +1029,7 @@
         }
 
         // Load GitHub config into inputs
-        const ghCfg = lsGet(KEYS.ghConfig, { repo: '', branch: 'main', path: 'data.json', autoSync: false });
+        const ghCfg = lsGet(KEYS.ghConfig, { repo: 'FERDEVIL87/f87xappstore', branch: 'main', path: 'data.json', autoSync: false });
         document.getElementById('gh-repo').value = ghCfg.repo || '';
         document.getElementById('gh-branch').value = ghCfg.branch || 'main';
         document.getElementById('gh-path').value = ghCfg.path || 'data.json';
@@ -1043,8 +1044,15 @@
         renderPublic();
         lucide.createIcons();
 
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        // Avoid overwriting brand-new local edits while Vercel is still redeploying (60s grace window)
+        const lastEditAt = Number(lsGet(KEYS.lastEditAt, 0)) || 0;
+        const hasFreshLocalEdit = (Date.now() - lastEditAt) < 60000;
+
+        if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && !hasFreshLocalEdit) {
           const dbPath = (ghCfg.path || 'data.json').replace(/^\.\//, '');
+          let loadedRemote = false;
+
+          // Try raw ./data.json served directly by Vercel
           try {
             const res = await fetch(`./${dbPath}?t=${Date.now()}`, { cache: 'no-store' });
             if (res.ok) {
@@ -1052,12 +1060,31 @@
               if (Array.isArray(remoteData)) {
                 state.items = remoteData;
                 lsSet(KEYS.items, state.items);
-                if (state.view === 'admin') renderAdminTable();
-                renderPublic();
+                loadedRemote = true;
               }
             }
-          } catch {
-            // Silently fallback to localStorage JSON when ./data.json doesn't exist yet
+          } catch {}
+
+          // Fallback to public GitHub API contents (always instant, no Vercel rebuild lag!)
+          if (!loadedRemote && ghCfg.repo && ghCfg.repo.includes('/')) {
+            try {
+              const apiUrl = `https://api.github.com/repos/${ghCfg.repo}/contents/${dbPath}?ref=${encodeURIComponent(ghCfg.branch || 'main')}`;
+              const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+              if (res.ok) {
+                const payload = await res.json();
+                const remoteData = JSON.parse(fromBase64UTF8(payload.content));
+                if (Array.isArray(remoteData)) {
+                  state.items = remoteData;
+                  lsSet(KEYS.items, state.items);
+                  loadedRemote = true;
+                }
+              }
+            } catch {}
+          }
+
+          if (loadedRemote) {
+            if (state.view === 'admin') renderAdminTable();
+            renderPublic();
           }
         }
       }
@@ -1776,6 +1803,7 @@
           }
           const result = await putRes.json();
           state.ghSha = result.content?.sha || sha;
+          lsSet(KEYS.lastEditAt, 0);
           const actionLabel = isCreate ? 'otomatis dibuat & di-commit' : 'diperbarui & di-commit';
           addSecurityLog('success', `File ${cfg.path} ${actionLabel} ke ${cfg.repo}.`);
           toast(`Database ${cfg.path} berhasil ${actionLabel} ke GitHub!`, 'success');
@@ -1785,12 +1813,35 @@
         }
       }
 
+      let ghPushTimer = null;
+      let ghPushInFlight = false;
+      let ghPushQueued = false;
+
+      async function runQueuedPush() {
+        if (ghPushInFlight) {
+          ghPushQueued = true;
+          return;
+        }
+        ghPushInFlight = true;
+        try {
+          await pushToGitHub(true);
+        } finally {
+          ghPushInFlight = false;
+          if (ghPushQueued) {
+            ghPushQueued = false;
+            runQueuedPush();
+          }
+        }
+      }
+
       function persistItems() {
         lsSet(KEYS.items, state.items);
+        lsSet(KEYS.lastEditAt, Date.now());
         const cfg = lsGet(KEYS.ghConfig, {});
         const tok = ssGet(KEYS.ghToken, '');
         if (cfg.autoSync && cfg.repo && tok) {
-          pushToGitHub(true);
+          clearTimeout(ghPushTimer);
+          ghPushTimer = setTimeout(runQueuedPush, 650);
         }
       }
 
