@@ -427,7 +427,7 @@
               <span>GitHub Repo JSON DB Sync</span>
             </h3>
             <p class="text-xs text-neutral-400 mt-1">
-              Simpan <code class="text-red-300">data.json</code> satu repo bersama file HTML ini, lalu CRUD langsung via GitHub API. Token hanya disimpan sementara di <code class="text-neutral-300">sessionStorage</code> browser Anda (tidak pernah ditulis ke HTML).
+              Simpan <code class="text-red-300">data.json</code> satu repo bersama file HTML ini, lalu CRUD langsung via GitHub API. Token tidak pernah ditulis ke kode HTML.
             </p>
           </div>
           <span id="gh-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-neutral-800 text-neutral-400 shrink-0">Disconnected</span>
@@ -470,10 +470,16 @@
           </button>
         </div>
 
-        <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer pt-1">
-          <input id="gh-autosync" type="checkbox" class="rounded bg-neutral-900 border-neutral-600 text-red-500 focus:ring-red-500/30" />
-          <span>Auto-commit ke GitHub setiap kali tambah/edit/hapus item (jika token aktif)</span>
-        </label>
+        <div class="space-y-2 pt-1">
+          <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+            <input id="gh-remember-token" type="checkbox" class="rounded bg-neutral-900 border-neutral-600 text-red-500 focus:ring-red-500/30" />
+            <span>Simpan token di browser perangkat ini (hanya aktifkan di perangkat pribadi)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+            <input id="gh-autosync" type="checkbox" class="rounded bg-neutral-900 border-neutral-600 text-red-500 focus:ring-red-500/30" />
+            <span>Auto-commit ke GitHub setiap kali tambah/edit/hapus item</span>
+          </label>
+        </div>
       </div>
 
       <!-- Export / Import / MySQL Card -->
@@ -748,6 +754,7 @@
         session: 'nexavault_session_v1',
         ghConfig: 'nexavault_gh_config_v1',
         ghToken: 'nexavault_gh_token_v1',
+        ghTokenRemember: 'nexavault_gh_token_remember_v1',
         lastEditAt: 'nexavault_last_edit_at_v1'
       };
 
@@ -1028,7 +1035,9 @@
         document.getElementById('gh-branch').value = ghCfg.branch || 'main';
         document.getElementById('gh-path').value = ghCfg.path || 'data.json';
         document.getElementById('gh-autosync').checked = !!ghCfg.autoSync;
-        const tok = ssGet(KEYS.ghToken, '');
+        const rememberTok = !!lsGet(KEYS.ghTokenRemember, false);
+        document.getElementById('gh-remember-token').checked = rememberTok;
+        const tok = getStoredGhToken();
         if (tok) document.getElementById('gh-token').value = tok;
         updateDbModeBadge();
 
@@ -1686,6 +1695,26 @@
       }
 
       // ================== GITHUB API SYNC ==================
+      function getStoredGhToken() {
+        const remember = !!lsGet(KEYS.ghTokenRemember, false);
+        const fromLocal = lsGet(KEYS.ghToken, '');
+        const fromSession = ssGet(KEYS.ghToken, '');
+        return (remember ? (fromLocal || fromSession) : (fromSession || fromLocal)) || '';
+      }
+      function setStoredGhToken(tok, remember) {
+        if (!tok) {
+          ssDel(KEYS.ghToken);
+          try { localStorage.removeItem(KEYS.ghToken); } catch {}
+          return;
+        }
+        if (remember) {
+          lsSet(KEYS.ghToken, tok);
+          ssDel(KEYS.ghToken);
+        } else {
+          ssSet(KEYS.ghToken, tok);
+          try { localStorage.removeItem(KEYS.ghToken); } catch {}
+        }
+      }
       function saveGhConfig() {
         const cfg = {
           repo: document.getElementById('gh-repo').value.trim(),
@@ -1693,16 +1722,18 @@
           path: document.getElementById('gh-path').value.trim() || 'data.json',
           autoSync: document.getElementById('gh-autosync').checked
         };
+        const remember = document.getElementById('gh-remember-token').checked;
         const tok = document.getElementById('gh-token').value.trim();
         lsSet(KEYS.ghConfig, cfg);
-        if (tok) ssSet(KEYS.ghToken, tok);
+        lsSet(KEYS.ghTokenRemember, remember);
+        if (tok) setStoredGhToken(tok, remember);
         updateDbModeBadge();
-        return { ...cfg, token: tok };
+        return { ...cfg, token: tok || getStoredGhToken() };
       }
 
       function updateDbModeBadge() {
         const cfg = lsGet(KEYS.ghConfig, {});
-        const tok = ssGet(KEYS.ghToken, '');
+        const tok = getStoredGhToken();
         const badge = document.getElementById('db-mode-badge');
         const ghBadge = document.getElementById('gh-status-badge');
         const hint = document.getElementById('admin-sync-hint');
@@ -1832,10 +1863,14 @@
         lsSet(KEYS.items, state.items);
         lsSet(KEYS.lastEditAt, Date.now());
         const cfg = lsGet(KEYS.ghConfig, {});
-        const tok = ssGet(KEYS.ghToken, '');
-        if (cfg.autoSync && cfg.repo && tok) {
-          clearTimeout(ghPushTimer);
-          ghPushTimer = setTimeout(runQueuedPush, 650);
+        const tok = getStoredGhToken();
+        if (cfg.autoSync && cfg.repo) {
+          if (tok) {
+            clearTimeout(ghPushTimer);
+            ghPushTimer = setTimeout(runQueuedPush, 650);
+          } else {
+            toast('Auto-commit belum jalan karena GitHub Token kosong. Isi di tab Database & GitHub.', 'warn');
+          }
         }
       }
 
@@ -2255,13 +2290,24 @@
       document.getElementById('gh-pull-btn').addEventListener('click', pullFromGitHub);
       document.getElementById('gh-push-btn').addEventListener('click', () => pushToGitHub(false));
       document.getElementById('gh-autosync').addEventListener('change', saveGhConfig);
+      document.getElementById('gh-remember-token').addEventListener('change', () => {
+        saveGhConfig();
+        const rem = document.getElementById('gh-remember-token').checked;
+        toast(rem ? 'Token akan diingat di browser perangkat ini.' : 'Token hanya disimpan selama tab terbuka.', 'info');
+      });
+      ['gh-token', 'gh-repo', 'gh-branch', 'gh-path'].forEach(id => {
+        document.getElementById(id).addEventListener('change', saveGhConfig);
+      });
+
       document.getElementById('gh-disconnect-btn').addEventListener('click', () => {
         lsSet(KEYS.ghConfig, { repo: '', branch: 'main', path: 'data.json', autoSync: false });
-        ssDel(KEYS.ghToken);
+        setStoredGhToken('', false);
+        lsSet(KEYS.ghTokenRemember, false);
         document.getElementById('gh-repo').value = '';
         document.getElementById('gh-branch').value = 'main';
         document.getElementById('gh-path').value = 'data.json';
         document.getElementById('gh-token').value = '';
+        document.getElementById('gh-remember-token').checked = false;
         document.getElementById('gh-autosync').checked = false;
         updateDbModeBadge();
         toast('Konfigurasi GitHub di-reset.', 'info');
