@@ -1,5 +1,39 @@
 [
   {
+    "id": "nx-mxydz8qj",
+    "title": "GOTY 2026",
+    "year": 2026,
+    "size": "208 GB",
+    "type": "port",
+    "categories": [
+      "game"
+    ],
+    "description": "Estimated Minimum Specs (1080p / ~30 FPS, Low–Medium Settings)\n• OS: Windows 11 64-bit\n• CPU: Intel Core i5-12400F / AMD Ryzen 5 5600 (or Ryzen 5 3600+)\n• GPU: NVIDIA GeForce RTX 2060 Super / RTX 3060 or AMD Radeon RX 6600 / RX 6700 XT (ray-tracing capable, 8 GB+ VRAM)\n• RAM: 16 GB\n• Storage: 150 GB to 200+ GB NVMe SSD\nEstimated Recommended Specs (1440p–4K / 60 FPS, High Settings)\n• OS: Windows 11 64-bit\n• CPU: Modern 6- to 8-core processor such as Intel Core i7-13700K / i5-13400F or AMD Ryzen 7 7800X3D / Ryzen 5 7600\n• GPU: NVIDIA GeForce RTX 5060 / RTX 5070 Ti or AMD Radeon RX 9060 XT / RX 9070 XT (12 GB–16 GB+ VRAM)\n• RAM: 16 GB to 32 GB\n• Storage: 200+ GB fast NVMe SSD\n\nCara install :\n\n1. Download dan Extract base game Xbox dan Exe file nya.\n2. Masukkan Exe file didalam folder utama game (yg ada file gambar nya di bawah)\n3. Download dan Ekstrak/Install Launcher nya\n4. Didalam launcher buka menu Setting (Gambar Gear) dan pilih folder game dan pilih file exe nya.\n5. Untuk menjalankan pilih play (Gambar Segitiga) dan pilih Port yg ingin dipakai (Contoh V0dka), kemudian langsung install dan jalankan saja (jan lupa setting dulu sebelum dimainkan untuk menyesuaikan spek)",
+    "links": {
+      "base": [
+        {
+          "label": "Xbox v1.0.2.1",
+          "url": "https://srnky.com/gta6cyberleek"
+        },
+        {
+          "label": "Exe File",
+          "url": "https://srnky.com/execyberleek"
+        }
+      ],
+      "launcher": [
+        {
+          "label": "Americas Launcher",
+          "url": "https://github.com/isaac-btw/AmericasLauncher/releases"
+        }
+      ],
+      "other": []
+    },
+    "images": [
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZKai3JQKTRlQ7uLa_YpQ3qg5NXeBTRpi19OrhBfXzuj64z66xwW0-9vz8RTYsysvF2GvYzieszPmkeJgR3GBTwG4XpNbMsxakp3UHwqpMXGxZj67WtdGjuc50eSN5I5Snp2t2ZumldkKtnY4bAw2CQSSLTqGQHzzQp5zK7XG2tZLbmPS_U38y05JI7Ck/s460/gta-6-pc-cover.jpg"
+    ],
+    "updatedAt": "2026-12-22T07:32:36.475Z"
+  },
+  {
     "id": "nx-mxxahy9n",
     "title": "Zelda : BOTW Android Port",
     "year": 2026,
