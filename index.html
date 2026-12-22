@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700;800&family=Poppins:wght@400;500;600;700&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
@@ -36,41 +36,91 @@
     };
   </script>
   <style>
+    :root {
+      --nx-bg: #050505;
+      --nx-surface: #0c0c0c;
+      --nx-surface-alpha: rgba(12, 12, 12, 0.84);
+      --nx-surface-strong: rgba(10, 10, 10, 0.95);
+      --nx-text: #f5f5f5;
+      --nx-muted: #a3a3a3;
+      --nx-border: rgba(255, 255, 255, 0.12);
+      --nx-accent: #dc2626;
+      --nx-accent-rgb: 220, 38, 38;
+      --nx-grid: rgba(255, 255, 255, 0.045);
+      --nx-font: 'Inter', system-ui, sans-serif;
+    }
     html { scroll-behavior: smooth; }
     body {
-      background-color: #050505;
-      color: #f5f5f5;
-      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--nx-bg);
+      color: var(--nx-text);
+      font-family: var(--nx-font);
       background-image:
-        radial-gradient(circle at 14% 8%, rgba(220, 38, 38, 0.14), transparent 34%),
+        radial-gradient(circle at 14% 8%, rgba(var(--nx-accent-rgb), 0.14), transparent 34%),
         radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.05), transparent 32%),
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        linear-gradient(var(--nx-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--nx-grid) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       background-attachment: fixed;
     }
     .glass {
-      background: rgba(12, 12, 12, 0.84);
+      background: var(--nx-surface-alpha);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--nx-border);
     }
     .glass-strong {
-      background: rgba(10, 10, 10, 0.95);
+      background: var(--nx-surface-strong);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(220, 38, 38, 0.35);
+      border: 1px solid rgba(var(--nx-accent-rgb), 0.35);
     }
     .glow-cyan {
-      box-shadow: 0 0 26px rgba(220, 38, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      box-shadow: 0 0 26px rgba(var(--nx-accent-rgb), 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
     .row-hover {
       transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
     }
     .row-hover:hover {
-      background: rgba(220, 38, 38, 0.09);
-      border-color: rgba(220, 38, 38, 0.55);
+      background: rgba(var(--nx-accent-rgb), 0.09);
+      border-color: rgba(var(--nx-accent-rgb), 0.55);
     }
+    .nx-accent-bg { background-color: var(--nx-accent) !important; }
+    .nx-accent-text { color: var(--nx-accent) !important; }
+    .nx-accent-border { border-color: rgba(var(--nx-accent-rgb), 0.5) !important; }
+    .nx-accent-soft {
+      background-color: rgba(var(--nx-accent-rgb), 0.14) !important;
+      border-color: rgba(var(--nx-accent-rgb), 0.35) !important;
+    }
+    .nx-text-main { color: var(--nx-text) !important; }
+    .nx-text-muted { color: var(--nx-muted) !important; }
+    .nx-surface-bg { background-color: var(--nx-surface) !important; }
+    html.nx-light body {
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(var(--nx-accent-rgb), 0.10), transparent 34%),
+        radial-gradient(circle at 86% 12%, rgba(0, 0, 0, 0.03), transparent 32%),
+        linear-gradient(var(--nx-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--nx-grid) 1px, transparent 1px);
+    }
+    html.nx-light .text-white,
+    html.nx-light .text-neutral-100,
+    html.nx-light .text-neutral-200 { color: var(--nx-text) !important; }
+    html.nx-light .text-neutral-300,
+    html.nx-light .text-neutral-400 { color: var(--nx-muted) !important; }
+    html.nx-light .bg-neutral-950\/90,
+    html.nx-light .bg-neutral-950\/80,
+    html.nx-light .bg-neutral-950\/75,
+    html.nx-light .bg-neutral-950\/70,
+    html.nx-light .bg-neutral-950\/60,
+    html.nx-light .bg-neutral-900\/90,
+    html.nx-light .bg-neutral-900\/80,
+    html.nx-light .bg-neutral-900 { background-color: var(--nx-surface) !important; }
+    html.nx-light .border-neutral-800,
+    html.nx-light .border-neutral-800\/80,
+    html.nx-light .border-neutral-800\/70,
+    html.nx-light .border-neutral-700,
+    html.nx-light .border-neutral-700\/80,
+    html.nx-light .border-neutral-700\/70 { border-color: var(--nx-border) !important; }
+    html.nx-light .nx-accent-bg { color: #ffffff !important; }
     .honeypot-field {
       position: absolute !important;
       left: -9999px !important;
@@ -114,6 +164,10 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="open-theme-btn" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/80 text-neutral-200 transition" title="Kustomisasi Tema &amp; Font">
+          <i data-lucide="palette" class="w-3.5 h-3.5 nx-accent-text"></i>
+          <span class="hidden sm:inline">Tema &amp; Font</span>
+        </button>
         <div id="db-mode-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-neutral-900/90 border border-neutral-700/70 text-neutral-300">
           <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
           <span>Local DB</span>
@@ -157,8 +211,8 @@
               <div id="stat-game" class="text-xl font-bold font-mono text-red-300 mt-0.5">0</div>
             </div>
             <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
-              <div class="text-[10px] font-mono uppercase tracking-wider text-red-400">Launcher</div>
-              <div id="stat-launcher" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-red-400">Software</div>
+              <div id="stat-software" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
             </div>
             <div class="rounded-xl bg-neutral-900/80 border border-neutral-800 px-3.5 py-2.5">
               <div class="text-[10px] font-mono uppercase tracking-wider text-white">Official</div>
@@ -204,25 +258,43 @@
         </select>
       </div>
 
-      <!-- Category Pills -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-3 border-t border-neutral-800/80">
-        <div class="flex flex-wrap items-center gap-2" id="category-tabs">
-          <button data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-red-600 text-white shadow shadow-red-600/35">
-            Semua
-          </button>
-          <button data-cat="game" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50">
-            Game
-          </button>
-          <button data-cat="launcher" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/50">
-            Launcher
-          </button>
-          <button data-cat="other" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/40">
-            Other
-          </button>
+      <!-- Category Pills & Game Platform Sub-Filter -->
+      <div class="flex flex-col gap-2.5 mt-3 pt-3 border-t border-neutral-800/80">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+            <button data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition nx-accent-bg text-white shadow">
+              Semua
+            </button>
+            <button data-cat="game" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50 inline-flex items-center gap-1.5">
+              <i data-lucide="gamepad-2" class="w-3.5 h-3.5"></i>
+              <span>Game</span>
+            </button>
+            <button data-cat="software" class="cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/50 inline-flex items-center gap-1.5">
+              <i data-lucide="app-window" class="w-3.5 h-3.5"></i>
+              <span>Software</span>
+            </button>
+          </div>
+
+          <div id="result-count" class="text-xs font-mono text-neutral-400">
+            Menampilkan 0 item
+          </div>
         </div>
 
-        <div id="result-count" class="text-xs font-mono text-neutral-400">
-          Menampilkan 0 item
+        <div id="platform-tabs-wrap" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-dashed border-neutral-800/80">
+          <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 mr-1">Platform Game:</span>
+          <div class="flex flex-wrap items-center gap-1.5" id="platform-tabs">
+            <button data-platform="all" class="plat-pill px-3 py-1 rounded-md text-[11px] font-semibold transition bg-white text-black">
+              Semua Platform
+            </button>
+            <button data-platform="android" class="plat-pill px-3 py-1 rounded-md text-[11px] font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 inline-flex items-center gap-1">
+              <i data-lucide="smartphone" class="w-3 h-3"></i>
+              <span>Android</span>
+            </button>
+            <button data-platform="pc" class="plat-pill px-3 py-1 rounded-md text-[11px] font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 inline-flex items-center gap-1">
+              <i data-lucide="monitor" class="w-3 h-3"></i>
+              <span>PC</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -384,12 +456,12 @@
           <div id="adm-stat-game" class="text-xl font-bold font-mono text-red-300 mt-0.5">0</div>
         </div>
         <div class="glass rounded-xl p-3.5">
-          <div class="text-[10px] font-mono uppercase text-red-400">Launcher</div>
-          <div id="adm-stat-launcher" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+          <div class="text-[10px] font-mono uppercase text-red-400">Software</div>
+          <div id="adm-stat-software" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
         </div>
         <div class="glass rounded-xl p-3.5">
-          <div class="text-[10px] font-mono uppercase text-neutral-300">Other</div>
-          <div id="adm-stat-other" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
+          <div class="text-[10px] font-mono uppercase text-neutral-300">Official</div>
+          <div id="adm-stat-official" class="text-xl font-bold font-mono text-neutral-200 mt-0.5">0</div>
         </div>
       </div>
 
@@ -510,10 +582,32 @@
           </button>
         </div>
 
-        <div class="pt-2 border-t border-neutral-800/80 space-y-2.5">
-          <label class="block text-xs font-medium text-neutral-300">Import file data.json</label>
-          <input id="import-json-input" type="file" accept=".json,application/json"
+        <div class="pt-2 border-t border-neutral-800/80 space-y-3">
+          <label class="block text-xs font-medium text-neutral-200">Import Data (JSON atau CSV)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Mode Import</label>
+              <select id="import-mode" class="w-full px-3 py-2 rounded-lg bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+                <option value="merge">Gabungkan (Merge per ID)</option>
+                <option value="replace">Ganti Semua (Replace All)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Default Jenis / Platform</label>
+              <select id="import-default-kind" class="w-full px-3 py-2 rounded-lg bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+                <option value="auto">Auto-detect dari data</option>
+                <option value="game:android">Game • Android</option>
+                <option value="game:pc">Game • PC</option>
+                <option value="game:android,pc">Game • Android &amp; PC</option>
+                <option value="software">Software</option>
+              </select>
+            </div>
+          </div>
+          <input id="import-json-input" type="file" accept=".json,.csv,application/json,text/csv"
             class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-500/20 file:text-red-200 hover:file:bg-red-500/30 cursor-pointer" />
+          <p class="text-[11px] text-neutral-500 leading-relaxed">
+            Mendukung format <code class="text-neutral-300">data.json</code> FERDEVIL87X maupun file <code class="text-neutral-300">droidports_ports.json / .csv</code> (otomatis di-normalisasi ke struktur baru).
+          </p>
         </div>
 
         <div class="pt-2 border-t border-neutral-800/80 flex items-center justify-between gap-2">
@@ -645,9 +739,16 @@
               class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm font-mono text-white focus:outline-none focus:border-red-400" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-neutral-300 mb-1">Ukuran (Size) *</label>
-            <input id="edit-size" type="text" required placeholder="Contoh: 1.4 GB atau 450 MB"
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Ukuran (Size)</label>
+            <input id="edit-size" type="text" placeholder="Opsional, mis. 1.4 GB atau 450 MB"
               class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm font-mono text-white focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Jenis Utama *</label>
+            <select id="edit-kind" class="w-full px-3.5 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-sm text-white focus:outline-none focus:border-red-400">
+              <option value="game">Game</option>
+              <option value="software">Software</option>
+            </select>
           </div>
           <div>
             <label class="block text-xs font-medium text-neutral-300 mb-1">Tipe *</label>
@@ -656,9 +757,20 @@
               <option value="port">Port</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-neutral-300 mb-1">Kategori (pilih 1 atau lebih) *</label>
-            <div class="flex flex-wrap gap-2 pt-1.5">
+          <div id="edit-platform-wrap" class="sm:col-span-2">
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Platform Game *</label>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-red-500/50">
+                <input type="checkbox" class="edit-plat-cb rounded" value="android" /> Android
+              </label>
+              <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-white/50">
+                <input type="checkbox" class="edit-plat-cb rounded" value="pc" /> PC
+              </label>
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-neutral-300 mb-1">Tag Tambahan (Opsional)</label>
+            <div class="flex flex-wrap gap-2 pt-1">
               <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-neutral-950 border border-neutral-700 text-xs text-neutral-200 cursor-pointer hover:border-red-500/50">
                 <input type="checkbox" class="edit-cat-cb rounded" value="game" /> Game
               </label>
@@ -740,6 +852,137 @@
     <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[90vh] rounded-xl border border-neutral-700 shadow-2xl" />
   </div>
 
+  <!-- ==================== CUSTOM THEME & FONT MODAL ==================== -->
+  <div id="theme-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto scrollbar-thin glow-cyan animate-fade">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 bg-neutral-950/90 border-b border-neutral-800">
+        <div class="flex items-center gap-2">
+          <i data-lucide="palette" class="w-4 h-4 nx-accent-text"></i>
+          <h3 class="text-base font-bold text-white">Kustomisasi Tema &amp; Font</h3>
+        </div>
+        <button id="close-theme-btn" type="button" class="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Theme Presets -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400">Preset Tema</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="theme-presets-grid">
+            <button type="button" data-preset="crimson" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-red-500 transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#050505] border border-neutral-600"></span>
+                <span class="w-3 h-3 rounded-full bg-[#dc2626]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Crimson Dark</div>
+            </button>
+            <button type="button" data-preset="cyan" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-cyan-400 transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#060912] border border-neutral-600"></span>
+                <span class="w-3 h-3 rounded-full bg-[#06b6d4]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Obsidian Cyan</div>
+            </button>
+            <button type="button" data-preset="emerald" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-emerald-400 transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#06100a] border border-neutral-600"></span>
+                <span class="w-3 h-3 rounded-full bg-[#10b981]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Emerald Matrix</div>
+            </button>
+            <button type="button" data-preset="violet" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-violet-400 transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#090714] border border-neutral-600"></span>
+                <span class="w-3 h-3 rounded-full bg-[#8b5cf6]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Cyber Violet</div>
+            </button>
+            <button type="button" data-preset="mono" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-white transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#0a0a0a] border border-neutral-500"></span>
+                <span class="w-3 h-3 rounded-full bg-[#e5e5e5]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Monochrome</div>
+            </button>
+            <button type="button" data-preset="light" class="theme-preset-btn p-2.5 rounded-xl border border-neutral-700 bg-neutral-950 text-left hover:border-red-400 transition">
+              <div class="flex items-center gap-1.5 mb-1">
+                <span class="w-3 h-3 rounded-full bg-[#f5f5f5] border border-neutral-400"></span>
+                <span class="w-3 h-3 rounded-full bg-[#dc2626]"></span>
+              </div>
+              <div class="text-[11px] font-semibold text-white">Light Minimal</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Color Pickers -->
+        <div class="space-y-2 pt-3 border-t border-neutral-800">
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400">Warna Custom</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <label class="flex flex-col gap-1 text-[11px] text-neutral-300">
+              <span>Background</span>
+              <input id="theme-bg-input" type="color" value="#050505" class="w-full h-9 rounded-lg border border-neutral-700 bg-transparent cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1 text-[11px] text-neutral-300">
+              <span>Kartu / Surface</span>
+              <input id="theme-surface-input" type="color" value="#0c0c0c" class="w-full h-9 rounded-lg border border-neutral-700 bg-transparent cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1 text-[11px] text-neutral-300">
+              <span>Teks Utama</span>
+              <input id="theme-text-input" type="color" value="#f5f5f5" class="w-full h-9 rounded-lg border border-neutral-700 bg-transparent cursor-pointer" />
+            </label>
+            <label class="flex flex-col gap-1 text-[11px] text-neutral-300">
+              <span>Aksen</span>
+              <input id="theme-accent-input" type="color" value="#dc2626" class="w-full h-9 rounded-lg border border-neutral-700 bg-transparent cursor-pointer" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Font Selection -->
+        <div class="space-y-3 pt-3 border-t border-neutral-800">
+          <label class="block text-[11px] font-mono uppercase tracking-wider text-neutral-400">Font Tampilan</label>
+          <div>
+            <select id="theme-font-select" class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+              <option value="Inter">Inter (Default)</option>
+              <option value="system-ui">System Default</option>
+              <option value="Space Grotesk">Space Grotesk</option>
+              <option value="Poppins">Poppins</option>
+              <option value="Orbitron">Orbitron (Futuristic)</option>
+              <option value="Rajdhani">Rajdhani (Tech / Gaming)</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Press Start 2P">Press Start 2P (Pixel Retro)</option>
+              <option value="JetBrains Mono">JetBrains Mono (Code)</option>
+            </select>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="theme-custom-font-name" type="text" placeholder="Ketik nama font sistem (mis. Segoe UI, Consolas, Impact)"
+              class="flex-1 px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+            <button id="theme-apply-font-name-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white transition shrink-0">
+              Terapkan
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-[11px] text-neutral-300">Atau upload file font lokal (.ttf / .otf / .woff / .woff2 — mis. dari DaFont)</label>
+            <input id="theme-font-file-input" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2"
+              class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-500/20 file:text-red-200 hover:file:bg-red-500/30 cursor-pointer" />
+            <div id="theme-font-status" class="text-[11px] font-mono text-neutral-500">Font aktif: Inter</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-neutral-800">
+          <button id="theme-reset-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            Reset Default
+          </button>
+          <button id="theme-done-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold nx-accent-bg text-white transition">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER (No visible admin link — keeps backend hidden) -->
   <footer class="mt-auto border-t border-neutral-800/70 bg-neutral-950/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
@@ -760,7 +1003,8 @@
         ghConfig: 'nexavault_gh_config_v1',
         ghToken: 'nexavault_gh_token_v1',
         ghTokenRemember: 'nexavault_gh_token_remember_v1',
-        lastEditAt: 'nexavault_last_edit_at_v1'
+        lastEditAt: 'nexavault_last_edit_at_v1',
+        theme: 'nexavault_theme_v1'
       };
 
       const SALT = 'NXV_2026_SHIELD_#9a7c';
@@ -802,6 +1046,8 @@
           year: 2025,
           size: '4.2 GB',
           type: 'official',
+          kind: 'game',
+          platforms: ['pc'],
           categories: ['game'],
           description: 'RPG aksi sci-fi dunia terbuka dengan dukungan resolusi tinggi, optimasi shader modern, dan save cloud lokal. Cocok untuk PC dan handheld.',
           links: {
@@ -820,6 +1066,8 @@
           year: 2026,
           size: '148 MB',
           type: 'official',
+          kind: 'software',
+          platforms: [],
           categories: ['launcher'],
           description: 'Launcher ringan untuk mengelola koleksi game lokal, auto-update patch, profil controller kustom, dan mode fullscreen futuristik.',
           links: {
@@ -837,6 +1085,8 @@
           year: 2024,
           size: '1.8 GB',
           type: 'port',
+          kind: 'game',
+          platforms: ['android'],
           categories: ['game', 'launcher'],
           description: 'Porting komunitas dengan dukungan layar lebar 21:9, input latensi rendah, dan launcher terintegrasi untuk memilih preset grafis.',
           links: {
@@ -855,6 +1105,8 @@
           year: 2026,
           size: '86 MB',
           type: 'official',
+          kind: 'software',
+          platforms: [],
           categories: ['other'],
           description: 'Kumpulan shader ringan dan utilitas konversi konfigurasi grafis untuk meningkatkan performa aplikasi dan game berbasis Vulkan.',
           links: {
@@ -870,6 +1122,8 @@
           year: 2023,
           size: '620 MB',
           type: 'port',
+          kind: 'game',
+          platforms: ['android', 'pc'],
           categories: ['game', 'launcher', 'other'],
           description: 'Paket all-in-one port arcade klasik lengkap dengan frontend launcher, save state otomatis, dan utilitas backup ROM lokal.',
           links: {
@@ -886,6 +1140,8 @@
           year: 2025,
           size: '42 MB',
           type: 'official',
+          kind: 'software',
+          platforms: [],
           categories: ['other'],
           description: 'Alat backup dan sinkronisasi save game otomatis ke folder lokal atau repositori cloud pilihan Anda tanpa iklan.',
           links: {
@@ -1001,6 +1257,7 @@
         items: [],
         view: 'public', // 'public' | 'login' | 'admin'
         activeCat: 'all',
+        activePlatform: 'all',
         typeFilter: 'all',
         sortBy: 'year-desc',
         search: '',
@@ -1016,13 +1273,295 @@
         ghSha: null
       };
 
+      // ================== THEME & FONT MANAGER ==================
+      const THEME_PRESETS = {
+        crimson: { bg: '#050505', surface: '#0c0c0c', text: '#f5f5f5', accent: '#dc2626' },
+        cyan:    { bg: '#060912', surface: '#0d1324', text: '#f1f5f9', accent: '#06b6d4' },
+        emerald: { bg: '#06100a', surface: '#0b1911', text: '#ecfdf5', accent: '#10b981' },
+        violet:  { bg: '#090714', surface: '#120e24', text: '#f5f3ff', accent: '#8b5cf6' },
+        mono:    { bg: '#0a0a0a', surface: '#141414', text: '#fafafa', accent: '#e5e5e5' },
+        light:   { bg: '#f4f4f5', surface: '#ffffff', text: '#18181b', accent: '#dc2626' }
+      };
+      const DEFAULT_THEME = {
+        bg: '#050505',
+        surface: '#0c0c0c',
+        text: '#f5f5f5',
+        accent: '#dc2626',
+        fontFamily: 'Inter',
+        customFontName: '',
+        customFontData: ''
+      };
+      let activeTheme = { ...DEFAULT_THEME };
+
+      function hexToRgbTuple(hex) {
+        const clean = String(hex || '').replace('#', '').trim();
+        if (clean.length === 3) {
+          const r = parseInt(clean[0] + clean[0], 16) || 0;
+          const g = parseInt(clean[1] + clean[1], 16) || 0;
+          const b = parseInt(clean[2] + clean[2], 16) || 0;
+          return `${r}, ${g}, ${b}`;
+        }
+        if (clean.length === 6) {
+          const r = parseInt(clean.slice(0, 2), 16) || 0;
+          const g = parseInt(clean.slice(2, 4), 16) || 0;
+          const b = parseInt(clean.slice(4, 6), 16) || 0;
+          return `${r}, ${g}, ${b}`;
+        }
+        return '220, 38, 38';
+      }
+
+      function hexToLuminance(hex) {
+        const [r, g, b] = hexToRgbTuple(hex).split(',').map(n => parseInt(n.trim(), 10) || 0);
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      }
+
+      function applyTheme(t, persist = false) {
+        activeTheme = { ...DEFAULT_THEME, ...(t || {}) };
+        const root = document.documentElement;
+        const isLight = hexToLuminance(activeTheme.bg) > 0.62;
+        const sRgb = hexToRgbTuple(activeTheme.surface);
+        const aRgb = hexToRgbTuple(activeTheme.accent);
+        root.classList.toggle('nx-light', isLight);
+        root.classList.toggle('dark', !isLight);
+
+        root.style.setProperty('--nx-bg', activeTheme.bg);
+        root.style.setProperty('--nx-surface', activeTheme.surface);
+        root.style.setProperty('--nx-surface-alpha', isLight ? `rgba(${sRgb}, 0.92)` : `rgba(${sRgb}, 0.84)`);
+        root.style.setProperty('--nx-surface-strong', isLight ? `rgba(${sRgb}, 0.98)` : `rgba(${sRgb}, 0.95)`);
+        root.style.setProperty('--nx-text', activeTheme.text);
+        root.style.setProperty('--nx-muted', isLight ? '#52525b' : '#a3a3a3');
+        root.style.setProperty('--nx-border', isLight ? 'rgba(0, 0, 0, 0.12)' : 'rgba(255, 255, 255, 0.12)');
+        root.style.setProperty('--nx-grid', isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.045)');
+        root.style.setProperty('--nx-accent', activeTheme.accent);
+        root.style.setProperty('--nx-accent-rgb', aRgb);
+
+        const fontChoice = activeTheme.customFontName || activeTheme.fontFamily || 'Inter';
+        const fontCss = fontChoice === 'system-ui'
+          ? 'system-ui, -apple-system, sans-serif'
+          : `'${fontChoice.replace(/'/g, '')}', 'Inter', system-ui, sans-serif`;
+        root.style.setProperty('--nx-font', fontCss);
+
+        // Sync modal inputs if present
+        const bgEl = document.getElementById('theme-bg-input');
+        if (bgEl) {
+          bgEl.value = activeTheme.bg;
+          document.getElementById('theme-surface-input').value = activeTheme.surface;
+          document.getElementById('theme-text-input').value = activeTheme.text;
+          document.getElementById('theme-accent-input').value = activeTheme.accent;
+          const fSel = document.getElementById('theme-font-select');
+          if ([...fSel.options].some(o => o.value === activeTheme.fontFamily)) {
+            fSel.value = activeTheme.fontFamily;
+          }
+          document.getElementById('theme-font-status').textContent = `Font aktif: ${fontChoice}`;
+        }
+
+        if (persist) lsSet(KEYS.theme, activeTheme);
+      }
+
+      async function registerUploadedFont(name, dataUrl) {
+        if (!name || !dataUrl || typeof FontFace === 'undefined') return;
+        try {
+          const ff = new FontFace(name, `url(${dataUrl})`);
+          const loaded = await ff.load();
+          document.fonts.add(loaded);
+        } catch {}
+      }
+
+      async function initTheme() {
+        const saved = lsGet(KEYS.theme, null);
+        if (saved) {
+          if (saved.customFontData && saved.customFontName) {
+            await registerUploadedFont(saved.customFontName, saved.customFontData);
+          }
+          applyTheme(saved, false);
+        } else {
+          applyTheme(DEFAULT_THEME, false);
+        }
+      }
+
+      // ================== DATA NORMALIZATION & CSV PARSER ==================
+      function parseJsonMaybe(val, fallback) {
+        if (val === null || val === undefined || val === '') return fallback;
+        if (typeof val !== 'string') return val;
+        const s = val.trim();
+        if (!s) return fallback;
+        if (s.startsWith('[') || s.startsWith('{')) {
+          try { return JSON.parse(s); } catch { return fallback; }
+        }
+        return fallback;
+      }
+
+      function normalizePlatformList(val) {
+        const arr = Array.isArray(val) ? val : parseJsonMaybe(val, []);
+        if (Array.isArray(arr)) {
+          return Array.from(new Set(
+            arr.map(x => String(x || '').trim().toLowerCase()).filter(x => x === 'android' || x === 'pc')
+          ));
+        }
+        return [];
+      }
+
+      function normalizeItem(raw, opts = {}) {
+        const obj = raw && typeof raw === 'object' ? raw : {};
+        const catsRaw = Array.isArray(obj.categories)
+          ? obj.categories
+          : parseJsonMaybe(obj.categories, []);
+        const cats = Array.isArray(catsRaw)
+          ? Array.from(new Set(catsRaw.map(c => String(c || '').trim().toLowerCase()).filter(Boolean)))
+          : [];
+
+        const itemType = String(obj.type || '').trim().toLowerCase() === 'port' ? 'port' : 'official';
+        const title = String(obj.title || '').trim() || 'Untitled';
+        const desc = String(obj.description || '').trim();
+        const hay = `${title} ${desc}`.toLowerCase();
+
+        // Infer kind ('game' | 'software')
+        let kind = String(obj.kind || '').trim().toLowerCase();
+        if (kind !== 'game' && kind !== 'software') {
+          if (opts.defaultKind === 'game' || opts.defaultKind === 'software') {
+            kind = opts.defaultKind;
+          } else if (cats.includes('game') || itemType === 'port') {
+            kind = 'game';
+          } else {
+            kind = 'software';
+          }
+        }
+
+        // Infer platforms for games ('android' | 'pc')
+        let platforms = normalizePlatformList(obj.platforms);
+        if (kind === 'game') {
+          if (platforms.length === 0) {
+            if (Array.isArray(opts.defaultPlatforms) && opts.defaultPlatforms.length > 0) {
+              platforms = [...opts.defaultPlatforms];
+            } else if (/\bandroid\b/.test(hay) && /\b(windows|pc build|for pc|desktop)\b/.test(hay) && !/platform:\s*pc/.test(hay)) {
+              platforms = ['android', 'pc'];
+            } else if (/\bandroid\b|\bapk\b|\barm64\b|droidports/.test(hay)) {
+              platforms = ['android'];
+            } else if (/\bwindows\b|\bpc\b|\bexe\b/.test(hay)) {
+              platforms = ['pc'];
+            } else {
+              platforms = [itemType === 'port' ? 'android' : 'pc'];
+            }
+          }
+        } else {
+          platforms = [];
+        }
+
+        // Normalize links (supports both JSON object and CSV flattened links_* columns)
+        let links;
+        if (obj.links && typeof obj.links === 'object') {
+          links = {
+            game: normalizeLinkArray(obj.links.game),
+            update: normalizeLinkArray(obj.links.update),
+            base: normalizeLinkArray(obj.links.base),
+            launcher: normalizeLinkArray(obj.links.launcher),
+            other: normalizeLinkArray(obj.links.other)
+          };
+        } else {
+          links = {
+            game: normalizeLinkArray(parseJsonMaybe(obj.links_game, obj.downloadUrl || [])),
+            update: normalizeLinkArray(parseJsonMaybe(obj.links_update, obj.mirrorUrl || [])),
+            base: normalizeLinkArray(parseJsonMaybe(obj.links_base, [])),
+            launcher: normalizeLinkArray(parseJsonMaybe(obj.links_launcher, [])),
+            other: normalizeLinkArray(parseJsonMaybe(obj.links_other, []))
+          };
+        }
+
+        const imgsRaw = Array.isArray(obj.images) ? obj.images : parseJsonMaybe(obj.images, []);
+        const images = Array.isArray(imgsRaw)
+          ? imgsRaw.map(u => String(u || '').trim()).filter(Boolean)
+          : [];
+
+        const cleanCats = cats.length > 0 ? cats : (kind === 'game' ? ['game'] : ['other']);
+        const id = String(obj.id || '').trim() || ('nx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6));
+        const yearNum = Number(obj.year);
+        return {
+          id,
+          title,
+          year: Number.isFinite(yearNum) && yearNum > 0 ? yearNum : new Date().getFullYear(),
+          size: String(obj.size || '').trim(),
+          type: itemType,
+          kind,
+          platforms,
+          categories: cleanCats,
+          description: desc,
+          links: itemType === 'port'
+            ? { base: links.base, launcher: links.launcher, other: links.other }
+            : { game: links.game, update: links.update },
+          images,
+          updatedAt: obj.updatedAt || new Date().toISOString()
+        };
+      }
+
+      // Proper RFC-4180 CSV parser (supports quoted multiline cells & escaped quotes "")
+      function parseCSV(text) {
+        const src = String(text || '').replace(/^\uFEFF/, '');
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          const next = src[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+        if (rows.length < 2) return [];
+        const headers = rows[0].map(h => h.trim());
+        const objects = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (cols.length === 1 && cols[0].trim() === '') continue;
+          const obj = {};
+          for (let c = 0; c < headers.length; c++) {
+            obj[headers[c]] = cols[c] !== undefined ? cols[c] : '';
+          }
+          objects.push(obj);
+        }
+        return objects;
+      }
+
       // ================== INIT DATA ==================
       async function initApp() {
+        await initTheme();
         const storedItems = lsGet(KEYS.items, null);
         if (Array.isArray(storedItems)) {
-          state.items = storedItems;
+          state.items = storedItems.map(it => normalizeItem(it));
         } else {
-          state.items = SEED_ITEMS;
+          state.items = SEED_ITEMS.map(it => normalizeItem(it));
           lsSet(KEYS.items, state.items);
           addSecurityLog('info', 'JSON lokal belum ada — otomatis dibuat dengan data awal.');
         }
@@ -1066,7 +1605,7 @@
             if (res.ok) {
               const remoteData = await res.json();
               if (Array.isArray(remoteData)) {
-                state.items = remoteData;
+                state.items = remoteData.map(it => normalizeItem(it));
                 lsSet(KEYS.items, state.items);
                 loadedRemote = true;
               }
@@ -1082,7 +1621,7 @@
                 const payload = await res.json();
                 const remoteData = JSON.parse(fromBase64UTF8(payload.content));
                 if (Array.isArray(remoteData)) {
-                  state.items = remoteData;
+                  state.items = remoteData.map(it => normalizeItem(it));
                   lsSet(KEYS.items, state.items);
                   loadedRemote = true;
                 }
@@ -1288,6 +1827,39 @@
       }
 
       // ================== BADGE HELPERS ==================
+      function kindBadgeHTML(kind) {
+        if (kind === 'software') {
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border bg-white/10 text-neutral-100 border-white/25">Software</span>`;
+        }
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border nx-accent-soft nx-accent-text">Game</span>`;
+      }
+
+      function platformBadgeHTML(plat) {
+        if (plat === 'android') {
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border bg-emerald-500/15 text-emerald-300 border-emerald-500/35">Android</span>`;
+        }
+        if (plat === 'pc') {
+          return `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border bg-sky-500/15 text-sky-300 border-sky-500/35">PC</span>`;
+        }
+        return '';
+      }
+
+      function itemBadgesHTML(item) {
+        const parts = [kindBadgeHTML(item.kind || 'game')];
+        if ((item.kind || 'game') === 'game') {
+          for (const p of (item.platforms || [])) parts.push(platformBadgeHTML(p));
+        }
+        for (const c of (item.categories || [])) {
+          if (c !== 'game') parts.push(catBadgeHTML(c));
+        }
+        return parts.join('');
+      }
+
+      function displaySize(size) {
+        const s = String(size || '').trim();
+        return s || '—';
+      }
+
       function catBadgeHTML(cat) {
         const map = {
           game: 'bg-red-500/15 text-red-300 border-red-500/30',
@@ -1310,10 +1882,14 @@
         const q = state.search.trim().toLowerCase();
         const filtered = state.items.filter(item => {
           const cats = Array.isArray(item.categories) ? item.categories : [];
-          if (state.activeCat !== 'all' && !cats.includes(state.activeCat)) return false;
+          const kind = item.kind || 'game';
+          const plats = Array.isArray(item.platforms) ? item.platforms : [];
+          if (state.activeCat === 'game' && kind !== 'game') return false;
+          if (state.activeCat === 'software' && kind !== 'software') return false;
+          if (state.activeCat === 'game' && state.activePlatform !== 'all' && !plats.includes(state.activePlatform)) return false;
           if (state.typeFilter !== 'all' && item.type !== state.typeFilter) return false;
           if (q) {
-            const hay = `${item.title} ${item.year} ${item.size} ${item.type} ${item.description} ${cats.join(' ')}`.toLowerCase();
+            const hay = `${item.title} ${item.year} ${item.size} ${item.type} ${kind} ${plats.join(' ')} ${item.description} ${cats.join(' ')}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -1335,16 +1911,26 @@
       function renderPublic() {
         // Stats
         document.getElementById('stat-total').textContent = state.items.length;
-        document.getElementById('stat-game').textContent = state.items.filter(i => (i.categories || []).includes('game')).length;
-        document.getElementById('stat-launcher').textContent = state.items.filter(i => (i.categories || []).includes('launcher')).length;
+        document.getElementById('stat-game').textContent = state.items.filter(i => (i.kind || 'game') === 'game').length;
+        document.getElementById('stat-software').textContent = state.items.filter(i => i.kind === 'software').length;
         document.getElementById('stat-official').textContent = state.items.filter(i => i.type === 'official').length;
 
         // Category pills active styling
         document.querySelectorAll('.cat-pill').forEach(btn => {
           const active = btn.dataset.cat === state.activeCat;
           btn.className = active
-            ? 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-red-600 text-white shadow shadow-red-600/35'
-            : 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50';
+            ? 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition nx-accent-bg text-white shadow inline-flex items-center gap-1.5'
+            : 'cat-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-red-500/50 inline-flex items-center gap-1.5';
+        });
+
+        // Platform sub-tabs (shown when Game is selected)
+        const platWrap = document.getElementById('platform-tabs-wrap');
+        platWrap.classList.toggle('hidden', state.activeCat !== 'game');
+        document.querySelectorAll('.plat-pill').forEach(btn => {
+          const active = btn.dataset.platform === state.activePlatform;
+          btn.className = active
+            ? 'plat-pill px-3 py-1 rounded-md text-[11px] font-semibold transition bg-white text-black inline-flex items-center gap-1'
+            : 'plat-pill px-3 py-1 rounded-md text-[11px] font-semibold transition bg-neutral-900 text-neutral-300 border border-neutral-700 hover:border-white/40 inline-flex items-center gap-1';
         });
 
         const list = getFilteredItems();
@@ -1362,7 +1948,7 @@
         empty.classList.add('hidden');
 
         container.innerHTML = list.map(item => {
-          const cats = (item.categories || []).map(catBadgeHTML).join('');
+          const cats = itemBadgesHTML(item);
           const imgIcon = item.images && item.images.length > 0
             ? `<span class="text-[10px] font-mono text-neutral-400 inline-flex items-center gap-1"><i data-lucide="image" class="w-3 h-3 text-red-400"></i>${item.images.length}</span>`
             : '';
@@ -1378,11 +1964,11 @@
                 </div>
                 <div class="flex md:hidden items-center justify-between text-xs font-mono text-neutral-300 pt-1 border-t border-neutral-800/60 mt-1">
                   <span>Tahun: <strong class="text-white">${escapeHTML(item.year)}</strong></span>
-                  <span>${escapeHTML(item.size)}</span>
+                  <span>${escapeHTML(displaySize(item.size))}</span>
                   ${typeBadgeHTML(item.type)}
                 </div>
                 <div class="hidden md:block md:col-span-2 text-center font-mono text-sm text-neutral-200">${escapeHTML(item.year)}</div>
-                <div class="hidden md:block md:col-span-2 text-center font-mono text-sm text-neutral-200">${escapeHTML(item.size)}</div>
+                <div class="hidden md:block md:col-span-2 text-center font-mono text-sm text-neutral-200">${escapeHTML(displaySize(item.size))}</div>
                 <div class="hidden md:flex md:col-span-2 justify-center">${typeBadgeHTML(item.type)}</div>
               </div>
             </button>
@@ -1519,10 +2105,10 @@
 
         document.getElementById('detail-title').textContent = item.title;
         document.getElementById('detail-year').textContent = item.year;
-        document.getElementById('detail-size').textContent = item.size;
+        document.getElementById('detail-size').textContent = displaySize(item.size);
         document.getElementById('detail-type').textContent = item.type === 'official' ? 'Official' : 'Port';
         document.getElementById('detail-desc').textContent = item.description || 'Tidak ada deskripsi.';
-        document.getElementById('detail-badges').innerHTML = (item.categories || []).map(catBadgeHTML).join('') + typeBadgeHTML(item.type);
+        document.getElementById('detail-badges').innerHTML = itemBadgesHTML(item) + typeBadgeHTML(item.type);
 
         // Optional Gallery
         const imgs = Array.isArray(item.images) ? item.images.map(sanitizeURL).filter(Boolean) : [];
@@ -1609,14 +2195,14 @@
       // ================== ADMIN RENDERING ==================
       function renderAdminTable() {
         document.getElementById('adm-stat-total').textContent = state.items.length;
-        document.getElementById('adm-stat-game').textContent = state.items.filter(i => (i.categories || []).includes('game')).length;
-        document.getElementById('adm-stat-launcher').textContent = state.items.filter(i => (i.categories || []).includes('launcher')).length;
-        document.getElementById('adm-stat-other').textContent = state.items.filter(i => (i.categories || []).includes('other')).length;
+        document.getElementById('adm-stat-game').textContent = state.items.filter(i => (i.kind || 'game') === 'game').length;
+        document.getElementById('adm-stat-software').textContent = state.items.filter(i => i.kind === 'software').length;
+        document.getElementById('adm-stat-official').textContent = state.items.filter(i => i.type === 'official').length;
 
         const q = state.adminSearch.trim().toLowerCase();
         const rows = state.items.filter(item => {
           if (!q) return true;
-          return `${item.title} ${item.year} ${item.type} ${(item.categories || []).join(' ')}`.toLowerCase().includes(q);
+          return `${item.title} ${item.year} ${item.type} ${item.kind || ''} ${(item.platforms || []).join(' ')} ${(item.categories || []).join(' ')}`.toLowerCase().includes(q);
         });
 
         const body = document.getElementById('admin-table-body');
@@ -1627,9 +2213,9 @@
         body.innerHTML = rows.map(item => `
           <tr class="hover:bg-neutral-900/60 transition">
             <td class="px-4 py-3 font-semibold text-white">${escapeHTML(item.title)}</td>
-            <td class="px-4 py-3"><div class="flex flex-wrap gap-1">${(item.categories || []).map(catBadgeHTML).join('')}</div></td>
+            <td class="px-4 py-3"><div class="flex flex-wrap gap-1">${itemBadgesHTML(item)}</div></td>
             <td class="px-4 py-3 font-mono text-neutral-300">${escapeHTML(item.year)}</td>
-            <td class="px-4 py-3 font-mono text-neutral-300">${escapeHTML(item.size)}</td>
+            <td class="px-4 py-3 font-mono text-neutral-300">${escapeHTML(displaySize(item.size))}</td>
             <td class="px-4 py-3">${typeBadgeHTML(item.type)}</td>
             <td class="px-4 py-3 font-mono text-neutral-400">${(item.images || []).length} img</td>
             <td class="px-4 py-3 text-right whitespace-nowrap">
@@ -1681,6 +2267,13 @@
         document.getElementById('edit-year').value = isEdit ? item.year : new Date().getFullYear();
         document.getElementById('edit-size').value = isEdit ? item.size : '';
         document.getElementById('edit-type').value = isEdit ? item.type : 'official';
+        const kindVal = isEdit ? (item.kind || 'game') : 'game';
+        document.getElementById('edit-kind').value = kindVal;
+        const platsVal = isEdit && Array.isArray(item.platforms) ? item.platforms : (kindVal === 'game' ? ['android'] : []);
+        document.querySelectorAll('.edit-plat-cb').forEach(cb => {
+          cb.checked = platsVal.includes(cb.value);
+        });
+        document.getElementById('edit-platform-wrap').classList.toggle('hidden', kindVal !== 'game');
         document.getElementById('edit-desc').value = isEdit ? item.description : '';
         const links = isEdit
           ? getNormalizedLinks(item)
@@ -1804,7 +2397,7 @@
           state.ghSha = data.sha || null;
           const parsed = JSON.parse(fromBase64UTF8(data.content));
           if (!Array.isArray(parsed)) throw new Error('Format JSON harus berupa array.');
-          state.items = parsed;
+          state.items = parsed.map(it => normalizeItem(it));
           lsSet(KEYS.items, state.items);
           renderAdminTable();
           renderPublic();
@@ -1929,6 +2522,8 @@
         sql += `  release_year INT NOT NULL,\n`;
         sql += `  file_size VARCHAR(64) NOT NULL,\n`;
         sql += `  release_type ENUM('official','port') NOT NULL,\n`;
+        sql += `  item_kind ENUM('game','software') NOT NULL DEFAULT 'game',\n`;
+        sql += `  platforms_json TEXT,\n`;
         sql += `  description TEXT,\n`;
         sql += `  dl_game_url TEXT,\n`;
         sql += `  dl_update_url TEXT,\n`;
@@ -1949,9 +2544,9 @@
         for (const item of state.items) {
           const imgsJson = JSON.stringify(item.images || []);
           const lk = getNormalizedLinks(item);
-          sql += `INSERT INTO apps (id, title, release_year, file_size, release_type, description, dl_game_url, dl_update_url, dl_base_url, dl_launcher_url, dl_other_url, images_json) VALUES (`;
+          sql += `INSERT INTO apps (id, title, release_year, file_size, release_type, item_kind, platforms_json, description, dl_game_url, dl_update_url, dl_base_url, dl_launcher_url, dl_other_url, images_json) VALUES (`;
           sql += `'${sqlEsc(item.id)}', '${sqlEsc(item.title)}', ${Number(item.year) || 0}, '${sqlEsc(item.size)}', `;
-          sql += `'${item.type === 'port' ? 'port' : 'official'}', '${sqlEsc(item.description)}', `;
+          sql += `'${item.type === 'port' ? 'port' : 'official'}', '${item.kind === 'software' ? 'software' : 'game'}', '${sqlEsc(JSON.stringify(item.platforms || []))}', '${sqlEsc(item.description)}', `;
           sql += `'${sqlEsc(JSON.stringify(lk.game || []))}', '${sqlEsc(JSON.stringify(lk.update || []))}', '${sqlEsc(JSON.stringify(lk.base || []))}', '${sqlEsc(JSON.stringify(lk.launcher || []))}', '${sqlEsc(JSON.stringify(lk.other || []))}', '${sqlEsc(imgsJson)}');\n`;
           for (const cat of (item.categories || [])) {
             if (['game', 'launcher', 'other'].includes(cat)) {
@@ -1985,6 +2580,7 @@
           document.getElementById('editor-modal').classList.add('hidden');
           document.getElementById('delete-modal').classList.add('hidden');
           document.getElementById('lightbox-modal').classList.add('hidden');
+          document.getElementById('theme-modal').classList.add('hidden');
         }
       });
       window.addEventListener('hashchange', routeFromLocation);
@@ -2015,11 +2611,19 @@
         const btn = e.target.closest('.cat-pill');
         if (!btn) return;
         state.activeCat = btn.dataset.cat;
+        if (state.activeCat !== 'game') state.activePlatform = 'all';
+        renderPublic();
+      });
+      document.getElementById('platform-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.plat-pill');
+        if (!btn) return;
+        state.activePlatform = btn.dataset.platform;
         renderPublic();
       });
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         state.search = '';
         state.activeCat = 'all';
+        state.activePlatform = 'all';
         state.typeFilter = 'all';
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
@@ -2192,6 +2796,9 @@
       });
 
       document.getElementById('edit-type').addEventListener('change', () => renderEditorLinkFields());
+      document.getElementById('edit-kind').addEventListener('change', e => {
+        document.getElementById('edit-platform-wrap').classList.toggle('hidden', e.target.value !== 'game');
+      });
       // Dynamic multi-link controls inside Editor Modal
       document.getElementById('edit-links-container').addEventListener('click', e => {
         const addBtn = e.target.closest('.add-link-btn');
@@ -2260,11 +2867,16 @@
       // Editor Form Submit (Create / Update)
       document.getElementById('editor-form').addEventListener('submit', e => {
         e.preventDefault();
-        const cats = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map(cb => cb.value);
-        if (cats.length === 0) {
-          toast('Pilih minimal 1 kategori (Game, Launcher, atau Other).', 'warn');
+        const kindVal = document.getElementById('edit-kind').value === 'software' ? 'software' : 'game';
+        const platformsVal = kindVal === 'game'
+          ? Array.from(document.querySelectorAll('.edit-plat-cb:checked')).map(cb => cb.value)
+          : [];
+        if (kindVal === 'game' && platformsVal.length === 0) {
+          toast('Pilih minimal 1 platform untuk Game (Android atau PC).', 'warn');
           return;
         }
+        const cats = Array.from(document.querySelectorAll('.edit-cat-cb:checked')).map(cb => cb.value);
+        if (kindVal === 'game' && !cats.includes('game')) cats.unshift('game');
         const itemType = document.getElementById('edit-type').value === 'port' ? 'port' : 'official';
         const cleanArr = arr => (arr || [])
           .map(e => ({ label: String(e.label || '').trim(), url: sanitizeURL(e.url) }))
@@ -2294,6 +2906,8 @@
           year: Number(document.getElementById('edit-year').value),
           size: document.getElementById('edit-size').value.trim(),
           type: itemType,
+          kind: kindVal,
+          platforms: platformsVal,
           categories: cats,
           description: document.getElementById('edit-desc').value.trim(),
           links,
@@ -2356,18 +2970,62 @@
       document.getElementById('import-json-input').addEventListener('change', e => {
         const file = e.target.files?.[0];
         if (!file) return;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const mode = document.getElementById('import-mode').value || 'merge';
+        const defSel = document.getElementById('import-default-kind').value || 'auto';
+        const opts = {};
+        if (defSel === 'software') {
+          opts.defaultKind = 'software';
+          opts.defaultPlatforms = [];
+        } else if (defSel.startsWith('game:')) {
+          opts.defaultKind = 'game';
+          opts.defaultPlatforms = defSel.slice(5).split(',').filter(Boolean);
+        }
+
         const reader = new FileReader();
         reader.onload = ev => {
           try {
-            const parsed = JSON.parse(String(ev.target.result));
-            if (!Array.isArray(parsed)) throw new Error('Format JSON harus array.');
-            state.items = parsed;
+            const text = String(ev.target.result || '');
+            let rawList;
+            if (ext === 'csv' || file.type === 'text/csv') {
+              rawList = parseCSV(text);
+              if (rawList.length === 0) throw new Error('File CSV kosong atau header tidak valid.');
+            } else {
+              const parsed = JSON.parse(text);
+              if (!Array.isArray(parsed)) throw new Error('Format JSON harus array.');
+              rawList = parsed;
+            }
+            const normalized = rawList.map(r => normalizeItem(r, opts));
+
+            let added = 0;
+            let updated = 0;
+            if (mode === 'replace') {
+              state.items = normalized;
+              added = normalized.length;
+            } else {
+              const idxMap = new Map(state.items.map((it, idx) => [it.id, idx]));
+              for (const item of normalized) {
+                if (idxMap.has(item.id)) {
+                  state.items[idxMap.get(item.id)] = item;
+                  updated++;
+                } else {
+                  idxMap.set(item.id, state.items.length);
+                  state.items.push(item);
+                  added++;
+                }
+              }
+            }
             persistItems();
             renderAdminTable();
-            addSecurityLog('success', `Import data.json berhasil (${parsed.length} item).`);
-            toast(`Berhasil import ${parsed.length} item!`, 'success');
+            renderPublic();
+            const fmtLabel = ext === 'csv' ? 'CSV' : 'JSON';
+            const msg = mode === 'replace'
+              ? `Import ${fmtLabel} (Replace): ${normalized.length} item dimuat.`
+              : `Import ${fmtLabel} (Merge): ${added} baru, ${updated} diperbarui.`;
+            addSecurityLog('success', msg);
+            toast(msg, 'success');
           } catch (err) {
-            toast(`Gagal import JSON: ${err.message}`, 'error');
+            toast(`Gagal import file: ${err.message}`, 'error');
           }
         };
         reader.readAsText(file);
@@ -2400,6 +3058,77 @@
         lsSet(KEYS.logs, []);
         renderSecurityLogs();
         toast('Log keamanan dibersihkan.', 'info');
+      });
+
+      // Theme & Font Modal Controls
+      document.getElementById('open-theme-btn').addEventListener('click', () => {
+        applyTheme(activeTheme, false);
+        document.getElementById('theme-modal').classList.remove('hidden');
+        lucide.createIcons();
+      });
+      document.getElementById('close-theme-btn').addEventListener('click', () => {
+        document.getElementById('theme-modal').classList.add('hidden');
+      });
+      document.getElementById('theme-done-btn').addEventListener('click', () => {
+        document.getElementById('theme-modal').classList.add('hidden');
+      });
+      document.getElementById('theme-modal').addEventListener('click', e => {
+        if (e.target.id === 'theme-modal') document.getElementById('theme-modal').classList.add('hidden');
+      });
+      document.getElementById('theme-presets-grid').addEventListener('click', e => {
+        const btn = e.target.closest('.theme-preset-btn');
+        if (!btn) return;
+        const p = THEME_PRESETS[btn.dataset.preset];
+        if (!p) return;
+        applyTheme({ ...activeTheme, ...p }, true);
+        toast('Preset tema diterapkan.', 'success');
+      });
+      [
+        ['theme-bg-input', 'bg'],
+        ['theme-surface-input', 'surface'],
+        ['theme-text-input', 'text'],
+        ['theme-accent-input', 'accent']
+      ].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          applyTheme({ ...activeTheme, [key]: e.target.value }, true);
+        });
+      });
+      document.getElementById('theme-font-select').addEventListener('change', e => {
+        applyTheme({ ...activeTheme, fontFamily: e.target.value, customFontName: '', customFontData: '' }, true);
+        toast(`Font diubah ke ${e.target.value}.`, 'success');
+      });
+      document.getElementById('theme-apply-font-name-btn').addEventListener('click', () => {
+        const name = document.getElementById('theme-custom-font-name').value.trim();
+        if (!name) {
+          toast('Ketik nama font yang terpasang di sistem Anda.', 'warn');
+          return;
+        }
+        applyTheme({ ...activeTheme, customFontName: name, customFontData: '' }, true);
+        toast(`Font sistem "${name}" diterapkan.`, 'success');
+      });
+      document.getElementById('theme-font-file-input').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const cleanName = 'CustomFont_' + file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || 'CustomUserFont';
+        const reader = new FileReader();
+        reader.onload = async ev => {
+          const dataUrl = String(ev.target.result || '');
+          await registerUploadedFont(cleanName, dataUrl);
+          if (file.size <= 2 * 1024 * 1024) {
+            applyTheme({ ...activeTheme, customFontName: cleanName, customFontData: dataUrl }, true);
+            toast(`Font "${file.name}" diterapkan & disimpan di perangkat ini!`, 'success');
+          } else {
+            applyTheme({ ...activeTheme, customFontName: cleanName, customFontData: '' }, false);
+            toast(`Font "${file.name}" diterapkan (ukuran >2 MB, hanya aktif di sesi ini).`, 'warn');
+          }
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+      document.getElementById('theme-reset-btn').addEventListener('click', () => {
+        applyTheme(DEFAULT_THEME, true);
+        document.getElementById('theme-custom-font-name').value = '';
+        toast('Tema & font dikembalikan ke default.', 'info');
       });
 
       // Boot
