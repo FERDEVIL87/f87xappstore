@@ -417,7 +417,11 @@
         <h2 class="text-xl font-bold text-white mt-1">Panel Backend FERDEVIL87X</h2>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="admin-add-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-500 text-white transition flex items-center gap-1.5">
+        <button id="admin-load-data-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/60 text-white transition flex items-center gap-1.5">
+          <i data-lucide="upload" class="w-4 h-4 nx-accent-text"></i>
+          <span>Load Data (JSON/CSV)</span>
+        </button>
+        <button id="admin-add-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold nx-accent-bg hover:opacity-90 text-white transition flex items-center gap-1.5">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Tambah Item</span>
         </button>
@@ -724,6 +728,17 @@
         </button>
       </div>
 
+      <div id="editor-mode-switch" class="px-5 pt-4 flex items-center gap-2">
+        <button type="button" id="editor-switch-manual-btn" class="flex-1 py-2 rounded-xl text-xs font-semibold nx-accent-bg text-white transition flex items-center justify-center gap-1.5">
+          <i data-lucide="square-pen" class="w-3.5 h-3.5"></i>
+          <span>Isi Manual</span>
+        </button>
+        <button type="button" id="editor-switch-bulk-btn" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 transition flex items-center justify-center gap-1.5">
+          <i data-lucide="upload" class="w-3.5 h-3.5 nx-accent-text"></i>
+          <span>Load Data (Bulk Add)</span>
+        </button>
+      </div>
+
       <form id="editor-form" class="p-5 space-y-4">
         <input type="hidden" id="edit-id" />
 
@@ -850,6 +865,83 @@
   <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/90 cursor-zoom-out">
     <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[90vh] rounded-xl border border-neutral-700 shadow-2xl" />
+  </div>
+
+  <!-- ==================== BULK LOAD DATA MODAL (JSON / CSV) ==================== -->
+  <div id="bulk-load-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-strong rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin glow-cyan animate-fade">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 bg-neutral-950/90 border-b border-neutral-800">
+        <div class="flex items-center gap-2">
+          <i data-lucide="upload" class="w-4 h-4 nx-accent-text"></i>
+          <h3 class="text-base font-bold text-white">Load Data (Bulk Add JSON / CSV)</h3>
+        </div>
+        <button id="close-bulk-btn" type="button" class="p-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <button type="button" id="bulk-switch-manual-btn" class="flex-1 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="square-pen" class="w-3.5 h-3.5"></i>
+            <span>Isi Manual</span>
+          </button>
+          <button type="button" class="flex-1 py-2 rounded-xl text-xs font-semibold nx-accent-bg text-white transition flex items-center justify-center gap-1.5 cursor-default">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Load Data (Bulk Add)</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Mode Bulk Add</label>
+            <select id="bulk-mode" class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+              <option value="merge">Tambahkan / Merge per ID (Aman)</option>
+              <option value="replace">Ganti Semua Data (Replace All)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Default Jenis / Platform</label>
+            <select id="bulk-default-kind" class="w-full px-3 py-2 rounded-xl bg-neutral-950/90 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+              <option value="auto">Auto-detect dari data</option>
+              <option value="game:android">Game • Android</option>
+              <option value="game:pc">Game • PC</option>
+              <option value="game:android,pc">Game • Android &amp; PC</option>
+              <option value="software">Software</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-neutral-950/75 border border-dashed border-neutral-700 hover:border-red-500/60 transition space-y-2.5 text-center">
+          <i data-lucide="file-spreadsheet" class="w-7 h-7 mx-auto nx-accent-text"></i>
+          <div class="text-xs font-medium text-neutral-200">Pilih file <code class="text-red-300">.json</code> atau <code class="text-red-300">.csv</code> untuk preview &amp; bulk add</div>
+          <input id="bulk-file-input" type="file" accept=".json,.csv,application/json,text/csv"
+            class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-500/20 file:text-red-200 hover:file:bg-red-500/30 cursor-pointer" />
+          <div id="bulk-file-name" class="text-[11px] font-mono text-neutral-500">Belum ada file dipilih.</div>
+        </div>
+
+        <!-- Preview Card -->
+        <div id="bulk-preview-box" class="hidden p-3.5 rounded-xl bg-neutral-950/80 border border-neutral-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-white">Preview Data Terbaca</span>
+            <span id="bulk-preview-count" class="px-2 py-0.5 rounded-md text-[11px] font-mono nx-accent-soft nx-accent-text">0 item</span>
+          </div>
+          <div id="bulk-preview-breakdown" class="flex flex-wrap gap-1.5 text-[10px] font-mono"></div>
+          <div class="text-[11px] text-neutral-400">Contoh judul pertama:</div>
+          <ul id="bulk-preview-list" class="space-y-1 text-xs text-neutral-200"></ul>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-neutral-800">
+          <button type="button" id="cancel-bulk-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">
+            Batal
+          </button>
+          <button type="button" id="confirm-bulk-btn" disabled class="px-5 py-2 rounded-xl text-xs font-semibold nx-accent-bg text-white transition opacity-50 cursor-not-allowed flex items-center gap-1.5">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Bulk Add Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== CUSTOM THEME & FONT MODAL ==================== -->
@@ -2262,6 +2354,7 @@
       function openEditorModal(item = null) {
         const isEdit = !!item;
         document.getElementById('editor-modal-title').textContent = isEdit ? 'Edit Aplikasi / Game' : 'Tambah Aplikasi / Game';
+        document.getElementById('editor-mode-switch').classList.toggle('hidden', isEdit);
         document.getElementById('edit-id').value = isEdit ? item.id : '';
         document.getElementById('edit-title').value = isEdit ? item.title : '';
         document.getElementById('edit-year').value = isEdit ? item.year : new Date().getFullYear();
@@ -2580,6 +2673,7 @@
           document.getElementById('editor-modal').classList.add('hidden');
           document.getElementById('delete-modal').classList.add('hidden');
           document.getElementById('lightbox-modal').classList.add('hidden');
+          document.getElementById('bulk-load-modal').classList.add('hidden');
           document.getElementById('theme-modal').classList.add('hidden');
         }
       });
@@ -3129,6 +3223,159 @@
         applyTheme(DEFAULT_THEME, true);
         document.getElementById('theme-custom-font-name').value = '';
         toast('Tema & font dikembalikan ke default.', 'info');
+      });
+
+      // ================== BULK LOAD DATA MODAL (MANUAL vs LOAD FILE) ==================
+      let bulkPendingRaw = [];
+      let bulkPendingExt = 'json';
+      let bulkPendingFileName = '';
+
+      function getBulkOptsFromSelect(selectId) {
+        const defSel = document.getElementById(selectId).value || 'auto';
+        const opts = {};
+        if (defSel === 'software') {
+          opts.defaultKind = 'software';
+          opts.defaultPlatforms = [];
+        } else if (defSel.startsWith('game:')) {
+          opts.defaultKind = 'game';
+          opts.defaultPlatforms = defSel.slice(5).split(',').filter(Boolean);
+        }
+        return opts;
+      }
+
+      function renderBulkPreview() {
+        const box = document.getElementById('bulk-preview-box');
+        const btn = document.getElementById('confirm-bulk-btn');
+        if (!bulkPendingRaw || bulkPendingRaw.length === 0) {
+          box.classList.add('hidden');
+          btn.disabled = true;
+          btn.classList.add('opacity-50', 'cursor-not-allowed');
+          return;
+        }
+        const opts = getBulkOptsFromSelect('bulk-default-kind');
+        const normalized = bulkPendingRaw.map(r => normalizeItem(r, opts));
+
+        let gameAnd = 0, gamePc = 0, gameBoth = 0, sw = 0;
+        for (const it of normalized) {
+          if (it.kind === 'software') sw++;
+          else if ((it.platforms || []).includes('android') && (it.platforms || []).includes('pc')) gameBoth++;
+          else if ((it.platforms || []).includes('android')) gameAnd++;
+          else gamePc++;
+        }
+
+        document.getElementById('bulk-preview-count').textContent = `${normalized.length} item siap`;
+        document.getElementById('bulk-preview-breakdown').innerHTML = [
+          gameAnd ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Game Android: ${gameAnd}</span>` : '',
+          gamePc ? `<span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/35">Game PC: ${gamePc}</span>` : '',
+          gameBoth ? `<span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">Game Android+PC: ${gameBoth}</span>` : '',
+          sw ? `<span class="px-2 py-0.5 rounded bg-white/10 text-neutral-100 border border-white/25">Software: ${sw}</span>` : ''
+        ].filter(Boolean).join('');
+
+        const samples = normalized.slice(0, 5).map(it =>
+          `<li class="truncate">• <strong class="text-white">${escapeHTML(it.title)}</strong> <span class="text-[10px] font-mono text-neutral-400">(${escapeHTML(it.year)} • ${escapeHTML(it.type)})</span></li>`
+        ).join('');
+        const extra = normalized.length > 5 ? `<li class="text-[11px] font-mono text-neutral-500">...dan ${normalized.length - 5} item lainnya</li>` : '';
+        document.getElementById('bulk-preview-list').innerHTML = samples + extra;
+
+        box.classList.remove('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      function openBulkLoadModal() {
+        bulkPendingRaw = [];
+        bulkPendingFileName = '';
+        document.getElementById('bulk-file-input').value = '';
+        document.getElementById('bulk-file-name').textContent = 'Belum ada file dipilih.';
+        document.getElementById('bulk-preview-box').classList.add('hidden');
+        const btn = document.getElementById('confirm-bulk-btn');
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        document.getElementById('editor-modal').classList.add('hidden');
+        document.getElementById('bulk-load-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+
+      document.getElementById('admin-load-data-btn').addEventListener('click', openBulkLoadModal);
+      document.getElementById('editor-switch-bulk-btn').addEventListener('click', openBulkLoadModal);
+      document.getElementById('bulk-switch-manual-btn').addEventListener('click', () => {
+        document.getElementById('bulk-load-modal').classList.add('hidden');
+        openEditorModal(null);
+      });
+      document.getElementById('close-bulk-btn').addEventListener('click', () => document.getElementById('bulk-load-modal').classList.add('hidden'));
+      document.getElementById('cancel-bulk-btn').addEventListener('click', () => document.getElementById('bulk-load-modal').classList.add('hidden'));
+      document.getElementById('bulk-load-modal').addEventListener('click', e => {
+        if (e.target.id === 'bulk-load-modal') document.getElementById('bulk-load-modal').classList.add('hidden');
+      });
+      document.getElementById('bulk-default-kind').addEventListener('change', renderBulkPreview);
+
+      document.getElementById('bulk-file-input').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        bulkPendingExt = ext === 'csv' || file.type === 'text/csv' ? 'csv' : 'json';
+        bulkPendingFileName = file.name;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const text = String(ev.target.result || '');
+            let rawList;
+            if (bulkPendingExt === 'csv') {
+              rawList = parseCSV(text);
+              if (rawList.length === 0) throw new Error('File CSV kosong atau header tidak valid.');
+            } else {
+              const parsed = JSON.parse(text);
+              if (!Array.isArray(parsed)) throw new Error('Format JSON harus array.');
+              rawList = parsed;
+            }
+            bulkPendingRaw = rawList;
+            document.getElementById('bulk-file-name').textContent = `File: ${file.name} (${rawList.length} baris)`;
+            renderBulkPreview();
+          } catch (err) {
+            bulkPendingRaw = [];
+            document.getElementById('bulk-file-name').textContent = `Error: ${err.message}`;
+            renderBulkPreview();
+            toast(`Gagal membaca file: ${err.message}`, 'error');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('confirm-bulk-btn').addEventListener('click', () => {
+        if (!bulkPendingRaw || bulkPendingRaw.length === 0) return;
+        const mode = document.getElementById('bulk-mode').value || 'merge';
+        const opts = getBulkOptsFromSelect('bulk-default-kind');
+        const normalized = bulkPendingRaw.map(r => normalizeItem(r, opts));
+
+        let added = 0;
+        let updated = 0;
+        if (mode === 'replace') {
+          state.items = normalized;
+          added = normalized.length;
+        } else {
+          const idxMap = new Map(state.items.map((it, idx) => [it.id, idx]));
+          for (const item of normalized) {
+            if (idxMap.has(item.id)) {
+              state.items[idxMap.get(item.id)] = item;
+              updated++;
+            } else {
+              idxMap.set(item.id, state.items.length);
+              state.items.push(item);
+              added++;
+            }
+          }
+        }
+        persistItems();
+        renderAdminTable();
+        renderPublic();
+        const fmtLabel = bulkPendingExt === 'csv' ? 'CSV' : 'JSON';
+        const msg = mode === 'replace'
+          ? `Bulk Load ${fmtLabel} (Replace): ${normalized.length} item dimuat dari ${bulkPendingFileName}.`
+          : `Bulk Add ${fmtLabel} (Merge): ${added} baru, ${updated} diperbarui dari ${bulkPendingFileName}.`;
+        addSecurityLog('success', msg);
+        toast(msg, 'success');
+        bulkPendingRaw = [];
+        document.getElementById('bulk-load-modal').classList.add('hidden');
       });
 
       // Boot
