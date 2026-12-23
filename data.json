@@ -14433,7 +14433,7 @@
     "id": "pokemon-pokopia",
     "title": "Pokémon Pokopia",
     "year": 2026,
-    "size": "",
+    "size": "6.8 GB",
     "type": "port",
     "kind": "game",
     "platforms": [
@@ -14444,19 +14444,29 @@
     ],
     "description": "Recompia, a native recompilation of the Switch 2 Pokémon Pokopia for PC, Mac and Android. The APK builds the game on your phone from your own backup of version 2.0.1a, then plays it with touch controls or a gamepad. Link Play and co-op work on the phone too.\nPlatform: Nintendo Switch 2\n\nAt a glance:\n- Status: Active alpha (Early builds, expect bugs)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 8 Gen 1 or newer, 12 GB RAM (Android 11+, ARM64 only, Turnip recommended)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Base",
+          "url": "https://datanodes.to/ejbxzivt7jiq"
+        }
+      ],
       "launcher": [
         {
           "label": "Recompia",
           "url": "https://github.com/Dittobyte/Recompia/releases"
         }
       ],
-      "other": []
+      "other": [
+        {
+          "label": "Update 1.0.1",
+          "url": "https://datanodes.to/7gbkqyfo5j63"
+        }
+      ]
     },
     "images": [
       "https://droidports.com/logos/pokemon-pokopia.png"
     ],
-    "updatedAt": "2026-12-20T02:37:26.000Z"
+    "updatedAt": "2026-12-23T17:11:51.828Z"
   },
   {
     "id": "pokemon-gen1recomp",
