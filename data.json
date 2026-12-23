@@ -16441,7 +16441,7 @@
     "id": "tenchu",
     "title": "Tenchu: Shinobi Gaisen & Tenchu 2",
     "year": 1998,
-    "size": "",
+    "size": "486 MB",
     "type": "port",
     "kind": "game",
     "platforms": [
@@ -16452,7 +16452,16 @@
     ],
     "description": "A portable Rust engine for Tenchu: Shinobi Gaisen and Tenchu 2 that runs the PS1 games' logic natively at their original rate, with optional modern graphics. It runs on Android, desktop and in the browser, with cross-platform multiplayer, the mission editor, and no BIOS needed.\nPlatform: PlayStation\n\nAt a glance:\n- Status: Active alpha (Early builds, expect bugs)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Most Android devices (Android 9+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Tenchu : Shinobi Gaisen 420.21 Mb",
+          "url": "https://sto.romsfast.com/PSX/Rittai%20Ninja%20Katsugeki%20-%20Tenchu%20-%20Shinobi%20Gaisen%20(Japan)%20(EnJaFrIt).zip?e=1798132824&s=4WT7o1EETHaL6-LOoDYoxGY3GdqnaAKPyb_xeMssrHA"
+        },
+        {
+          "label": "Tenchu 2 486 Mb",
+          "url": "https://sto.romsfast.com/PSX/Tenchu%202%20-%20Birth%20of%20the%20Stealth%20Assassins%20(USA).zip?e=1798132830&s=QWuA2Chhv1GX1cjZ-PeZ-neYyhvrunalAGizPEUx67M"
+        }
+      ],
       "launcher": [
         {
           "label": "Tenchu Native",
@@ -16464,7 +16473,7 @@
     "images": [
       "https://droidports.com/logos/tenchu.png"
     ],
-    "updatedAt": "2026-12-21T04:31:10.000Z"
+    "updatedAt": "2026-12-23T17:22:21.995Z"
   },
   {
     "id": "the-elder-scrolls-iv-oblivion",
