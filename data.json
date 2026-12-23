@@ -17682,7 +17682,28 @@
     ],
     "description": "A clean-room rebuild, in Rust, of the anti-gravity racing engine behind five Wipeout games, running each on its own data. Pulse is the most complete. Only nightly builds exist, and the Android APK has been tried on Waydroid but not yet on a real phone.\nPlatform: PSP / PS3 / PS Vita / PS4\n\nAt a glance:\n- Status: Active alpha (Early builds, expect bugs)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Android 8+ (Android 8+, ARM64 only)\n- Controls: Touch + controller (Mouse and keyboard work too)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Wipeout Pure",
+          "url": "https://romsfun.com/download/wipeout-pure-12395"
+        },
+        {
+          "label": "Wipeout Pulse",
+          "url": "https://romsfun.com/download/wipeout-pulse-12328"
+        },
+        {
+          "label": "Wipeout HD",
+          "url": "https://romsfun.com/download/wipeout-hd-125681"
+        },
+        {
+          "label": "Wipeout 2048",
+          "url": "https://romsfun.com/download/wipeout-2048-41133"
+        },
+        {
+          "label": "Wipeout Omega Collection",
+          "url": "https://romsfun.com/download/wipeout-omega-collection-91713"
+        }
+      ],
       "launcher": [
         {
           "label": "OpenAntiGrav",
@@ -17694,7 +17715,7 @@
     "images": [
       "https://droidports.com/logos/wipeout.png"
     ],
-    "updatedAt": "2026-12-22T16:44:46.806Z"
+    "updatedAt": "2026-12-23T17:48:38.706Z"
   },
   {
     "id": "worms-armageddon",
