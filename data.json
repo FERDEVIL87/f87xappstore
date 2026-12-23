@@ -4820,7 +4820,7 @@
     "id": "silent-hill-1",
     "title": "Silent Hill 1",
     "year": 1999,
-    "size": "",
+    "size": "315.76 M",
     "type": "port",
     "kind": "game",
     "platforms": [
@@ -4831,7 +4831,12 @@
     ],
     "description": "Native Android port constructed from the PSX clean-room decompilation effort. Runs up to 120 FPS with modern non-tank analog movement, 16:9 widescreen rendering, retro achievements, and custom horror post-processing filters.\nPlatform: PlayStation\n\nAt a glance:\n- Status: Verified playable (Tested on real hardware)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 660 or newer (Android 8+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Base",
+          "url": "https://sto.romsfast.com/PSX/Silent%20Hill%20(USA).zip?e=1798132816&s=lvGNG0j45ATBu8MaFzNsMLUx0lfTkKIRu6y7BohA8CA"
+        }
+      ],
       "launcher": [
         {
           "label": "Silent Hill Decomp Android",
@@ -4843,7 +4848,7 @@
     "images": [
       "https://droidports.com/logos/silent-hill-1.png"
     ],
-    "updatedAt": "2026-12-19T14:04:54.000Z"
+    "updatedAt": "2026-12-23T17:21:05.803Z"
   },
   {
     "id": "sonic-1-2-2013-decompilation",
