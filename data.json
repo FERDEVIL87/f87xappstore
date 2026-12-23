@@ -6720,7 +6720,7 @@
     "id": "dot-hack-versus",
     "title": ".hack//Versus",
     "year": 2012,
-    "size": "",
+    "size": "42.92 GB",
     "type": "port",
     "kind": "game",
     "platforms": [
@@ -6731,7 +6731,12 @@
     ],
     "description": "MIT-licensed PlayStation 3 static recompilation of CyberConnect2's 3D arena fighter .hack//Versus for Android by joseflores-dev. Translates Cell PPU and SPU binaries to native ARM64 with a Vulkan RSX renderer and requires no PS3 firmware.\nPlatform: PlayStation 3\n\nAt a glance:\n- Status: Active alpha (Early builds, expect bugs)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 865 / 8 Gen 1 or newer (Android 10+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Base",
+          "url": "https://statics.psgamedl.com/0:/PS3-DEC/Dot%20Hack%20-%20Sekai%20no%20Mukou%20ni%20%20Versus%20-%20Hybrid%20Pack%20(Japan).zip?e=1798132486&s=MkKb64S0KoDyypVTvhYbKxdr5ARKzf9ViSxFcoukBmY"
+        }
+      ],
       "launcher": [
         {
           "label": "dot-hack-versus-port (ps3recomp)",
@@ -6743,7 +6748,7 @@
     "images": [
       "https://droidports.com/logos/dot-hack-versus.png"
     ],
-    "updatedAt": "2026-12-21T01:29:07.000Z"
+    "updatedAt": "2026-12-23T17:15:19.175Z"
   },
   {
     "id": "007-from-russia-with-love",
