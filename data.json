@@ -4341,7 +4341,7 @@
     "id": "pt-silent-hills-pt4droid",
     "title": "P.T. / Silent Hills Teaser",
     "year": 2014,
-    "size": "",
+    "size": "1.35 GB",
     "type": "port",
     "kind": "game",
     "platforms": [
@@ -4352,7 +4352,12 @@
     ],
     "description": "Native Android port based on the PC reverse-engineering effort. Bypasses emulation entirely to execute native C++ code on mobile processors, running at a stable 60 FPS with touch and gamepad controls. Development has ended, and the last official build is Test26.\nPlatform: PlayStation 4\n\nAt a glance:\n- Status: Verified playable (Tested on real hardware)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 865 or newer (Android 9+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "",
+          "url": "https://1fichier.com/?o68bkis3jq9ww5jkcon4&af=3957104&e=1798133066&s=g-g9ZG0i6eH-4i3BY4dQVaPiLM_XiggZIEfTA4oIJes"
+        }
+      ],
       "launcher": [
         {
           "label": "pt4droid (Native C++)",
@@ -4362,7 +4367,7 @@
       "other": []
     },
     "images": [],
-    "updatedAt": "2026-12-22T16:44:46.804Z"
+    "updatedAt": "2026-12-23T17:24:43.724Z"
   },
   {
     "id": "perfect-dark",
