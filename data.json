@@ -9409,19 +9409,41 @@
     ],
     "description": "A native Android port of the Switch edition of Divinity: Original Sin 2. The game's own ARM64 code runs on your phone with the port's own Vulkan renderer, and you can pick the touch-friendly console interface or an iPad-style Touch mode. Early builds, tested on one phone.\nPlatform: Nintendo Switch\n\nAt a glance:\n- Status: Active alpha (Early builds, expect bugs)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 8 Gen 3 (Android 10+, ARM64 only, Turnip recommended)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Part 1",
+          "url": "https://megaup.net/1X3qf/Divinity_Original_Sin_2_-_Definitive_Edition_(NSP)(Base_Game).part1.rar"
+        },
+        {
+          "label": "Part 2",
+          "url": "https://megaup.net/1X3qn/Divinity_Original_Sin_2_-_Definitive_Edition_(NSP)(Base_Game).part2.rar"
+        },
+        {
+          "label": "Part 3",
+          "url": "https://megaup.net/1X3qv/Divinity_Original_Sin_2_-_Definitive_Edition_(NSP)(Base_Game).part3.rar"
+        }
+      ],
       "launcher": [
         {
           "label": "Divinity Original Sin 2 Mobile",
           "url": "https://github.com/Desm0nt/divinity-original-sin-2-port/releases"
         }
       ],
-      "other": []
+      "other": [
+        {
+          "label": "Update 1.0.13",
+          "url": "https://vik1ngf1le.online/f/GZoeKBqp6s"
+        },
+        {
+          "label": "Update 1.0.12",
+          "url": "https://megaup.net/f83b0828654ec05748d63f8f1dd459e6/Divinity_Original_Sin_2_%5B010027400CDC6800%5D%5Bv786432%5D%5BUPD1.0.12%5D%5BUS%5D.nsp"
+        }
+      ]
     },
     "images": [
       "https://droidports.com/logos/divinity-original-sin-2.png"
     ],
-    "updatedAt": "2026-11-28T20:33:55.000Z"
+    "updatedAt": "2026-12-24T09:01:41.443Z"
   },
   {
     "id": "dmc-devil-may-cry",
