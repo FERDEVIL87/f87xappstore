@@ -2840,18 +2840,28 @@
     "id": "doraemon-n64-series",
     "title": "Doraemon N64 Series",
     "year": 1997,
-    "size": "",
+    "size": "11.67MB, 4.75 MB",
     "type": "port",
     "kind": "game",
     "platforms": [
-      "android"
+      "android",
+      "pc"
     ],
     "categories": [
       "game"
     ],
     "description": "Native recompilation and ROM-based source generation projects by citrongames bringing the Nintendo 64 3D platformer adventures of Doraemon (Nobita to Mittsu no Seireiseki and Doraemon 3) to PC and Android with widescreen support and high-resolution rendering.\nPlatform: Nintendo 64\n\nAt a glance:\n- Status: Verified playable (Tested on real hardware)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Snapdragon 665 or newer (Android 8+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Doraemon 3",
+          "url": "https://statics.romsfun.com/Nintendo-64/Doraemon%203%20-%20Nobita%20no%20Machi%20SOS%21%20%28Japan%29.zip?e=1798188415&s=q9xgM3Ha6QBV57ykUrXZISBFK8PgMQ_uAPwYt1l4lmc"
+        },
+        {
+          "label": "Doraemon - Mittsu No Seireiseki",
+          "url": "https://www.romsgames.net/nintendo-64-rom-doraemon---mittsu-no-seireiseki/"
+        }
+      ],
       "launcher": [
         {
           "label": "Dora64 & Dora64-3",
@@ -2863,7 +2873,7 @@
     "images": [
       "https://droidports.com/logos/doraemon-n64-series.png"
     ],
-    "updatedAt": "2026-12-22T16:44:46.804Z"
+    "updatedAt": "2026-12-24T08:48:35.958Z"
   },
   {
     "id": "dragon-ball-z-budokai-3-hd",
