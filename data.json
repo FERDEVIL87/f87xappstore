@@ -5842,17 +5842,43 @@
     ],
     "description": "A native rebuild of the Switch visual novel Umineko no Naku Koro ni Saku for PC, Android and iOS, continuing the shin engine in Rust. It plays in English with the Catbox fan translations, matches the original screen by screen, and adds touch controls, quick saves, and mod support.\nPlatform: Nintendo Switch\n\nAt a glance:\n- Status: Verified playable (Tested on real hardware)\n- Game files: Your console copy (From a disc or cartridge you own)\n- Device: Most Android devices (Android 8+, ARM64 only)\n- Controls: Touch + controller (A gamepad is optional)",
     "links": {
-      "base": [],
+      "base": [
+        {
+          "label": "Part 1",
+          "url": "https://megaup.net/b704e8e16d77ee0c919fb2cb63b0e5ff/Umineko_no_Naku_Koro_ni_Saku_~Nekobako_to_Musou_no_Koukyoukyoku~_(NSP)(eShop).part1.rar"
+        },
+        {
+          "label": "Part 2",
+          "url": "https://megaup.net/73e8315b4f24c1ec6d85f8d2ddde691a/Umineko_no_Naku_Koro_ni_Saku_~Nekobako_to_Musou_no_Koukyoukyoku~_(NSP)(eShop).part2.rar"
+        },
+        {
+          "label": "Part 3",
+          "url": "https://megaup.net/589512df1d298a01589128b6b966b75c/Umineko_no_Naku_Koro_ni_Saku_~Nekobako_to_Musou_no_Koukyoukyoku~_(NSP)(eShop).part3.rar"
+        }
+      ],
       "launcher": [
         {
           "label": "Open Catbox",
           "url": "https://github.com/vVKamiVv/Open-Catbox-Project/releases"
         }
       ],
-      "other": []
+      "other": [
+        {
+          "label": "Update 1.0.3",
+          "url": "https://megaup.net/6a0dd605749c2753116358103b2a7026/Umineko_no_Naku_Koro_ni_Saku_~Nekobako_to_Musou_no_Koukyoukyoku~_(NSP)(Update_1.0.3).rar"
+        },
+        {
+          "label": "English Mod for Switch",
+          "url": "https://megaup.net/3e07276eef0f46a4b5d9d7154a1a3d16/Eng-patch_atmos-for-switch-Ziperto.zip"
+        },
+        {
+          "label": "English Mod for Emulators",
+          "url": "https://megaup.net/929bbbc727ed9e9d14f4e532ee4deaac/Eng-patch_for-emulator-Ziperto.zip"
+        }
+      ]
     },
     "images": [],
-    "updatedAt": "2026-12-19T02:13:44.000Z"
+    "updatedAt": "2026-12-24T08:53:24.489Z"
   },
   {
     "id": "wipeout",
