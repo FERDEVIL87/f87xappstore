@@ -662,6 +662,20 @@
             Muat Ulang Data Demo
           </button>
         </div>
+
+        <div class="pt-3 border-t border-neutral-800/80 space-y-2">
+          <label class="block text-xs font-semibold text-white">URL API Google Sheets (Performa Lintas Device)</label>
+          <div class="flex gap-2">
+            <input id="perf-api-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 rounded-lg bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+            <button type="button" id="save-perf-api-btn" class="px-3 py-2 rounded-lg text-xs font-semibold nx-accent-bg text-white transition shrink-0">
+              Simpan
+            </button>
+          </div>
+          <p class="text-[10px] text-neutral-500 leading-relaxed">
+            Untuk aktif permanen bagi <strong>semua pengunjung</strong>, tempel URL yang sama ke konstanta <code class="text-neutral-300">PERF_SHEETS_API_URL</code> di dalam file HTML sebelum push ke GitHub. Input ini berguna untuk tes cepat di perangkatmu.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -756,6 +770,119 @@
 
         <!-- Download Buttons -->
         <div id="detail-downloads" class="pt-3 border-t border-neutral-800 space-y-2.5"></div>
+
+        <!-- Community Performance Sharing (Games Only — stored in same local DB / data.json) -->
+        <div id="detail-perf-section" class="hidden pt-4 border-t border-neutral-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <i data-lucide="gauge" class="w-4 h-4 nx-accent-text"></i>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-white">Performa &amp; Setting</h4>
+              <span id="perf-summary-badge" class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-neutral-900 border border-neutral-700 text-neutral-300">0 laporan</span>
+            </div>
+            <button type="button" id="toggle-perf-form-btn" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold nx-accent-bg text-white transition inline-flex items-center gap-1 hover:opacity-90">
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              <span>Share Performa</span>
+            </button>
+          </div>
+
+          <!-- Submission Form (collapsible) -->
+          <form id="perf-form" class="hidden p-3.5 rounded-xl bg-neutral-950/85 border border-neutral-800 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Chipset / GPU *</label>
+                <input id="perf-chipset" list="perf-chipset-list" type="text" required placeholder="Pilih atau ketik chipset..."
+                  class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+                <datalist id="perf-chipset-list">
+                  <option value="Snapdragon 8 Gen 3"></option>
+                  <option value="Snapdragon 8 Gen 2"></option>
+                  <option value="Snapdragon 8+ Gen 1"></option>
+                  <option value="Snapdragon 8 Gen 1"></option>
+                  <option value="Snapdragon 888"></option>
+                  <option value="Snapdragon 870"></option>
+                  <option value="Snapdragon 865"></option>
+                  <option value="Snapdragon 845"></option>
+                  <option value="Snapdragon 7+ Gen 2"></option>
+                  <option value="Snapdragon 7s Gen 2"></option>
+                  <option value="Snapdragon 778G"></option>
+                  <option value="Snapdragon 695"></option>
+                  <option value="Dimensity 9300"></option>
+                  <option value="Dimensity 9200"></option>
+                  <option value="Dimensity 8300 Ultra"></option>
+                  <option value="Dimensity 8200"></option>
+                  <option value="Dimensity 8100"></option>
+                  <option value="Dimensity 7200"></option>
+                  <option value="Dimensity 1200"></option>
+                  <option value="MediaTek Helio G99"></option>
+                  <option value="MediaTek Helio G96"></option>
+                  <option value="Exynos 2400"></option>
+                  <option value="Exynos 2200"></option>
+                  <option value="Unisoc T606"></option>
+                  <option value="Unisoc T612"></option>
+                  <option value="Apple A17 Pro"></option>
+                  <option value="Apple M1 / M2 / M3"></option>
+                  <option value="NVIDIA RTX 4060"></option>
+                  <option value="NVIDIA RTX 3060"></option>
+                  <option value="NVIDIA RTX 3050"></option>
+                  <option value="NVIDIA RTX 2050"></option>
+                  <option value="NVIDIA GTX 1650"></option>
+                  <option value="AMD Radeon RX 6600"></option>
+                  <option value="AMD Ryzen 5 APU (Vega/RDNA)"></option>
+                  <option value="Intel Iris Xe Graphics"></option>
+                </datalist>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">RAM *</label>
+                <select id="perf-ram" required class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+                  <option value="2 GB">2 GB</option>
+                  <option value="3 GB">3 GB</option>
+                  <option value="4 GB">4 GB</option>
+                  <option value="6 GB">6 GB</option>
+                  <option value="8 GB" selected>8 GB</option>
+                  <option value="12 GB">12 GB</option>
+                  <option value="16 GB">16 GB</option>
+                  <option value="24 GB">24 GB</option>
+                  <option value="32 GB+">32 GB+</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Preset Setting *</label>
+                <select id="perf-preset" required class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Ultra">Ultra</option>
+                  <option value="Native">Native</option>
+                  <option value="Custom">Custom</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Rata-rata FPS *</label>
+                <input id="perf-fps" type="number" min="1" max="360" required placeholder="Contoh: 60"
+                  class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Detail Setting / Catatan (Opsional)</label>
+                <input id="perf-setting-note" type="text" maxlength="160" placeholder="Mis. 720p, Turnip v24, FSR Quality, stabil tanpa lag"
+                  class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Nama / Nickname (Opsional)</label>
+                <input id="perf-author" type="text" maxlength="40" placeholder="Kosongkan untuk tampil sebagai Anonim"
+                  class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span id="perf-storage-hint" class="text-[10px] text-neutral-500 leading-tight">Otomatis tersimpan ke Google Sheets (jika aktif) atau local DB.</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="cancel-perf-form-btn" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition">Batal</button>
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg text-[11px] font-semibold nx-accent-bg text-white transition hover:opacity-90">Kirim</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Performance Reports List -->
+          <div id="perf-reports-list" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1128,7 +1255,12 @@
   <script>
     (() => {
       // ================== STORAGE KEYS ==================
+      // Tempel URL Web App Google Apps Script di sini agar semua pengunjung bisa saling berbagi performa lintas device
+      // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+      const PERF_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbwJqCZDf80mVJ9AAZeLcWlNLPDM-XMSxcR2lsclK36hK9_2SrQzwgPuoCwakTZZHHLi6w/exec';
+
       const KEYS = {
+        perfApiUrl: 'nexavault_perf_api_url_v1',
         items: 'nexavault_items_v1',
         cred: 'nexavault_cred_v1',
         lock: 'nexavault_lock_v1',
@@ -1408,6 +1540,7 @@
         editorImages: [],
         editorLinks: { game: [], update: [], base: [], launcher: [], other: [] },
         pendingDeleteId: null,
+        activeDetailId: null,
         lockInterval: null,
         sessionInterval: null,
         ghSha: null
@@ -1541,6 +1674,32 @@
         return [];
       }
 
+      function normalizePerfReports(val) {
+        const arr = Array.isArray(val) ? val : parseJsonMaybe(val, []);
+        if (!Array.isArray(arr)) return [];
+        return arr
+          .filter(r => r && typeof r === 'object' && String(r.chipset || '').trim())
+          .map(r => ({
+            id: String(r.id || ('pf-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5))),
+            chipset: String(r.chipset || '').trim().slice(0, 80),
+            ram: String(r.ram || '—').trim().slice(0, 20),
+            preset: String(r.preset || 'Custom').trim().slice(0, 20),
+            settingNote: String(r.settingNote || '').trim().slice(0, 160),
+            fps: Math.max(1, Math.min(360, Number(r.fps) || 0)),
+            author: String(r.author || 'Anonim').trim().slice(0, 40) || 'Anonim',
+            createdAt: r.createdAt || new Date().toISOString()
+          }))
+          .filter(r => r.fps > 0);
+      }
+
+      function fpsBadgeHTML(fps) {
+        const n = Number(fps) || 0;
+        let cls = 'bg-rose-500/15 text-rose-300 border-rose-500/35';
+        if (n >= 50) cls = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+        else if (n >= 30) cls = 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+        return `<span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border ${cls}">${n} FPS</span>`;
+      }
+
       function normalizeItem(raw, opts = {}) {
         const obj = raw && typeof raw === 'object' ? raw : {};
         const catsRaw = Array.isArray(obj.categories)
@@ -1629,6 +1788,7 @@
             ? { base: links.base, launcher: links.launcher, other: links.other }
             : { game: links.game, update: links.update },
           images,
+          perfReports: normalizePerfReports(obj.perfReports),
           updatedAt: obj.updatedAt || new Date().toISOString()
         };
       }
@@ -1724,6 +1884,9 @@
         const tok = getStoredGhToken();
         if (tok) document.getElementById('gh-token').value = tok;
         updateDbModeBadge();
+        const perfUrlInp = document.getElementById('perf-api-url-input');
+        if (perfUrlInp) perfUrlInp.value = getPerfApiUrl();
+        fetchPerfCountsFromSheets();
 
         // Auto-load ./data.json when hosted (e.g. GitHub Pages) so visitors always see latest DB.
         // If missing (404) or blocked on local file://, silently keeps auto-created local JSON store.
@@ -2148,6 +2311,15 @@
           const imgIcon = safeImgs.length > 1
             ? `<span class="text-[10px] font-mono text-neutral-400 inline-flex items-center gap-1 shrink-0"><i data-lucide="image" class="w-3 h-3 nx-accent-text"></i>${safeImgs.length}</span>`
             : '';
+          const perfLocal = Array.isArray(item.perfReports) ? item.perfReports : [];
+          const perfRemoteMeta = perfCountsCache[item.id];
+          const perfChipCount = perfRemoteMeta ? Number(perfRemoteMeta.count) || 0 : perfLocal.length;
+          const perfChipAvg = perfRemoteMeta
+            ? Number(perfRemoteMeta.avgFps) || 0
+            : (perfLocal.length > 0 ? Math.round(perfLocal.reduce((s, r) => s + (Number(r.fps) || 0), 0) / perfLocal.length) : 0);
+          const perfRowChip = perfChipCount > 0 && perfChipAvg > 0
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono border bg-neutral-900 border-neutral-700 text-neutral-200 inline-flex items-center gap-1"><i data-lucide="gauge" class="w-2.5 h-2.5 nx-accent-text"></i>avg ${perfChipAvg} FPS (${perfChipCount})</span>`
+            : '';
           return `
             <button data-item-id="${escapeHTML(item.id)}" class="item-row w-full text-left px-4 sm:px-5 py-3.5 row-hover border-l-2 border-transparent hover:border-l-red-400 focus:outline-none">
               <div class="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center">
@@ -2158,7 +2330,7 @@
                       <span class="font-semibold text-sm text-white truncate">${escapeHTML(item.title)}</span>
                       ${imgIcon}
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">${cats}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1.5">${cats}${perfRowChip}</div>
                   </div>
                 </div>
                 <div class="flex md:hidden items-center justify-between text-xs font-mono text-neutral-300 pt-1 border-t border-neutral-800/60 mt-1">
@@ -2298,6 +2470,122 @@
         renderEditorLinkFields();
       }
 
+      function getPerfApiUrl() {
+        const fromConst = String(PERF_SHEETS_API_URL || '').trim();
+        if (fromConst) return fromConst;
+        return String(lsGet(KEYS.perfApiUrl, '') || '').trim();
+      }
+
+      const perfCountsCache = {};
+      const perfReportsCache = {};
+
+      async function fetchPerfCountsFromSheets() {
+        const apiUrl = getPerfApiUrl();
+        if (!apiUrl) return;
+        try {
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${apiUrl}${sep}mode=counts&_=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && data.ok && data.counts && typeof data.counts === 'object') {
+            Object.assign(perfCountsCache, data.counts);
+            renderPublic();
+          }
+        } catch {}
+      }
+
+      async function fetchPerfReportsForGame(item) {
+        const apiUrl = getPerfApiUrl();
+        if (!apiUrl || !item || (item.kind || 'game') !== 'game') return;
+        const badgeEl = document.getElementById('perf-summary-badge');
+        if (badgeEl) badgeEl.textContent = 'Memuat...';
+        try {
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${apiUrl}${sep}gameId=${encodeURIComponent(item.id)}&_=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.reports)) {
+            const norm = normalizePerfReports(data.reports);
+            perfReportsCache[item.id] = norm;
+            if (norm.length > 0) {
+              const avg = Math.round(norm.reduce((s, r) => s + r.fps, 0) / norm.length);
+              perfCountsCache[item.id] = { count: norm.length, avgFps: avg };
+            }
+            if (state.activeDetailId === item.id) {
+              renderPerfReports(item);
+            }
+            renderPublic();
+          }
+        } catch {
+          if (state.activeDetailId === item.id) {
+            renderPerfReports(item);
+          }
+        }
+      }
+
+      function getCombinedPerfReports(item) {
+        if (!item) return [];
+        const localArr = Array.isArray(item.perfReports) ? item.perfReports : [];
+        const remoteArr = Array.isArray(perfReportsCache[item.id]) ? perfReportsCache[item.id] : [];
+        if (remoteArr.length === 0) return localArr;
+        const seen = new Set(remoteArr.map(r => r.id));
+        return [...remoteArr, ...localArr.filter(r => !seen.has(r.id))];
+      }
+
+      function renderPerfReports(item) {
+        const sec = document.getElementById('detail-perf-section');
+        const listEl = document.getElementById('perf-reports-list');
+        const badgeEl = document.getElementById('perf-summary-badge');
+        if (!item || (item.kind || 'game') !== 'game') {
+          sec.classList.add('hidden');
+          return;
+        }
+        sec.classList.remove('hidden');
+
+        const reports = getCombinedPerfReports(item);
+        const hintEl = document.getElementById('perf-storage-hint');
+        if (hintEl) hintEl.textContent = getPerfApiUrl() ? 'Terhubung ke Google Sheets — terlihat di semua device.' : 'Mode lokal (tempel URL Google Sheets agar lintas device).';
+        if (reports.length === 0) {
+          badgeEl.textContent = '0 laporan';
+          listEl.innerHTML = `<div class="p-3.5 rounded-xl bg-neutral-950/60 border border-dashed border-neutral-800 text-center text-xs text-neutral-500">Belum ada laporan performa. Jadilah yang pertama membagikan chipset, RAM, setting, dan FPS untuk game ini.</div>`;
+          lucide.createIcons();
+          return;
+        }
+
+        const avgFps = Math.round(reports.reduce((s, r) => s + (Number(r.fps) || 0), 0) / reports.length);
+        badgeEl.textContent = `${reports.length} laporan • avg ${avgFps} FPS`;
+
+        const canModerate = isSessionValid();
+        listEl.innerHTML = reports.map(r => {
+          const dt = r.createdAt
+            ? new Date(r.createdAt).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            : '';
+          return `
+            <div class="p-3 rounded-xl bg-neutral-950/80 border border-neutral-800/90 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-white truncate">${escapeHTML(r.chipset)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[10px] font-mono text-neutral-300">
+                    <span class="px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-700">RAM ${escapeHTML(r.ram)}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-neutral-900 border border-neutral-700">Setting: ${escapeHTML(r.preset)}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${fpsBadgeHTML(r.fps)}
+                  ${canModerate ? `<button type="button" data-del-perf-id="${escapeHTML(r.id)}" class="del-perf-btn p-1 rounded-md bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 transition" title="Hapus laporan"><i data-lucide="trash-2" class="w-3 h-3"></i></button>` : ''}
+                </div>
+              </div>
+              ${r.settingNote ? `<p class="text-[11px] text-neutral-300 leading-relaxed break-words">${escapeHTML(r.settingNote)}</p>` : ''}
+              <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500 pt-0.5">
+                <span>Oleh: ${escapeHTML(r.author || 'Anonim')}</span>
+                <span>${escapeHTML(dt)}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        lucide.createIcons();
+      }
+
       function openDetailModal(id) {
         const item = state.items.find(x => x.id === id);
         if (!item) return;
@@ -2387,7 +2675,11 @@
           dlWrap.innerHTML = `<div class="text-xs text-neutral-400 font-mono">Link download belum diisi.</div>`;
         }
 
+        state.activeDetailId = item.id;
+        document.getElementById('perf-form').classList.add('hidden');
+        renderPerfReports(item);
         document.getElementById('detail-modal').classList.remove('hidden');
+        if ((item.kind || 'game') === 'game') fetchPerfReportsForGame(item);
         lucide.createIcons();
       }
 
@@ -3237,6 +3529,9 @@
           description: document.getElementById('edit-desc').value.trim(),
           links,
           images: [...state.editorImages],
+          perfReports: existingId
+            ? normalizePerfReports((state.items.find(x => x.id === existingId) || {}).perfReports)
+            : [],
           updatedAt: new Date().toISOString()
         };
 
@@ -3607,6 +3902,129 @@
         toast(msg, 'success');
         bulkPendingRaw = [];
         document.getElementById('bulk-load-modal').classList.add('hidden');
+      });
+
+      // Community Performance Sharing controls (inside Detail Modal)
+      document.getElementById('toggle-perf-form-btn').addEventListener('click', () => {
+        const form = document.getElementById('perf-form');
+        form.classList.toggle('hidden');
+        if (!form.classList.contains('hidden')) {
+          document.getElementById('perf-chipset').focus();
+        }
+      });
+      document.getElementById('cancel-perf-form-btn').addEventListener('click', () => {
+        document.getElementById('perf-form').classList.add('hidden');
+      });
+      document.getElementById('save-perf-api-btn').addEventListener('click', () => {
+        const val = document.getElementById('perf-api-url-input').value.trim();
+        if (val && !/^https:\/\//i.test(val)) {
+          toast('Masukkan URL HTTPS Web App Google Apps Script yang valid.', 'warn');
+          return;
+        }
+        lsSet(KEYS.perfApiUrl, val);
+        toast(val ? 'URL API Google Sheets disimpan di perangkat ini!' : 'URL API Google Sheets dihapus (kembali ke mode lokal).', 'success');
+        if (val) fetchPerfCountsFromSheets();
+      });
+
+      document.getElementById('perf-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const item = state.items.find(x => x.id === state.activeDetailId);
+        if (!item) return;
+
+        const chipset = document.getElementById('perf-chipset').value.trim();
+        const ram = document.getElementById('perf-ram').value;
+        const preset = document.getElementById('perf-preset').value;
+        const fps = Number(document.getElementById('perf-fps').value);
+        const settingNote = document.getElementById('perf-setting-note').value.trim();
+        const author = document.getElementById('perf-author').value.trim() || 'Anonim';
+
+        if (!chipset || !Number.isFinite(fps) || fps < 1 || fps > 360) {
+          toast('Isi Chipset dan FPS yang valid (1–360).', 'warn');
+          return;
+        }
+
+        const report = {
+          id: 'pf-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+          gameId: item.id,
+          gameTitle: item.title,
+          chipset,
+          ram,
+          preset,
+          settingNote,
+          fps: Math.round(fps),
+          author,
+          createdAt: new Date().toISOString()
+        };
+
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const apiUrl = getPerfApiUrl();
+
+        if (apiUrl) {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mengirim...';
+          }
+          try {
+            const res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'add', ...report })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error((data && data.error) || 'Gagal menyimpan ke Sheet.');
+
+            if (!Array.isArray(perfReportsCache[item.id])) perfReportsCache[item.id] = [];
+            perfReportsCache[item.id].unshift(report);
+            const cur = perfReportsCache[item.id];
+            perfCountsCache[item.id] = {
+              count: cur.length,
+              avgFps: Math.round(cur.reduce((s, r) => s + (Number(r.fps) || 0), 0) / cur.length)
+            };
+            toast('Laporan performa berhasil dibagikan ke semua device!', 'success');
+          } catch (err) {
+            toast(`Gagal kirim ke Google Sheets: ${err.message}`, 'error');
+            return;
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Kirim';
+            }
+          }
+        } else {
+          if (!Array.isArray(item.perfReports)) item.perfReports = [];
+          item.perfReports.unshift(report);
+          item.updatedAt = new Date().toISOString();
+          if (isSessionValid()) {
+            persistItems();
+            addSecurityLog('info', `Laporan performa baru untuk "${item.title}": ${chipset} • ${report.fps} FPS.`);
+          } else {
+            lsSet(KEYS.items, state.items);
+            lsSet(KEYS.lastEditAt, Date.now());
+          }
+          toast('Tersimpan lokal (tempel URL Google Sheets agar lintas device).', 'info');
+        }
+
+        document.getElementById('perf-form').reset();
+        document.getElementById('perf-ram').value = ram;
+        document.getElementById('perf-preset').value = preset;
+        document.getElementById('perf-form').classList.add('hidden');
+
+        renderPerfReports(item);
+        renderPublic();
+      });
+      document.getElementById('perf-reports-list').addEventListener('click', e => {
+        const delBtn = e.target.closest('.del-perf-btn');
+        if (!delBtn) return;
+        if (!isSessionValid()) return;
+        const item = state.items.find(x => x.id === state.activeDetailId);
+        if (!item || !Array.isArray(item.perfReports)) return;
+        const rid = delBtn.dataset.delPerfId;
+        item.perfReports = item.perfReports.filter(r => r.id !== rid);
+        persistItems();
+        renderPerfReports(item);
+        renderPublic();
+        toast('Laporan performa dihapus.', 'info');
       });
 
       // Boot
