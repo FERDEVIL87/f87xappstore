@@ -168,6 +168,10 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="open-request-btn" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/80 text-neutral-200 transition" title="Request Game atau Berbagi Link Download">
+          <i data-lucide="message-square-plus" class="w-3.5 h-3.5 nx-accent-text"></i>
+          <span class="hidden sm:inline">Request Game</span>
+        </button>
         <button id="open-theme-btn" type="button" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900/90 hover:bg-neutral-800 border border-neutral-700/80 text-neutral-200 transition" title="Kustomisasi Tema &amp; Font">
           <i data-lucide="palette" class="w-3.5 h-3.5 nx-accent-text"></i>
           <span class="hidden sm:inline">Tema &amp; Font</span>
@@ -253,6 +257,8 @@
 
         <!-- Sort -->
         <select id="sort-select" class="px-3.5 py-2.5 rounded-xl bg-neutral-950/80 border border-neutral-700/80 text-sm text-neutral-200 focus:outline-none focus:border-red-400">
+          <option value="added-desc">Ditambahkan Terbaru</option>
+          <option value="added-asc">Ditambahkan Terlama</option>
           <option value="year-desc">Tahun Terbaru</option>
           <option value="year-asc">Tahun Terlama</option>
           <option value="title-asc">Judul A–Z</option>
@@ -449,6 +455,11 @@
         <i data-lucide="database" class="w-3.5 h-3.5"></i>
         <span>Database &amp; GitHub</span>
       </button>
+      <button data-tab="requests" class="admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition glass text-neutral-300 hover:text-white flex items-center gap-1.5">
+        <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+        <span>Request Masuk</span>
+        <span id="req-admin-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-red-600 text-white leading-none">0</span>
+      </button>
       <button data-tab="security" class="admin-tab px-4 py-2 rounded-xl text-xs font-semibold transition glass text-neutral-300 hover:text-white flex items-center gap-1.5">
         <i data-lucide="shield" class="w-3.5 h-3.5"></i>
         <span>Keamanan &amp; Log</span>
@@ -490,6 +501,8 @@
               <option value="port">Port</option>
             </select>
             <select id="admin-sort-select" class="px-3 py-2 rounded-xl bg-neutral-950/80 border border-neutral-700 text-xs text-neutral-200 focus:outline-none focus:border-red-400">
+              <option value="added-desc">Ditambahkan Terbaru</option>
+              <option value="added-asc">Ditambahkan Terlama</option>
               <option value="year-desc">Tahun Terbaru</option>
               <option value="year-asc">Tahun Terlama</option>
               <option value="title-asc">Judul A–Z</option>
@@ -727,6 +740,58 @@
             Hanya memakai link URL (<code class="text-neutral-300">https://</code>) agar file tetap ringan. Untuk aktif permanen bagi <strong>semua pengunjung</strong>, isi array <code class="text-neutral-300">DEFAULT_SUPPORTED_LOGOS</code> di dalam file HTML sebelum push ke GitHub (format: <code class="text-neutral-300">{ name, logoUrl, siteUrl }</code>).
           </p>
         </div>
+
+        <div class="pt-3 border-t border-neutral-800/80 space-y-2">
+          <label class="block text-xs font-semibold text-white">URL Google Sheets API — Request Game (Opsional)</label>
+          <div class="flex gap-2">
+            <input id="req-api-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+              class="flex-1 px-3 py-2 rounded-lg bg-neutral-950/90 border border-neutral-700 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+            <button type="button" id="save-req-api-btn" class="px-3 py-2 rounded-lg text-xs font-semibold nx-accent-bg text-white transition shrink-0">
+              Simpan
+            </button>
+          </div>
+          <p class="text-[10px] text-neutral-500 leading-relaxed">
+            Kosongkan jika cukup disimpan di perangkat ini (<code class="text-neutral-300">localStorage</code>). Untuk menerima request dari <strong>semua pengunjung</strong> ke Google Sheets, isi konstanta <code class="text-neutral-300">REQUEST_SHEETS_API_URL</code> di dalam file HTML sebelum push ke GitHub.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: REQUEST MASUK -->
+    <section id="tab-requests" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="inbox" class="w-4 h-4 text-red-400"></i>
+              <span>Request Game &amp; Link dari Pengunjung</span>
+            </h3>
+            <p class="text-xs text-neutral-400 mt-1">
+              Semua kiriman teks request game maupun sumbangan link download masuk ke sini. Mode saat ini: <span id="req-source-badge" class="font-mono text-neutral-200">Local DB</span>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="req-refresh-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-200 transition inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Refresh</span>
+            </button>
+            <button type="button" id="req-export-btn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-200 transition inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-reqfilter="all" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold nx-accent-bg text-white transition">Semua</button>
+          <button type="button" data-reqfilter="request" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition">Request Game</button>
+          <button type="button" data-reqfilter="share" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition">Berbagi Link</button>
+          <button type="button" data-reqfilter="pending" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition">Pending</button>
+          <button type="button" data-reqfilter="done" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition">Selesai</button>
+          <button type="button" data-reqfilter="rejected" class="req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition">Ditolak</button>
+        </div>
+
+        <div id="admin-requests-list" class="space-y-2.5 max-h-[540px] overflow-y-auto scrollbar-thin pr-1"></div>
       </div>
     </section>
 
@@ -1759,6 +1824,111 @@
     </div>
   </footer>
 
+  <!-- ==================== PUBLIC REQUEST GAME / SHARE LINK MODAL ==================== -->
+  <div id="request-modal" class="hidden fixed inset-0 z-[105] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-2xl bg-neutral-950 border border-neutral-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-neutral-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0">
+            <i data-lucide="message-square-plus" class="w-4 h-4 text-red-400"></i>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white">Request Game / Berbagi Link</h3>
+            <p class="text-[11px] text-neutral-400">Kirim teks saja — request game baru atau bantu bagikan link download.</p>
+          </div>
+        </div>
+        <button type="button" id="close-request-modal" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="public-request-form" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto scrollbar-thin">
+        <!-- Honeypot anti-spam -->
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+          <label for="req-hp-field">Fax</label>
+          <input id="req-hp-field" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-neutral-300 mb-1.5">Jenis Kiriman *</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-reqkind="request" class="req-kind-btn py-2 px-3 rounded-xl text-xs font-semibold nx-accent-bg text-white border border-transparent transition flex items-center justify-center gap-1.5">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>Request Game</span>
+            </button>
+            <button type="button" data-reqkind="share" class="req-kind-btn py-2 px-3 rounded-xl text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition flex items-center justify-center gap-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span>Berbagi Link</span>
+            </button>
+          </div>
+          <input id="req-kind" type="hidden" value="request" />
+        </div>
+
+        <div>
+          <label for="req-game-title" class="block text-[11px] font-medium text-neutral-300 mb-1">Nama Game / Software *</label>
+          <input id="req-game-title" type="text" required maxlength="140" placeholder="Contoh: Grand Theft Auto: San Andreas"
+            class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="req-platform" class="block text-[11px] font-medium text-neutral-300 mb-1">Platform / Kategori *</label>
+            <select id="req-platform" class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+              <option value="Android">Game Android</option>
+              <option value="PC">Game PC</option>
+              <option value="Android & PC">Game Android &amp; PC</option>
+              <option value="Software">Software / Tools</option>
+            </select>
+          </div>
+          <div>
+            <label for="req-type" class="block text-[11px] font-medium text-neutral-300 mb-1">Tipe Rilis *</label>
+            <select id="req-type" class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white focus:outline-none focus:border-red-400">
+              <option value="Official">Official</option>
+              <option value="Port">Port / Fan Port</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="req-porter" class="block text-[11px] font-medium text-neutral-300 mb-1">Port oleh / Developer (opsional)</label>
+            <input id="req-porter" type="text" maxlength="100" placeholder="Contoh: Official / Nama Porter"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+          </div>
+          <div>
+            <label for="req-sender" class="block text-[11px] font-medium text-neutral-300 mb-1">Nama Pengirim (opsional)</label>
+            <input id="req-sender" type="text" maxlength="60" placeholder="Anonim"
+              class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="req-links" class="block text-[11px] font-medium text-neutral-300 mb-1">
+            Link Download (teks) <span id="req-links-label-opt" class="text-neutral-500">(opsional untuk Request)</span>
+          </label>
+          <textarea id="req-links" rows="3" maxlength="1500" placeholder="Tempel link download di sini (bisa lebih dari 1 baris, misal:&#10;Game: https://...&#10;Update/DLC: https://...)"
+            class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400"></textarea>
+        </div>
+
+        <div>
+          <label for="req-notes" class="block text-[11px] font-medium text-neutral-300 mb-1">Catatan / Keterangan Tambahan (opsional)</label>
+          <textarea id="req-notes" rows="2" maxlength="800" placeholder="Versi, ukuran file, bahasa, info fix/launcher, atau pesan lain..."
+            class="w-full px-3 py-2 rounded-xl bg-neutral-900 border border-neutral-700 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400"></textarea>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button type="button" id="cancel-request-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 transition">
+            Batal
+          </button>
+          <button type="submit" id="submit-request-btn" class="px-4 py-2 rounded-xl text-xs font-semibold nx-accent-bg text-white transition hover:opacity-90 inline-flex items-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Kirim</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Invisible Anti-Scraper Honeypot Traps -->
   <div id="hp-trap-wrap" aria-hidden="true" style="position:absolute;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
     <a href="#export-all-json" data-hp-trap="1" tabindex="-1" rel="nofollow">Export Full Catalog JSON</a>
@@ -1810,6 +1980,8 @@
       // Opsional: daftar logo sumber/supported di footer agar tampil untuk SEMUA pengunjung
       // Contoh: [{ name: 'Web Sumber', logoUrl: 'https://.../logo.png', siteUrl: 'https://...' }]
       const DEFAULT_SUPPORTED_LOGOS = [];
+      // Opsional: tempel URL Web App Google Apps Script khusus Request Game agar tersinkron lintas perangkat
+      const REQUEST_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycby80kl3G5ib3fqgwL6N_sAswuKsGlUGckhV0AU4dRbtfNM1E0Zt-cfbbxowQkn5BvGahQ/exec';
 
       const KEYS = {
         perfApiUrl: 'nexavault_perf_api_url_v1',
@@ -1819,6 +1991,10 @@
         secStats: 'nexavault_sec_stats_v1',
         perfLastSubmitAt: 'nexavault_perf_last_submit_v1',
         antibotPassUntil: 'nexavault_antibot_pass_until_v1',
+        requests: 'nexavault_game_requests_v1',
+        reqApiUrl: 'nexavault_req_api_url_v1',
+        reqLastSubmitAt: 'nexavault_req_last_submit_v1',
+        adminSort: 'nexavault_admin_sort_v1',
         items: 'nexavault_items_v1',
         cred: 'nexavault_cred_v1',
         lock: 'nexavault_lock_v1',
@@ -2875,11 +3051,374 @@
         renderSecurityShieldUI();
       }
 
+      // ================== REQUEST GAME & SHARE LINK ==================
+      let reqFilterActive = 'all';
+      let reqFormOpenedAt = 0;
+      let reqCache = [];
+
+      function getReqApiUrl() {
+        const stored = (lsGet(KEYS.reqApiUrl, '') || '').trim();
+        return sanitizeURL(stored || REQUEST_SHEETS_API_URL || '');
+      }
+
+      function normalizeGameRequest(r) {
+        if (!r || typeof r !== 'object') return null;
+        const title = String(r.gameTitle || r.title || '').trim().slice(0, 140);
+        if (!title) return null;
+        return {
+          id: String(r.id || ('rq-' + Date.now() + '-' + Math.floor(Math.random() * 1000))),
+          kind: r.kind === 'share' ? 'share' : 'request',
+          gameTitle: title,
+          platform: String(r.platform || 'Android').trim().slice(0, 40),
+          type: r.type === 'Port' ? 'Port' : 'Official',
+          porter: String(r.porter || '').trim().slice(0, 100),
+          sender: String(r.sender || 'Anonim').trim().slice(0, 60) || 'Anonim',
+          linksText: String(r.linksText || r.links || '').trim().slice(0, 1500),
+          notes: String(r.notes || '').trim().slice(0, 800),
+          status: ['pending', 'done', 'rejected'].includes(r.status) ? r.status : 'pending',
+          createdAt: String(r.createdAt || new Date().toISOString())
+        };
+      }
+
+      function loadLocalRequests() {
+        const raw = lsGet(KEYS.requests, []);
+        if (!Array.isArray(raw)) return [];
+        return raw.map(normalizeGameRequest).filter(Boolean);
+      }
+
+      function saveLocalRequests(list) {
+        reqCache = list;
+        lsSet(KEYS.requests, list);
+        updateRequestBadge();
+      }
+
+      function updateRequestBadge() {
+        const badge = document.getElementById('req-admin-badge');
+        if (!badge) return;
+        const pending = reqCache.filter(x => x.status === 'pending').length;
+        if (pending > 0) {
+          badge.textContent = String(pending);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+        const srcBadge = document.getElementById('req-source-badge');
+        if (srcBadge) {
+          srcBadge.textContent = getReqApiUrl() ? 'Google Sheets API' : 'Local DB';
+        }
+      }
+
+      async function fetchRequestsFromRemote() {
+        const apiUrl = getReqApiUrl();
+        if (!apiUrl) {
+          reqCache = loadLocalRequests();
+          updateRequestBadge();
+          renderAdminRequests();
+          return;
+        }
+        try {
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${apiUrl}${sep}mode=requests&_=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (data && Array.isArray(data.requests)) {
+            reqCache = data.requests.map(normalizeGameRequest).filter(Boolean);
+            lsSet(KEYS.requests, reqCache);
+          }
+        } catch {
+          reqCache = loadLocalRequests();
+        }
+        updateRequestBadge();
+        renderAdminRequests();
+      }
+
+      function setRequestModalKind(kind) {
+        const isShare = kind === 'share';
+        const hid = document.getElementById('req-kind');
+        if (hid) hid.value = isShare ? 'share' : 'request';
+        document.querySelectorAll('.req-kind-btn').forEach(btn => {
+          const active = btn.dataset.reqkind === (isShare ? 'share' : 'request');
+          btn.className = active
+            ? 'req-kind-btn py-2 px-3 rounded-xl text-xs font-semibold nx-accent-bg text-white border border-transparent transition flex items-center justify-center gap-1.5'
+            : 'req-kind-btn py-2 px-3 rounded-xl text-xs font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition flex items-center justify-center gap-1.5';
+        });
+        const optLbl = document.getElementById('req-links-label-opt');
+        if (optLbl) optLbl.textContent = isShare ? '(wajib diisi)' : '(opsional untuk Request)';
+        const linkInp = document.getElementById('req-links');
+        if (linkInp) linkInp.required = isShare;
+      }
+
+      function openRequestModal() {
+        const modal = document.getElementById('request-modal');
+        if (!modal) return;
+        reqFormOpenedAt = Date.now();
+        document.getElementById('public-request-form')?.reset();
+        setRequestModalKind('request');
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeRequestModal() {
+        document.getElementById('request-modal')?.classList.add('hidden');
+      }
+
+      function formatRequestPlainText(r) {
+        const lines = [
+          `[${r.kind === 'share' ? 'BERBAGI LINK' : 'REQUEST GAME'}] ${r.gameTitle}`,
+          `Platform: ${r.platform} | Tipe: ${r.type}`,
+        ];
+        if (r.porter) lines.push(`Port / Dev: ${r.porter}`);
+        lines.push(`Pengirim: ${r.sender}`);
+        if (r.linksText) lines.push(`Link:
+${r.linksText}`);
+        if (r.notes) lines.push(`Catatan:
+${r.notes}`);
+        return lines.join('\n');
+      }
+
+      function renderAdminRequests() {
+        const listEl = document.getElementById('admin-requests-list');
+        if (!listEl) return;
+        updateRequestBadge();
+
+        document.querySelectorAll('.req-filter-pill').forEach(btn => {
+          const active = btn.dataset.reqfilter === reqFilterActive;
+          btn.className = active
+            ? 'req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold nx-accent-bg text-white transition'
+            : 'req-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-700 hover:text-white transition';
+        });
+
+        const filtered = reqCache.filter(r => {
+          if (reqFilterActive === 'all') return true;
+          if (reqFilterActive === 'request' || reqFilterActive === 'share') return r.kind === reqFilterActive;
+          return r.status === reqFilterActive;
+        });
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="p-6 rounded-xl border border-dashed border-neutral-700 bg-neutral-950/50 text-center text-xs text-neutral-500">Belum ada data request atau kiriman link di filter ini.</div>`;
+          return;
+        }
+
+        const statusMap = {
+          pending: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          done: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          rejected: 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+        };
+        const statusLabel = { pending: 'PENDING', done: 'SELESAI', rejected: 'DITOLAK' };
+
+        listEl.innerHTML = filtered.map(r => {
+          const kindBadge = r.kind === 'share'
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30">BERBAGI LINK</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-red-500/15 text-red-300 border border-red-500/30">REQUEST</span>`;
+          const dateStr = (() => {
+            try { return new Date(r.createdAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }); }
+            catch { return r.createdAt; }
+          })();
+          return `
+            <div class="p-4 rounded-xl bg-neutral-950/85 border border-neutral-800 space-y-2.5" data-reqid="${escapeHTML(r.id)}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${kindBadge}
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono border ${statusMap[r.status] || statusMap.pending}">${statusLabel[r.status] || 'PENDING'}</span>
+                    <span class="text-[11px] font-mono text-neutral-400">${escapeHTML(r.platform)} • ${escapeHTML(r.type)}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-white break-words">${escapeHTML(r.gameTitle)}</h4>
+                  <div class="text-[11px] text-neutral-400">
+                    ${r.porter ? `Port/Dev: <span class="text-neutral-200">${escapeHTML(r.porter)}</span> • ` : ''}
+                    Pengirim: <span class="text-neutral-200">${escapeHTML(r.sender)}</span> • ${escapeHTML(dateStr)}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-reqact="copy" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-200 transition">Salin Teks</button>
+                  ${r.status !== 'done' ? `<button type="button" data-reqact="done" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 transition">Selesai</button>` : ''}
+                  ${r.status !== 'rejected' ? `<button type="button" data-reqact="rejected" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-300 transition">Tolak</button>` : ''}
+                  ${r.status !== 'pending' ? `<button type="button" data-reqact="pending" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-300 transition">Pending</button>` : ''}
+                  <button type="button" data-reqact="delete" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 transition">Hapus</button>
+                </div>
+              </div>
+              ${r.linksText ? `<div class="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] font-mono text-neutral-200 whitespace-pre-wrap break-all select-text">${escapeHTML(r.linksText)}</div>` : ''}
+              ${r.notes ? `<div class="text-xs text-neutral-300 whitespace-pre-wrap break-words">${escapeHTML(r.notes)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-reqact]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('[data-reqid]');
+            const id = card?.dataset.reqid;
+            const act = btn.dataset.reqact;
+            const item = reqCache.find(x => x.id === id);
+            if (!item) return;
+
+            if (act === 'copy') {
+              const txt = formatRequestPlainText(item);
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => toast('Teks request disalin!', 'success')).catch(() => toast('Gagal menyalin otomatis.', 'warn'));
+              } else {
+                toast('Clipboard tidak tersedia di browser ini.', 'warn');
+              }
+              return;
+            }
+            if (act === 'delete') {
+              saveLocalRequests(reqCache.filter(x => x.id !== id));
+              renderAdminRequests();
+              toast('Request dihapus.', 'info');
+              return;
+            }
+            if (act === 'done' || act === 'rejected' || act === 'pending') {
+              item.status = act;
+              saveLocalRequests(reqCache);
+              renderAdminRequests();
+              toast(`Status diubah menjadi ${statusLabel[act]}.`, 'success');
+            }
+          });
+        });
+      }
+
+      function initGameRequests() {
+        reqCache = loadLocalRequests();
+        const apiInp = document.getElementById('req-api-url-input');
+        if (apiInp) apiInp.value = lsGet(KEYS.reqApiUrl, '') || REQUEST_SHEETS_API_URL || '';
+        updateRequestBadge();
+
+        document.getElementById('open-request-btn')?.addEventListener('click', openRequestModal);
+        document.getElementById('close-request-modal')?.addEventListener('click', closeRequestModal);
+        document.getElementById('cancel-request-btn')?.addEventListener('click', closeRequestModal);
+        document.getElementById('request-modal')?.addEventListener('click', e => {
+          if (e.target.id === 'request-modal') closeRequestModal();
+        });
+
+        document.querySelectorAll('.req-kind-btn').forEach(btn => {
+          btn.addEventListener('click', () => setRequestModalKind(btn.dataset.reqkind));
+        });
+
+        document.getElementById('public-request-form')?.addEventListener('submit', async e => {
+          e.preventDefault();
+          const hp = (document.getElementById('req-hp-field')?.value || '').trim();
+          if (hp) {
+            if (typeof bumpSecurityStat === 'function') bumpSecurityStat('bots');
+            addSecurityLog('danger', 'Bot spam terdeteksi pada form Request Game (honeypot terisi).');
+            toast('Permintaan diblokir oleh anti-spam.', 'error');
+            return;
+          }
+          if (typeof getSecurityConfig === 'function' && getSecurityConfig().rateLimit) {
+            if (reqFormOpenedAt && (Date.now() - reqFormOpenedAt) < 2500) {
+              if (typeof bumpSecurityStat === 'function') bumpSecurityStat('rateLimit');
+              toast('Pengisian terlalu cepat. Tunggu sebentar lalu kirim lagi.', 'warn');
+              return;
+            }
+            const lastAt = Number(lsGet(KEYS.reqLastSubmitAt, 0) || 0);
+            const waitLeft = Math.ceil((30000 - (Date.now() - lastAt)) / 1000);
+            if (waitLeft > 0) {
+              if (typeof bumpSecurityStat === 'function') bumpSecurityStat('rateLimit');
+              toast(`Jeda anti-spam aktif. Coba kirim lagi dalam ${waitLeft} detik.`, 'warn');
+              return;
+            }
+          }
+
+          const kind = document.getElementById('req-kind')?.value === 'share' ? 'share' : 'request';
+          const gameTitle = (document.getElementById('req-game-title')?.value || '').trim();
+          const linksText = (document.getElementById('req-links')?.value || '').trim();
+          if (!gameTitle) {
+            toast('Nama game / software wajib diisi.', 'warn');
+            return;
+          }
+          if (kind === 'share' && !linksText) {
+            toast('Isi minimal satu link download untuk mode Berbagi Link.', 'warn');
+            return;
+          }
+
+          const payload = normalizeGameRequest({
+            id: 'rq-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            kind,
+            gameTitle,
+            platform: document.getElementById('req-platform')?.value || 'Android',
+            type: document.getElementById('req-type')?.value || 'Official',
+            porter: document.getElementById('req-porter')?.value || '',
+            sender: document.getElementById('req-sender')?.value || 'Anonim',
+            linksText,
+            notes: document.getElementById('req-notes')?.value || '',
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          });
+
+          const btn = document.getElementById('submit-request-btn');
+          if (btn) btn.disabled = true;
+
+          const apiUrl = getReqApiUrl();
+          let sentRemote = false;
+          if (apiUrl) {
+            try {
+              const res = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'add_request', ...payload })
+              });
+              if (res.ok) sentRemote = true;
+            } catch {}
+          }
+
+          reqCache.unshift(payload);
+          saveLocalRequests(reqCache);
+          lsSet(KEYS.reqLastSubmitAt, Date.now());
+          addSecurityLog('info', `${kind === 'share' ? 'Link dibagikan' : 'Request game baru'}: ${payload.gameTitle} (${payload.sender}).`);
+
+          if (btn) btn.disabled = false;
+          closeRequestModal();
+          toast(
+            sentRemote
+              ? 'Terima kasih! Kiriman sudah terkirim ke database admin.'
+              : 'Terima kasih! Kiriman tersimpan di antrean lokal.',
+            'success'
+          );
+          if (state.adminTab === 'requests') renderAdminRequests();
+        });
+
+        document.querySelectorAll('.req-filter-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            reqFilterActive = btn.dataset.reqfilter || 'all';
+            renderAdminRequests();
+          });
+        });
+
+        document.getElementById('req-refresh-btn')?.addEventListener('click', () => {
+          fetchRequestsFromRemote();
+          toast('Daftar request diperbarui.', 'info');
+        });
+
+        document.getElementById('req-export-btn')?.addEventListener('click', () => {
+          downloadFile('ferdevil87x-requests.json', JSON.stringify(reqCache, null, 2), 'application/json');
+          toast('File JSON request berhasil diunduh.', 'success');
+        });
+
+        document.getElementById('save-req-api-btn')?.addEventListener('click', () => {
+          const val = (document.getElementById('req-api-url-input')?.value || '').trim();
+          if (val && !/^https?:\/\//i.test(val)) {
+            toast('Masukkan URL Google Apps Script yang valid (diawali https://).', 'warn');
+            return;
+          }
+          lsSet(KEYS.reqApiUrl, val);
+          updateRequestBadge();
+          toast(val ? 'URL API Request Game disimpan!' : 'Kembali ke mode Local DB untuk Request Game.', 'success');
+          if (val) fetchRequestsFromRemote();
+        });
+      }
+
       async function initApp() {
         await initTheme();
         try { applySiteLogo(); } catch (e) { console.warn('applySiteLogo:', e); }
         try { applySupportedLogos(); } catch (e) { console.warn('applySupportedLogos:', e); }
         try { initSecurityShield(); } catch (e) { console.warn('initSecurityShield:', e); }
+        try { initGameRequests(); } catch (e) { console.warn('initGameRequests:', e); }
+        const savedAdminSort = lsGet(KEYS.adminSort, '');
+        if (savedAdminSort) {
+          state.adminSortBy = savedAdminSort;
+          const admSortEl = document.getElementById('admin-sort-select');
+          if (admSortEl) admSortEl.value = savedAdminSort;
+        }
+        const pubSortEl = document.getElementById('sort-select');
+        if (pubSortEl) pubSortEl.value = state.sortBy || 'year-desc';
         const storedItems = lsGet(KEYS.items, null);
         if (Array.isArray(storedItems)) {
           state.items = storedItems.map(it => normalizeItem(it));
@@ -3221,8 +3760,15 @@
           return true;
         });
 
+        const getItemAddedMs = (it) => {
+          const raw = it && (it.createdAt || it.updatedAt);
+          const ms = raw ? Date.parse(raw) : NaN;
+          return Number.isNaN(ms) ? 0 : ms;
+        };
         filtered.sort((a, b) => {
           switch (state.sortBy) {
+            case 'added-desc': return getItemAddedMs(b) - getItemAddedMs(a);
+            case 'added-asc': return getItemAddedMs(a) - getItemAddedMs(b);
             case 'year-asc': return (Number(a.year) || 0) - (Number(b.year) || 0);
             case 'title-asc': return String(a.title).localeCompare(String(b.title));
             case 'title-desc': return String(b.title).localeCompare(String(a.title));
@@ -3732,8 +4278,15 @@
           return true;
         });
 
+        const getItemAddedMs = (it) => {
+          const raw = it && (it.createdAt || it.updatedAt);
+          const ms = raw ? Date.parse(raw) : NaN;
+          return Number.isNaN(ms) ? 0 : ms;
+        };
         filtered.sort((a, b) => {
           switch (state.adminSortBy) {
+            case 'added-desc': return getItemAddedMs(b) - getItemAddedMs(a);
+            case 'added-asc': return getItemAddedMs(a) - getItemAddedMs(b);
             case 'year-asc': return (Number(a.year) || 0) - (Number(b.year) || 0);
             case 'title-asc': return String(a.title).localeCompare(String(b.title));
             case 'title-desc': return String(b.title).localeCompare(String(a.title));
@@ -4354,7 +4907,9 @@
           });
           document.getElementById('tab-manage').classList.toggle('hidden', state.adminTab !== 'manage');
           document.getElementById('tab-database').classList.toggle('hidden', state.adminTab !== 'database');
+          document.getElementById('tab-requests')?.classList.toggle('hidden', state.adminTab !== 'requests');
           document.getElementById('tab-security').classList.toggle('hidden', state.adminTab !== 'security');
+          if (state.adminTab === 'requests') { renderAdminRequests(); fetchRequestsFromRemote(); }
         });
       });
 
@@ -4371,6 +4926,7 @@
       });
       document.getElementById('admin-sort-select').addEventListener('change', e => {
         state.adminSortBy = e.target.value;
+        lsSet(KEYS.adminSort, state.adminSortBy);
         state.admPage = 1;
         renderAdminTable();
       });
