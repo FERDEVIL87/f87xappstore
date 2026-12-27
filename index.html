@@ -2527,7 +2527,7 @@
               preview.innerHTML = `<img src="${escapeHTML(url)}" alt="${escapeHTML(nameInp?.value || 'Logo')}" class="w-full h-full object-contain p-0.5" />`;
             } else {
               preview.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-neutral-500"></i>`;
-              refreshIcons();
+              if (window.lucide) lucide.createIcons();
             }
           });
           row.querySelector('.sl-remove-btn')?.addEventListener('click', () => {
@@ -2538,7 +2538,7 @@
           });
         });
 
-        refreshIcons();
+        if (window.lucide) lucide.createIcons();
       }
 
       function applySupportedLogos() {
@@ -2699,7 +2699,7 @@
         if (ans) ans.value = '';
         drawAntiBotChallenge();
         overlay.classList.remove('hidden');
-        refreshIcons();
+        if (window.lucide) lucide.createIcons();
       }
 
       function checkActionRateLimit(bucket, maxCount, windowMs) {
@@ -2878,9 +2878,9 @@
 
       async function initApp() {
         await initTheme();
-        applySiteLogo();
-        applySupportedLogos();
-        initSecurityShield();
+        try { applySiteLogo(); } catch (e) { console.warn('applySiteLogo:', e); }
+        try { applySupportedLogos(); } catch (e) { console.warn('applySupportedLogos:', e); }
+        try { initSecurityShield(); } catch (e) { console.warn('initSecurityShield:', e); }
         const storedItems = lsGet(KEYS.items, null);
         if (Array.isArray(storedItems)) {
           state.items = storedItems.map(it => normalizeItem(it));
