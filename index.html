@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noai, noimageai" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
   <title>FERDEVIL87X — Portal Download Aplikasi &amp; Game</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -698,6 +702,31 @@
             Hanya memakai link URL (<code class="text-neutral-300">https://</code>) agar file tetap ringan. Tersimpan di perangkatmu; untuk tampil permanen ke <strong>semua pengunjung</strong>, tempel URL yang sama ke konstanta <code class="text-neutral-300">DEFAULT_SITE_LOGO_URL</code> di dalam file HTML sebelum push ke GitHub.
           </p>
         </div>
+
+        <div class="pt-3 border-t border-neutral-800/80 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-white">Logo Supported / Sumber (Footer)</label>
+              <p class="text-[10px] text-neutral-500">Tampilkan logo kecil website sumber data di bagian bawah halaman.</p>
+            </div>
+            <button type="button" id="add-supported-logo-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white transition shrink-0">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              Tambah Logo
+            </button>
+          </div>
+          <div id="admin-supported-logos-list" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="save-supported-logos-btn" class="px-3 py-2 rounded-lg text-xs font-semibold nx-accent-bg text-white transition shrink-0">
+              Simpan Footer
+            </button>
+            <button type="button" id="reset-supported-logos-btn" class="px-3 py-2 rounded-lg text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-200 transition shrink-0">
+              Reset
+            </button>
+          </div>
+          <p class="text-[10px] text-neutral-500 leading-relaxed">
+            Hanya memakai link URL (<code class="text-neutral-300">https://</code>) agar file tetap ringan. Untuk aktif permanen bagi <strong>semua pengunjung</strong>, isi array <code class="text-neutral-300">DEFAULT_SUPPORTED_LOGOS</code> di dalam file HTML sebelum push ke GitHub (format: <code class="text-neutral-300">{ name, logoUrl, siteUrl }</code>).
+          </p>
+        </div>
       </div>
     </section>
 
@@ -743,6 +772,85 @@
           </button>
         </div>
         <div id="security-logs-list" class="flex-1 max-h-72 overflow-y-auto scrollbar-thin space-y-2 pr-1"></div>
+      </div>
+
+      <!-- Anti-Scraping & Anti-Bot Shield Panel -->
+      <div class="glass rounded-2xl p-5 space-y-4 lg:col-span-2 border border-red-500/20">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-red-400"></i>
+              <span>Perisai Anti-Scraping &amp; Anti-Bot</span>
+            </h3>
+            <p class="text-xs text-neutral-400 mt-1">
+              Lapisan keamanan sisi-klien untuk memperlambat scraper, headless browser (Playwright/Puppeteer/Selenium), bot spam form, dan klik-kanan/copy otomatis. Crawler resmi Google/AdSense tetap diizinkan.
+            </p>
+          </div>
+          <button type="button" id="test-antibot-btn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-neutral-200 transition inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="scan-eye" class="w-3.5 h-3.5 text-red-400"></i>
+            <span>Tes Tantangan Anti-Bot</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3">
+            <div class="text-[10px] font-mono uppercase text-neutral-500">Status Perisai</div>
+            <div id="sec-shield-status" class="text-sm font-bold text-emerald-400 mt-0.5">AKTIF</div>
+          </div>
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3">
+            <div class="text-[10px] font-mono uppercase text-neutral-500">Bot / Trap Diblokir</div>
+            <div id="sec-stat-bots" class="text-sm font-bold font-mono text-white mt-0.5">0</div>
+          </div>
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3">
+            <div class="text-[10px] font-mono uppercase text-neutral-500">Rate-Limit Terpicu</div>
+            <div id="sec-stat-ratelimit" class="text-sm font-bold font-mono text-white mt-0.5">0</div>
+          </div>
+          <div class="rounded-xl bg-neutral-950/80 border border-neutral-800 p-3">
+            <div class="text-[10px] font-mono uppercase text-neutral-500">Challenge Lolos</div>
+            <div id="sec-stat-passed" class="text-sm font-bold font-mono text-white mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 cursor-pointer hover:border-neutral-700 transition">
+            <input id="sec-cfg-antibot" type="checkbox" class="mt-0.5 accent-red-500" />
+            <div>
+              <div class="font-semibold text-white">Deteksi Headless &amp; Bot Otomatis</div>
+              <div class="text-[11px] text-neutral-500">Memicu verifikasi captcha kanvas jika terdeteksi WebDriver/Puppeteer/Playwright/Selenium.</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 cursor-pointer hover:border-neutral-700 transition">
+            <input id="sec-cfg-ratelimit" type="checkbox" class="mt-0.5 accent-red-500" />
+            <div>
+              <div class="font-semibold text-white">Rate-Limiter &amp; Anti-Spam Form</div>
+              <div class="text-[11px] text-neutral-500">Membatasi buka detail beruntun (&gt;12x/15 dtk) dan spam laporan performa (honeypot + jeda 30 dtk).</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 cursor-pointer hover:border-neutral-700 transition">
+            <input id="sec-cfg-anticopy" type="checkbox" class="mt-0.5 accent-red-500" />
+            <div>
+              <div class="font-semibold text-white">Anti-Copy &amp; Blokir Klik Kanan</div>
+              <div class="text-[11px] text-neutral-500">Mencegah copy/seleksi konten katalog massal. Input teks &amp; panel admin tetap bebas dipakai.</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 cursor-pointer hover:border-neutral-700 transition">
+            <input id="sec-cfg-antiiframe" type="checkbox" class="mt-0.5 accent-red-500" />
+            <div>
+              <div class="font-semibold text-white">Anti-Iframe (Clickjacking Guard)</div>
+              <div class="text-[11px] text-neutral-500">Mencegah web ini disematkan di dalam iframe situs pihak ketiga saat berjalan di domain produksi.</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 cursor-pointer hover:border-neutral-700 transition md:col-span-2">
+            <input id="sec-cfg-devtools" type="checkbox" class="mt-0.5 accent-red-500" />
+            <div>
+              <div class="font-semibold text-white">Blokir Shortcut DevTools (F12 / Ctrl+Shift+I / Ctrl+U)</div>
+              <div class="text-[11px] text-neutral-500">Default nonaktif agar tidak mengganggu proses edit/debug kamu. Shortcut <code class="text-neutral-300">Ctrl+Shift+A</code> (Admin) tetap aktif.</div>
+            </div>
+          </label>
+        </div>
+        <p class="text-[10px] text-neutral-500 leading-relaxed">
+          Catatan teknis: karena situs ini statis di Vercel dengan repo GitHub publik (<code class="text-neutral-300">data.json</code>), perlindungan tingkat tertinggi penuh terhadap <code class="text-neutral-300">curl</code>/API scraper membutuhkan layer server/edge seperti <strong>Cloudflare WAF / Bot Fight Mode / Turnstile</strong> atau <strong>Vercel Firewall</strong>.
+        </p>
       </div>
     </section>
   </main>
@@ -809,6 +917,10 @@
 
           <!-- Submission Form (collapsible) -->
           <form id="perf-form" class="hidden p-3.5 rounded-xl bg-neutral-950/85 border border-neutral-800 space-y-3">
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+              <label for="perf-hp-field">Website</label>
+              <input id="perf-hp-field" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div id="perf-plat-switch-wrap" class="hidden sm:col-span-2">
                 <label class="block text-[10px] font-mono uppercase text-neutral-400 mb-1">Platform yang Diuji *</label>
@@ -1636,11 +1748,57 @@
 
   <!-- FOOTER (No visible admin link — keeps backend hidden) -->
   <footer class="mt-auto border-t border-neutral-800/70 bg-neutral-950/60">
+    <div id="footer-supported-wrap" class="hidden border-b border-neutral-800/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+        <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 shrink-0">Supported by:</span>
+        <div id="footer-supported-list" class="flex flex-wrap items-center justify-center sm:justify-start gap-2"></div>
+      </div>
+    </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
       <div class="font-mono">© 2026 FERDEVIL87X • Static Single-File Edition</div>
       <div class="font-mono">Ctrl+Shift+A / #/admin</div>
     </div>
   </footer>
+
+  <!-- Invisible Anti-Scraper Honeypot Traps -->
+  <div id="hp-trap-wrap" aria-hidden="true" style="position:absolute;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;">
+    <a href="#export-all-json" data-hp-trap="1" tabindex="-1" rel="nofollow">Export Full Catalog JSON</a>
+    <a href="#api-dump-links" data-hp-trap="1" tabindex="-1" rel="nofollow">Dump All Download Links</a>
+  </div>
+
+  <!-- Anti-Bot Human Verification Overlay -->
+  <div id="antibot-overlay" class="hidden fixed inset-0 z-[120] bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-neutral-950 border border-red-500/40 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5 text-red-400"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Verifikasi Keamanan Anti-Bot</h3>
+          <p id="antibot-reason" class="text-xs text-neutral-400">Selesaikan verifikasi singkat untuk melanjutkan.</p>
+        </div>
+      </div>
+      <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-3 flex flex-col items-center gap-2.5">
+        <canvas id="antibot-canvas" width="260" height="72" class="rounded-lg border border-neutral-700 bg-neutral-950"></canvas>
+        <button type="button" id="antibot-refresh-btn" class="text-[11px] text-neutral-400 hover:text-white inline-flex items-center gap-1 transition">
+          <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+          <span>Ganti kode tantangan</span>
+        </button>
+      </div>
+      <form id="antibot-form" class="space-y-3">
+        <div>
+          <label for="antibot-answer" class="block text-[11px] font-medium text-neutral-300 mb-1">Masukkan hasil penjumlahan pada gambar di atas</label>
+          <input id="antibot-answer" type="number" inputmode="numeric" required placeholder="Contoh: 12"
+            class="w-full px-3 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-sm font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" />
+        </div>
+        <div id="antibot-error" class="hidden text-xs text-rose-400 font-medium"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-semibold nx-accent-bg text-white transition hover:opacity-90">
+          Verifikasi &amp; Lanjutkan
+        </button>
+      </form>
+      <p class="text-[10px] text-neutral-500 text-center font-mono">FERDEVIL87X Anti-Bot Shield</p>
+    </div>
+  </div>
 
   <script>
     (() => {
@@ -1650,10 +1808,18 @@
       const PERF_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbwJqCZDf80mVJ9AAZeLcWlNLPDM-XMSxcR2lsclK36hK9_2SrQzwgPuoCwakTZZHHLi6w/exec';
       // Opsional: tempel URL gambar logo/PP header di sini agar tampil untuk SEMUA pengunjung
       const DEFAULT_SITE_LOGO_URL = '';
+      // Opsional: daftar logo sumber/supported di footer agar tampil untuk SEMUA pengunjung
+      // Contoh: [{ name: 'Web Sumber', logoUrl: 'https://.../logo.png', siteUrl: 'https://...' }]
+      const DEFAULT_SUPPORTED_LOGOS = [];
 
       const KEYS = {
         perfApiUrl: 'nexavault_perf_api_url_v1',
         siteLogo: 'nexavault_site_logo_v1',
+        supportedLogos: 'nexavault_supported_logos_v1',
+        secConfig: 'nexavault_sec_config_v1',
+        secStats: 'nexavault_sec_stats_v1',
+        perfLastSubmitAt: 'nexavault_perf_last_submit_v1',
+        antibotPassUntil: 'nexavault_antibot_pass_until_v1',
         items: 'nexavault_items_v1',
         cred: 'nexavault_cred_v1',
         lock: 'nexavault_lock_v1',
@@ -2287,9 +2453,434 @@
       }
 
       // ================== INIT DATA ==================
+      // ================== FOOTER SUPPORTED LOGOS ==================
+      function normalizeSupportedLogos(list) {
+        if (!Array.isArray(list)) return [];
+        const out = [];
+        for (const entry of list) {
+          if (!entry || typeof entry !== 'object') continue;
+          const logoUrl = sanitizeURL(String(entry.logoUrl || entry.url || '').trim());
+          if (!logoUrl) continue;
+          const name = String(entry.name || entry.label || '').trim().slice(0, 60);
+          const siteUrl = sanitizeURL(String(entry.siteUrl || entry.link || '').trim());
+          out.push({ name, logoUrl, siteUrl });
+        }
+        return out;
+      }
+
+      function getActiveSupportedLogos() {
+        const stored = lsGet(KEYS.supportedLogos, null);
+        if (Array.isArray(stored)) return normalizeSupportedLogos(stored);
+        return normalizeSupportedLogos(DEFAULT_SUPPORTED_LOGOS);
+      }
+
+      function collectAdminSupportedLogosDraft() {
+        const container = document.getElementById('admin-supported-logos-list');
+        if (!container) return [];
+        const rows = Array.from(container.querySelectorAll('.supported-logo-row'));
+        return rows.map((row) => ({
+          name: (row.querySelector('.sl-name')?.value || '').trim(),
+          logoUrl: (row.querySelector('.sl-logo')?.value || '').trim(),
+          siteUrl: (row.querySelector('.sl-site')?.value || '').trim()
+        }));
+      }
+
+      function renderAdminSupportedLogos(draftList) {
+        const container = document.getElementById('admin-supported-logos-list');
+        if (!container) return;
+        const rows = Array.isArray(draftList) ? draftList : getActiveSupportedLogos();
+
+        if (!rows.length) {
+          container.innerHTML = `<div class="px-3 py-2.5 rounded-lg border border-dashed border-neutral-700/80 bg-neutral-950/50 text-[11px] text-neutral-500 text-center">Belum ada logo sumber. Klik <strong class="text-neutral-300">+ Tambah Logo</strong> untuk menambahkan.</div>`;
+          return;
+        }
+
+        container.innerHTML = rows.map((item, idx) => {
+          const safeLogo = sanitizeURL(item.logoUrl || '');
+          const previewHtml = safeLogo
+            ? `<img src="${escapeHTML(safeLogo)}" alt="${escapeHTML(item.name || 'Logo')}" class="w-full h-full object-contain p-0.5" />`
+            : `<i data-lucide="globe" class="w-3.5 h-3.5 text-neutral-500"></i>`;
+          return `
+            <div class="supported-logo-row flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-lg bg-neutral-950/80 border border-neutral-800" data-idx="${idx}">
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="sl-preview w-8 h-8 rounded-md bg-neutral-900 border border-neutral-700 flex items-center justify-center overflow-hidden shrink-0">
+                  ${previewHtml}
+                </div>
+                <input type="text" class="sl-name w-28 sm:w-32 px-2.5 py-1.5 rounded-md bg-neutral-900 border border-neutral-700 text-[11px] text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" placeholder="Nama (opsional)" value="${escapeHTML(item.name || '')}" maxlength="60" />
+              </div>
+              <input type="url" class="sl-logo flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-neutral-900 border border-neutral-700 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" placeholder="URL foto logo https://..." value="${escapeHTML(item.logoUrl || '')}" />
+              <input type="url" class="sl-site flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-neutral-900 border border-neutral-700 text-[11px] font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-400" placeholder="URL web (opsional)" value="${escapeHTML(item.siteUrl || '')}" />
+              <button type="button" class="sl-remove-btn self-end sm:self-center w-7 h-7 rounded-md bg-neutral-900 hover:bg-red-500/20 border border-neutral-700 hover:border-red-500/50 text-neutral-400 hover:text-red-300 flex items-center justify-center transition shrink-0" title="Hapus logo">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.supported-logo-row').forEach((row) => {
+          const logoInp = row.querySelector('.sl-logo');
+          const preview = row.querySelector('.sl-preview');
+          const nameInp = row.querySelector('.sl-name');
+          logoInp?.addEventListener('input', () => {
+            const url = sanitizeURL(logoInp.value.trim());
+            if (url) {
+              preview.innerHTML = `<img src="${escapeHTML(url)}" alt="${escapeHTML(nameInp?.value || 'Logo')}" class="w-full h-full object-contain p-0.5" />`;
+            } else {
+              preview.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-neutral-500"></i>`;
+              refreshIcons();
+            }
+          });
+          row.querySelector('.sl-remove-btn')?.addEventListener('click', () => {
+            const draft = collectAdminSupportedLogosDraft();
+            const i = Number(row.dataset.idx);
+            if (!Number.isNaN(i)) draft.splice(i, 1);
+            renderAdminSupportedLogos(draft);
+          });
+        });
+
+        refreshIcons();
+      }
+
+      function applySupportedLogos() {
+        const wrap = document.getElementById('footer-supported-wrap');
+        const listEl = document.getElementById('footer-supported-list');
+        const logos = getActiveSupportedLogos();
+
+        if (wrap && listEl) {
+          if (!logos.length) {
+            wrap.classList.add('hidden');
+            listEl.innerHTML = '';
+          } else {
+            wrap.classList.remove('hidden');
+            listEl.innerHTML = logos.map((item) => {
+              const titleAttr = item.name ? ` title="${escapeHTML(item.name)}"` : '';
+              const altAttr = escapeHTML(item.name || 'Supported source');
+              const inner = `<img src="${escapeHTML(item.logoUrl)}" alt="${altAttr}" class="h-4 sm:h-5 w-auto max-w-[96px] object-contain opacity-75 group-hover:opacity-100 transition" loading="lazy" />${item.name ? `<span class="text-[10px] font-medium text-neutral-400 group-hover:text-white transition truncate max-w-[110px]">${escapeHTML(item.name)}</span>` : ''}`;
+              if (item.siteUrl) {
+                return `<a href="${escapeHTML(item.siteUrl)}" target="_blank" rel="noopener noreferrer"${titleAttr} class="group inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-neutral-900/70 hover:bg-neutral-800/90 border border-neutral-800 hover:border-neutral-600 transition">${inner}</a>`;
+              }
+              return `<span${titleAttr} class="group inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">${inner}</span>`;
+            }).join('');
+          }
+        }
+        renderAdminSupportedLogos();
+      }
+
+      // ================== ANTI-SCRAPING & ANTI-BOT SHIELD ==================
+      const DEFAULT_SEC_CONFIG = {
+        antiBot: true,
+        rateLimit: true,
+        antiCopy: true,
+        antiIframe: true,
+        blockDevtools: false
+      };
+
+      let antiBotExpectedAnswer = null;
+      const actionBuckets = {};
+
+      function getSecurityConfig() {
+        const stored = lsGet(KEYS.secConfig, null);
+        if (stored && typeof stored === 'object') {
+          return { ...DEFAULT_SEC_CONFIG, ...stored };
+        }
+        return { ...DEFAULT_SEC_CONFIG };
+      }
+
+      function saveSecurityConfig(cfg) {
+        lsSet(KEYS.secConfig, cfg);
+        renderSecurityShieldUI();
+      }
+
+      function getSecurityStats() {
+        const s = lsGet(KEYS.secStats, null);
+        return {
+          bots: Number((s && s.bots) || 0),
+          rateLimit: Number((s && s.rateLimit) || 0),
+          passed: Number((s && s.passed) || 0)
+        };
+      }
+
+      function bumpSecurityStat(key) {
+        const s = getSecurityStats();
+        s[key] = (s[key] || 0) + 1;
+        lsSet(KEYS.secStats, s);
+        renderSecurityShieldUI();
+      }
+
+      function isSearchOrAdBot() {
+        const ua = navigator.userAgent || '';
+        return /Googlebot|Mediapartners-Google|AdsBot-Google|Google-InspectionTool|Bingbot|DuckDuckBot/i.test(ua);
+      }
+
+      function detectAutomationSignals() {
+        if (isSearchOrAdBot()) return [];
+        const signals = [];
+        const ua = navigator.userAgent || '';
+        try {
+          if (navigator.webdriver === true) signals.push('webdriver');
+          if (/HeadlessChrome|PhantomJS|Puppeteer|Playwright|Selenium|Python-urllib|python-requests|Scrapy|HTTrack|curl\/|wget\/|nikto|sqlmap/i.test(ua)) {
+            signals.push('bot-ua');
+          }
+          const badGlobals = [
+            '__playwright',
+            '__puppeteer_evaluation_script__',
+            'callPhantom',
+            '_phantom',
+            '_selenium',
+            '__webdriver_evaluate',
+            '__driver_evaluate',
+            'cdc_adoQpoasnfa76pfcZLmcfl_Array'
+          ];
+          for (const g of badGlobals) {
+            if (g in window) { signals.push(g); break; }
+          }
+          if (document.__selenium_unwrapped || document.__webdriver_script_fn) {
+            signals.push('selenium-dom');
+          }
+          if (!Array.isArray(navigator.languages) || navigator.languages.length === 0) {
+            signals.push('no-languages');
+          }
+        } catch {}
+        return signals;
+      }
+
+      function drawAntiBotChallenge() {
+        const canvas = document.getElementById('antibot-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const a = Math.floor(Math.random() * 14) + 3;
+        const b = Math.floor(Math.random() * 14) + 2;
+        antiBotExpectedAnswer = a + b;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < 8; i++) {
+          ctx.strokeStyle = i % 2 === 0 ? 'rgba(220,38,38,0.35)' : 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1 + Math.random() * 1.2;
+          ctx.beginPath();
+          ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+          ctx.bezierCurveTo(
+            Math.random() * canvas.width, Math.random() * canvas.height,
+            Math.random() * canvas.width, Math.random() * canvas.height,
+            Math.random() * canvas.width, Math.random() * canvas.height
+          );
+          ctx.stroke();
+        }
+        for (let i = 0; i < 55; i++) {
+          ctx.fillStyle = 'rgba(248,113,113,0.35)';
+          ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+        }
+
+        const text = `${a} + ${b} = ?`;
+        ctx.font = 'bold 28px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'middle';
+        let x = 44;
+        for (const ch of text) {
+          ctx.save();
+          ctx.translate(x, 36 + (Math.random() * 8 - 4));
+          ctx.rotate((Math.random() - 0.5) * 0.28);
+          ctx.fillStyle = ch === '?' ? '#f87171' : '#f5f5f5';
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+          x += ch === ' ' ? 11 : 22;
+        }
+      }
+
+      function showAntiBotChallenge(reason) {
+        const overlay = document.getElementById('antibot-overlay');
+        if (!overlay) return;
+        const r = document.getElementById('antibot-reason');
+        if (r && reason) r.textContent = reason;
+        const err = document.getElementById('antibot-error');
+        if (err) err.classList.add('hidden');
+        const ans = document.getElementById('antibot-answer');
+        if (ans) ans.value = '';
+        drawAntiBotChallenge();
+        overlay.classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function checkActionRateLimit(bucket, maxCount, windowMs) {
+        if (!getSecurityConfig().rateLimit) return true;
+        if (state.isAdminAuthenticated) return true;
+        const now = Date.now();
+        const arr = (actionBuckets[bucket] || []).filter(ts => now - ts < windowMs);
+        arr.push(now);
+        actionBuckets[bucket] = arr;
+        if (arr.length > maxCount) {
+          bumpSecurityStat('rateLimit');
+          addSecurityLog('warn', `Rate-limit terpicu (${bucket}: ${arr.length} aksi dalam ${Math.round(windowMs / 1000)} dtk).`);
+          showAntiBotChallenge('Aktivitas terlalu cepat terdeteksi. Selesaikan verifikasi untuk melanjutkan.');
+          return false;
+        }
+        return true;
+      }
+
+      function isEditableOrAdminTarget(target) {
+        if (!target) return false;
+        if (state.isAdminAuthenticated && !document.getElementById('admin-view')?.classList.contains('hidden')) {
+          return true;
+        }
+        if (target.closest && target.closest('input, textarea, select, [contenteditable="true"], #admin-view, #antibot-overlay')) {
+          return true;
+        }
+        return false;
+      }
+
+      function renderSecurityShieldUI() {
+        const cfg = getSecurityConfig();
+        const stats = getSecurityStats();
+        const map = {
+          'sec-cfg-antibot': cfg.antiBot,
+          'sec-cfg-ratelimit': cfg.rateLimit,
+          'sec-cfg-anticopy': cfg.antiCopy,
+          'sec-cfg-antiiframe': cfg.antiIframe,
+          'sec-cfg-devtools': cfg.blockDevtools
+        };
+        for (const [id, val] of Object.entries(map)) {
+          const el = document.getElementById(id);
+          if (el) el.checked = !!val;
+        }
+        const statusEl = document.getElementById('sec-shield-status');
+        if (statusEl) {
+          const activeCount = Object.values(cfg).filter(Boolean).length;
+          statusEl.textContent = activeCount > 0 ? `AKTIF (${activeCount}/5)` : 'NONAKTIF';
+          statusEl.className = activeCount > 0
+            ? 'text-sm font-bold text-emerald-400 mt-0.5'
+            : 'text-sm font-bold text-amber-400 mt-0.5';
+        }
+        const b = document.getElementById('sec-stat-bots');
+        const rl = document.getElementById('sec-stat-ratelimit');
+        const p = document.getElementById('sec-stat-passed');
+        if (b) b.textContent = String(stats.bots);
+        if (rl) rl.textContent = String(stats.rateLimit);
+        if (p) p.textContent = String(stats.passed);
+      }
+
+      function initSecurityShield() {
+        const cfg = getSecurityConfig();
+
+        // Anti-iframe clickjacking guard (only on real HTTP/HTTPS hosted domain, never breaks sandbox/Canvas preview)
+        try {
+          if (cfg.antiIframe && window.top !== window.self && /^https?:$/i.test(location.protocol) && location.hostname && !/localhost|127\.0\.0\.1/i.test(location.hostname)) {
+            window.top.location = window.self.location;
+          }
+        } catch {
+          if (/f87xappstore\.vercel\.app/i.test(location.hostname || '')) {
+            document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif;color:#fff;background:#050505;min-height:100vh;text-align:center;">Akses melalui iframe pihak ketiga diblokir demi keamanan. Buka langsung di <strong>f87xappstore.vercel.app</strong>.</div>';
+            return;
+          }
+        }
+
+        // Invisible honeypot trap listener
+        document.querySelectorAll('[data-hp-trap="1"]').forEach(el => {
+          el.addEventListener('click', e => {
+            e.preventDefault();
+            bumpSecurityStat('bots');
+            addSecurityLog('danger', 'Bot/scraper mengklik link honeypot tersembunyi.');
+            showAntiBotChallenge('Akses mencurigakan terdeteksi.');
+          });
+        });
+
+        // Smart anti-copy / context menu / select guard
+        document.addEventListener('contextmenu', e => {
+          if (!getSecurityConfig().antiCopy) return;
+          if (isEditableOrAdminTarget(e.target)) return;
+          e.preventDefault();
+        });
+        document.addEventListener('copy', e => {
+          if (!getSecurityConfig().antiCopy) return;
+          if (isEditableOrAdminTarget(e.target)) return;
+          e.preventDefault();
+          toast('Konten dilindungi anti-scraping.', 'warn');
+        });
+        document.addEventListener('cut', e => {
+          if (!getSecurityConfig().antiCopy) return;
+          if (isEditableOrAdminTarget(e.target)) return;
+          e.preventDefault();
+        });
+        document.addEventListener('selectstart', e => {
+          if (!getSecurityConfig().antiCopy) return;
+          if (isEditableOrAdminTarget(e.target)) return;
+          e.preventDefault();
+        });
+
+        // Optional DevTools shortcut blocker (never blocks Ctrl+Shift+A admin shortcut)
+        document.addEventListener('keydown', e => {
+          if (!getSecurityConfig().blockDevtools) return;
+          const k = (e.key || '').toLowerCase();
+          if (
+            e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+            (e.ctrlKey && k === 'u')
+          ) {
+            e.preventDefault();
+            toast('Shortcut inspeksi dinonaktifkan oleh keamanan situs.', 'warn');
+          }
+        });
+
+        // Anti-bot challenge form handlers
+        document.getElementById('antibot-refresh-btn')?.addEventListener('click', drawAntiBotChallenge);
+        document.getElementById('antibot-form')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const val = Number(document.getElementById('antibot-answer')?.value);
+          const err = document.getElementById('antibot-error');
+          if (Number.isNaN(val) || val !== antiBotExpectedAnswer) {
+            if (err) {
+              err.textContent = 'Jawaban salah. Silakan hitung ulang.';
+              err.classList.remove('hidden');
+            }
+            drawAntiBotChallenge();
+            return;
+          }
+          lsSet(KEYS.antibotPassUntil, Date.now() + 30 * 60 * 1000);
+          bumpSecurityStat('passed');
+          document.getElementById('antibot-overlay')?.classList.add('hidden');
+          toast('Verifikasi keamanan berhasil!', 'success');
+        });
+
+        // Admin security toggles & test button
+        const toggleMap = {
+          'sec-cfg-antibot': 'antiBot',
+          'sec-cfg-ratelimit': 'rateLimit',
+          'sec-cfg-anticopy': 'antiCopy',
+          'sec-cfg-antiiframe': 'antiIframe',
+          'sec-cfg-devtools': 'blockDevtools'
+        };
+        for (const [elId, prop] of Object.entries(toggleMap)) {
+          document.getElementById(elId)?.addEventListener('change', e => {
+            const next = getSecurityConfig();
+            next[prop] = !!e.target.checked;
+            saveSecurityConfig(next);
+            addSecurityLog('info', `Pengaturan keamanan "${prop}" diubah ke ${next[prop] ? 'AKTIF' : 'NONAKTIF'}.`);
+            toast(`Perisai "${prop}" ${next[prop] ? 'diaktifkan' : 'dinonaktifkan'}.`, 'info');
+          });
+        }
+        document.getElementById('test-antibot-btn')?.addEventListener('click', () => {
+          showAntiBotChallenge('Ini adalah mode tes tantangan Anti-Bot.');
+        });
+
+        // Check automated browser signals on initial load
+        const passUntil = Number(lsGet(KEYS.antibotPassUntil, 0) || 0);
+        if (cfg.antiBot && Date.now() > passUntil) {
+          const signals = detectAutomationSignals();
+          if (signals.length > 0) {
+            bumpSecurityStat('bots');
+            addSecurityLog('danger', `Sinyal bot otomatis terdeteksi (${signals.join(', ')}).`);
+            showAntiBotChallenge('Browser otomatis terdeteksi. Selesaikan verifikasi manusia.');
+          }
+        }
+
+        renderSecurityShieldUI();
+      }
+
       async function initApp() {
         await initTheme();
         applySiteLogo();
+        applySupportedLogos();
+        initSecurityShield();
         const storedItems = lsGet(KEYS.items, null);
         if (Array.isArray(storedItems)) {
           state.items = storedItems.map(it => normalizeItem(it));
@@ -3025,6 +3616,9 @@
       }
 
       function openDetailModal(id) {
+        if (!checkActionRateLimit('detail', 12, 15000)) {
+          return;
+        }
         const item = state.items.find(x => x.id === id);
         if (!item) return;
 
@@ -4364,6 +4958,7 @@
         const form = document.getElementById('perf-form');
         form.classList.toggle('hidden');
         if (!form.classList.contains('hidden')) {
+          state.perfFormOpenedAt = Date.now();
           const item = state.items.find(x => x.id === state.activeDetailId);
           const plats = (item && Array.isArray(item.platforms)) ? item.platforms : [];
           const hasAndroid = plats.includes('android');
@@ -4408,6 +5003,46 @@
         toast('Logo PP header dikembalikan ke default.', 'info');
       });
 
+      document.getElementById('add-supported-logo-btn').addEventListener('click', () => {
+        const draft = collectAdminSupportedLogosDraft();
+        draft.push({ name: '', logoUrl: '', siteUrl: '' });
+        renderAdminSupportedLogos(draft);
+        const inputs = document.querySelectorAll('#admin-supported-logos-list .sl-logo');
+        if (inputs.length) inputs[inputs.length - 1].focus();
+      });
+
+      document.getElementById('save-supported-logos-btn').addEventListener('click', () => {
+        const draft = collectAdminSupportedLogosDraft();
+        const cleaned = [];
+        for (let i = 0; i < draft.length; i++) {
+          const row = draft[i];
+          if (!row.name && !row.logoUrl && !row.siteUrl) continue;
+          if (!row.logoUrl || !/^https?:\/\//i.test(row.logoUrl)) {
+            toast(`Baris #${i + 1}: URL foto logo wajib diisi dan diawali https:// atau http://`, 'warn');
+            return;
+          }
+          if (row.siteUrl && !/^https?:\/\//i.test(row.siteUrl)) {
+            toast(`Baris #${i + 1}: URL web sumber harus diawali https:// atau http://`, 'warn');
+            return;
+          }
+          cleaned.push({
+            name: row.name.slice(0, 60),
+            logoUrl: row.logoUrl,
+            siteUrl: row.siteUrl
+          });
+        }
+        lsSet(KEYS.supportedLogos, cleaned);
+        applySupportedLogos();
+        addSecurityLog('info', `Logo supported footer diperbarui (${cleaned.length} logo).`);
+        toast(`Logo supported footer disimpan (${cleaned.length} logo)!`, 'success');
+      });
+
+      document.getElementById('reset-supported-logos-btn').addEventListener('click', () => {
+        try { localStorage.removeItem(KEYS.supportedLogos); } catch {}
+        applySupportedLogos();
+        toast('Logo supported footer dikembalikan ke default.', 'info');
+      });
+
       document.getElementById('save-perf-api-btn').addEventListener('click', () => {
         const val = document.getElementById('perf-api-url-input').value.trim();
         if (val && !/^https:\/\//i.test(val)) {
@@ -4423,6 +5058,30 @@
         e.preventDefault();
         const item = state.items.find(x => x.id === state.activeDetailId);
         if (!item) return;
+
+        // Anti-spam & anti-bot checks on performance submission
+        const hpVal = (document.getElementById('perf-hp-field')?.value || '').trim();
+        if (hpVal) {
+          bumpSecurityStat('bots');
+          addSecurityLog('danger', 'Bot spam terdeteksi pada form performa (honeypot terisi).');
+          toast('Permintaan diblokir oleh sistem anti-spam.', 'error');
+          return;
+        }
+        if (getSecurityConfig().rateLimit) {
+          const openedAt = Number(state.perfFormOpenedAt || 0);
+          if (openedAt && (Date.now() - openedAt) < 2500) {
+            bumpSecurityStat('rateLimit');
+            toast('Pengisian terlalu cepat. Tunggu sebentar lalu kirim ulang.', 'warn');
+            return;
+          }
+          const lastSubmit = Number(lsGet(KEYS.perfLastSubmitAt, 0) || 0);
+          const waitLeft = Math.ceil((30000 - (Date.now() - lastSubmit)) / 1000);
+          if (waitLeft > 0) {
+            bumpSecurityStat('rateLimit');
+            toast(`Jeda anti-spam aktif. Coba kirim lagi dalam ${waitLeft} detik.`, 'warn');
+            return;
+          }
+        }
 
         const perfPlat = document.getElementById('perf-platform').value === 'pc' ? 'pc' : 'android';
         let chipset = '';
