@@ -3405,12 +3405,99 @@ ${r.notes}`);
         });
       }
 
+      // ================== ANDROID BACK BUTTON / HISTORY MODAL MANAGER ==================
+      function initModalBackButtonGuard() {
+        const MODAL_IDS = [
+          'detail-modal',
+          'lightbox-modal',
+          'request-modal',
+          'theme-modal',
+          'bulk-load-modal',
+          'delete-modal',
+          'editor-modal'
+        ];
+        const modalStack = [];
+        const modalVisible = {};
+        let handlingPopState = false;
+        let pendingBackSkips = 0;
+
+        MODAL_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          modalVisible[id] = !el.classList.contains('hidden');
+        });
+
+        const pushModalHistory = (id) => {
+          try {
+            window.history.pushState({ nxModal: id, nxDepth: modalStack.length }, '', window.location.href);
+          } catch {}
+        };
+
+        const observer = new MutationObserver(() => {
+          if (handlingPopState) return;
+          MODAL_IDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const nowVisible = !el.classList.contains('hidden');
+            const wasVisible = !!modalVisible[id];
+            if (nowVisible === wasVisible) return;
+            modalVisible[id] = nowVisible;
+
+            if (nowVisible) {
+              if (!modalStack.includes(id)) {
+                modalStack.push(id);
+                pushModalHistory(id);
+              }
+            } else {
+              const idx = modalStack.lastIndexOf(id);
+              if (idx !== -1) {
+                modalStack.splice(idx, 1);
+                pendingBackSkips++;
+                try {
+                  window.history.back();
+                } catch {
+                  pendingBackSkips = Math.max(0, pendingBackSkips - 1);
+                }
+              }
+            }
+          });
+        });
+
+        MODAL_IDS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+          }
+        });
+
+        window.addEventListener('popstate', () => {
+          if (pendingBackSkips > 0) {
+            pendingBackSkips--;
+            return;
+          }
+          if (modalStack.length > 0) {
+            handlingPopState = true;
+            const topId = modalStack.pop();
+            const el = document.getElementById(topId);
+            if (el) {
+              el.classList.add('hidden');
+              modalVisible[topId] = false;
+            }
+            if (topId === 'detail-modal') {
+              document.getElementById('perf-form')?.classList.add('hidden');
+            }
+            setTimeout(() => { handlingPopState = false; }, 0);
+          }
+        });
+      }
+
       async function initApp() {
         await initTheme();
         try { applySiteLogo(); } catch (e) { console.warn('applySiteLogo:', e); }
         try { applySupportedLogos(); } catch (e) { console.warn('applySupportedLogos:', e); }
         try { initSecurityShield(); } catch (e) { console.warn('initSecurityShield:', e); }
         try { initGameRequests(); } catch (e) { console.warn('initGameRequests:', e); }
+        try { initModalBackButtonGuard(); } catch (e) { console.warn('initModalBackButtonGuard:', e); }
         const savedAdminSort = lsGet(KEYS.adminSort, '');
         if (savedAdminSort) {
           state.adminSortBy = savedAdminSort;
@@ -4731,6 +4818,7 @@ ${r.notes}`);
           document.getElementById('lightbox-modal').classList.add('hidden');
           document.getElementById('bulk-load-modal').classList.add('hidden');
           document.getElementById('theme-modal').classList.add('hidden');
+          document.getElementById('request-modal')?.classList.add('hidden');
         }
       });
       window.addEventListener('hashchange', routeFromLocation);
