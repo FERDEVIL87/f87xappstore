@@ -1,5 +1,40 @@
 [
   {
+    "id": "nx-mydp4hsm",
+    "title": "Shadow of the Colossus (awakening-of-mono)",
+    "year": 2005,
+    "size": "2.31 GB",
+    "type": "port",
+    "kind": "game",
+    "platforms": [
+      "android"
+    ],
+    "categories": [
+      "game"
+    ],
+    "description": "Shadow of the Colossus is an action-adventure game centered on exploring a vast, quiet landscape and confronting enormous colossi. Each encounter combines traversal, climbing, and puzzle-like combat as you search for a way to overcome each creature.\n\nRequirements\nCPU\n64-bit\n\nHow to install\nThis port requires authentic Shadow of the Colossus (Europe) .iso file for PS2.\n\nInstall the latest awakening_of_mono-<version>-android-arm64.apk from GitHub or Obtanium.\n\nLaunch Awakening of Mono.\n\nWhen the game asks for your disc image, pick your own Shadow of the Colossus (Europe, SCES-53326) .iso file.\n\nWait while it copies what it needs. This only happens once.\n\nPlay!",
+    "links": {
+      "base": [
+        {
+          "label": "Base Game",
+          "url": "https://romsfun.com/download/shadow-of-the-colossus-64993-14607"
+        }
+      ],
+      "launcher": [
+        {
+          "label": "Launcher",
+          "url": "https://github.com/awakening-of-mono/awakening-of-mono"
+        }
+      ],
+      "other": []
+    },
+    "images": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxqzDZvWRHaM4XK0y6Mv74-hS_HuhnF-yC5b3WK5VU5g&s=10"
+    ],
+    "perfReports": [],
+    "updatedAt": "2027-01-02T00:41:09.910Z"
+  },
+  {
     "id": "nx-my945nii",
     "title": "3decker-NX",
     "year": 2026,
