@@ -1,7 +1,7 @@
 [
   {
     "id": "nx-mydpoprt",
-    "title": "TimeSplitters: Future Perfect (timesplitters-collection)",
+    "title": "TimeSplitters: Future Perfect & TimeSplitters 2 (timesplitters-collection)",
     "year": 2005,
     "size": "2.16 GB",
     "type": "port",
@@ -17,8 +17,12 @@
     "links": {
       "base": [
         {
-          "label": "Base",
+          "label": "TSFP",
           "url": "https://romsfun.com/download/timesplitters-future-perfect-3-101128"
+        },
+        {
+          "label": "TS2",
+          "url": "https://romsfun.com/download/timesplitters-2-3-101126"
         }
       ],
       "launcher": [
@@ -30,10 +34,11 @@
       "other": []
     },
     "images": [
-      "https://romsfun.com/wp-content/uploads/2026/10/TimeSplitters-Future-Perfect.png"
+      "https://romsfun.com/wp-content/uploads/2026/10/TimeSplitters-Future-Perfect.png",
+      "https://romsfun.com/wp-content/uploads/2026/10/TimeSplitters-2.png"
     ],
     "perfReports": [],
-    "updatedAt": "2027-01-02T00:56:53.369Z"
+    "updatedAt": "2027-01-02T00:59:10.824Z"
   },
   {
     "id": "nx-mydpj78u",
