@@ -1,5 +1,41 @@
 [
   {
+    "id": "nx-mydpoprt",
+    "title": "TimeSplitters: Future Perfect (timesplitters-collection)",
+    "year": 2005,
+    "size": "2.16 GB",
+    "type": "port",
+    "kind": "game",
+    "platforms": [
+      "android"
+    ],
+    "categories": [
+      "game",
+      "launcher"
+    ],
+    "description": "TimeSplitters 2 is a first-person shooter with missions spanning different historical eras and locations. Players fight through varied environments using an arsenal of weapons, while the game also features competitive multiplayer modes.\n\nRequirements\nCPU\n64-bit\nHow to install\nThis port requires authentic TimeSplitters 2 (USA) disc dump files for Xbox.\n\nInstall the latest ts_collection_android.apk pre-release from GitHub.\nOn a Windows PC, build the game library from your own disc with the scripts in the GitHub repo.\nThe library is not included, so the APK can't run the game without this step.\nCopy your own TimeSplitters 2 (USA) disc files to /sdcard/Android/data/org.tscollection.app/files/ts2/game/, and the library you built to ts2/libgame.so.\nPut an AdrenoTools-compatible Turnip driver .so in /sdcard/Android/data/org.tscollection.app/files/gpu_driver/.\nLaunch the app and choose TimeSplitters 2.\nPlay!",
+    "links": {
+      "base": [
+        {
+          "label": "Base",
+          "url": "https://romsfun.com/download/timesplitters-future-perfect-3-101128"
+        }
+      ],
+      "launcher": [
+        {
+          "label": "port",
+          "url": "https://github.com/dmillerzx/timesplitters-collection"
+        }
+      ],
+      "other": []
+    },
+    "images": [
+      "https://romsfun.com/wp-content/uploads/2026/10/TimeSplitters-Future-Perfect.png"
+    ],
+    "perfReports": [],
+    "updatedAt": "2027-01-02T00:56:53.369Z"
+  },
+  {
     "id": "nx-mydpj78u",
     "title": "Silent Hill 4: The Room (SilentHillCollection-Android)",
     "year": 2004,
